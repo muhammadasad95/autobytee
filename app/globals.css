@@ -1,0 +1,282 @@
+@import "tailwindcss";
+
+/*
+ * Autobytee design tokens
+ * Night sections: abyss / deep.  Day sections: paper / ink.
+ * byte = brand blue (reads on paper), volt = signal mint (reads on abyss).
+ */
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", var(--font-geist-sans), system-ui, sans-serif;
+
+  --color-abyss: #060a1a;
+  --color-deep: #0c1230;
+  --color-paper: #f2f4f8;
+  --color-ink: #0b1020;
+  --color-byte: #2f4bff;
+  --color-volt: #3dffc5;
+  --color-haze: #9aa6c7;
+  --color-graphite: #4b556f;
+}
+
+html {
+  scroll-padding-top: 6rem;
+  background: var(--color-abyss);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background: var(--color-abyss);
+  color: #eaf0ff;
+}
+
+::selection {
+  background: var(--color-byte);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-volt);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.tone-day :focus-visible {
+  outline-color: var(--color-byte);
+}
+
+.font-display {
+  font-variation-settings: "opsz" 96;
+  letter-spacing: -0.035em;
+}
+
+@layer components {
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.8rem 1.4rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-volt {
+  background: var(--color-volt);
+  color: var(--color-ink);
+}
+
+.btn-volt:hover {
+  background: #fff;
+}
+
+.btn-ghost {
+  border: 1px solid rgb(234 240 255 / 0.25);
+  color: #eaf0ff;
+}
+
+.btn-ghost:hover {
+  border-color: #eaf0ff;
+  background: rgb(234 240 255 / 0.08);
+}
+
+.btn-ink {
+  background: var(--color-ink);
+  color: #fff;
+}
+
+.btn-ink:hover {
+  background: var(--color-byte);
+}
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  background:
+    radial-gradient(80% 60% at 70% 100%, rgb(47 75 255 / 0.28), transparent 70%),
+    radial-gradient(50% 40% at 15% 85%, rgb(61 255 197 / 0.1), transparent 70%), var(--color-abyss);
+}
+
+/* One orchestrated load: the headline lines rise while the terrain forms. */
+.rise > * {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+}
+
+.rise > *:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.rise > *:nth-child(3) {
+  animation-delay: 0.24s;
+}
+
+.rise > *:nth-child(4) {
+  animation-delay: 0.36s;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise > * {
+    animation: none;
+  }
+}
+
+/* ---------- Work cards ---------- */
+
+.work-card {
+  --rx: 0deg;
+  --ry: 0deg;
+  perspective: 1100px;
+}
+
+.work-cover {
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease-out;
+  will-change: transform;
+}
+
+.work-card:hover .work-cover {
+  transition-duration: 0.08s;
+}
+
+.work-cover .lift {
+  transform: translateZ(38px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-cover {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- Case-study drawer (native <dialog>) ---------- */
+
+.drawer {
+  /* Layout is scoped to [open] so the closed state keeps display:none. */
+  margin: 0;
+  max-width: none;
+  max-height: none;
+  color: #eaf0ff;
+  background: var(--color-deep);
+  border: 1px solid rgb(234 240 255 / 0.12);
+}
+
+.drawer[open] {
+  position: fixed;
+  inset: auto 0 0 0;
+  width: 100%;
+  height: 92dvh;
+  border-radius: 1.5rem 1.5rem 0 0;
+  display: flex;
+  flex-direction: column;
+  animation: drawer-up 0.3s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+@media (min-width: 768px) {
+  .drawer[open] {
+    inset: 0 0 0 auto;
+    width: min(720px, 92vw);
+    height: 100dvh;
+    border-radius: 1.5rem 0 0 1.5rem;
+    animation-name: drawer-in;
+  }
+}
+
+.drawer:modal {
+  overscroll-behavior: contain;
+}
+
+.drawer::backdrop {
+  background: rgb(6 10 26 / 0.7);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+}
+
+@keyframes drawer-up {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer[open] {
+    animation: none;
+  }
+}
+
+/* ---------- FAQ (native <details>) ---------- */
+
+.faq summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq .mark {
+  transition: transform 0.2s ease;
+}
+
+.faq[open] .mark {
+  transform: rotate(45deg);
+}
+
+/* ---------- Mobile menu (native popover) ---------- */
+
+.mobile-menu {
+  margin: 0;
+  inset: 5.25rem 1rem auto 1rem;
+  width: auto;
+  color: #eaf0ff;
+  background: var(--color-deep);
+  border: 1px solid rgb(234 240 255 / 0.14);
+  border-radius: 1.25rem;
+  padding: 0.75rem;
+}
+
+.mobile-menu::backdrop {
+  background: rgb(6 10 26 / 0.55);
+}
+
+/* Terrain fades in from the top so it never fights the hero copy. */
+.hero-terrain {
+  mask-image: linear-gradient(to bottom, transparent 0, #000 42%);
+}
