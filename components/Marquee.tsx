@@ -33,8 +33,8 @@ const SrList = ({ label, items }: { label: string; items: string[] }) => (
 /** Technologies we build with and sectors we have built for. Tools and markets, not partners or clients. */
 export function Marquee() {
   return (
-    <section aria-label="Technologies and sectors" className="border-t border-line bg-surface py-10 md:py-12">
-      <p className="mb-6 px-5 text-center text-sm text-faint">What we build with, and who we have built for</p>
+    <section aria-label="Technologies and sectors" className="border-t border-line bg-surface py-8 md:py-10">
+      <p className="mb-5 px-5 text-center text-sm text-faint">What we build with, and who we have built for</p>
       <SrList label="Technologies" items={stack} />
       <SrList label="Sectors" items={sectors} />
       <div className="space-y-5">

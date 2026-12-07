@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { IconName } from "@/data/site";
+import { Reveal } from "./Reveal";
 
 /* ---------- Layout ---------- */
 
@@ -27,7 +28,7 @@ export function Section({
     <section
       id={id}
       tabIndex={-1}
-      className={`${tone === "surface" ? "bg-surface" : "bg-ground"} border-t border-line py-20 md:py-28 ${className}`}
+      className={`${tone === "surface" ? "bg-surface" : "bg-ground"} border-t border-line py-14 md:py-20 ${className}`}
     >
       <Container>{children}</Container>
     </section>
@@ -61,11 +62,15 @@ export function SectionHead({
 }) {
   return (
     <div className={`grid items-end gap-6 lg:grid-cols-[1.25fr_1fr] lg:gap-16 ${className}`}>
-      <div>
+      <Reveal>
         <p className="kicker">{kicker}</p>
         <Heading className="mt-5">{title}</Heading>
-      </div>
-      {children && <div className="max-w-xl text-lg leading-relaxed text-soft lg:justify-self-end">{children}</div>}
+      </Reveal>
+      {children && (
+        <Reveal index={1} className="max-w-xl text-lg leading-relaxed text-soft lg:justify-self-end">
+          {children}
+        </Reveal>
+      )}
     </div>
   );
 }

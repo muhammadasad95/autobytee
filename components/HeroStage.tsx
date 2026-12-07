@@ -1,13 +1,16 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { onMotion } from "./motion";
 import { Check, Lock } from "./ui";
 
 /**
  * Three floating cards in real 3D: a sign-in with an access decision, an AI
  * agent chat on a phone, and a delivered milestone. They are illustrations of
  * what we build, so the whole stage is hidden from screen readers.
- * The plane leans a few degrees toward the cursor (mouse only, motion allowed).
+ * The plane leans toward the cursor (mouse only), each card floats on its own
+ * rhythm, and as the page scrolls the nearer cards travel further than the
+ * far ones while the whole plane tips back. An ember bloom sits behind them.
  */
 export function HeroStage() {
   const plane = useRef<HTMLDivElement>(null);
@@ -23,8 +26,8 @@ export function HeroStage() {
       raf = requestAnimationFrame(() => {
         const x = e.clientX / window.innerWidth - 0.5;
         const y = e.clientY / window.innerHeight - 0.5;
-        el.style.setProperty("--py", `${(x * 9).toFixed(2)}deg`);
-        el.style.setProperty("--px", `${(-y * 7).toFixed(2)}deg`);
+        el.style.setProperty("--py", `${(x * 15).toFixed(2)}deg`);
+        el.style.setProperty("--px", `${(-y * 11).toFixed(2)}deg`);
       });
     };
     window.addEventListener("pointermove", move, { passive: true });
@@ -34,15 +37,34 @@ export function HeroStage() {
     };
   }, []);
 
+  // Scroll-linked depth: cards closer to the viewer move further, and the plane tips back.
+  useEffect(
+    () =>
+      onMotion(({ gsap }) => {
+        const el = plane.current;
+        if (!el) return;
+        const ctx = gsap.context(() => {
+          const scrollTrigger = { trigger: el, start: "top 12%", end: "bottom top", scrub: 0.7 };
+          gsap.to(el, { "--sx": "14deg", ease: "none", scrollTrigger });
+          el.querySelectorAll<HTMLElement>(".fc-pos").forEach((card) => {
+            gsap.to(card, { y: -Number(card.dataset.depth ?? 60), ease: "none", scrollTrigger });
+          });
+        }, el);
+        return () => ctx.revert();
+      }),
+    [],
+  );
+
   return (
     <div className="stage" aria-hidden="true">
       <div className="stage-inner">
+        <div className="stage-bloom" />
         <div ref={plane} className="stage-plane">
           {/* Phone: an AI front desk taking a booking */}
-          <div className="fc-pos" style={{ right: 0, top: 40, "--i": 1, "--dur": "9s", "--delay": "-2s" } as React.CSSProperties}>
+          <div className="fc-pos" data-depth="50" style={{ right: 0, top: 40, "--i": 1, "--dur": "9s", "--delay": "-2s", "--wob": "-2.5deg" } as React.CSSProperties}>
             <div
               className="fc h-[470px] w-[248px] rounded-[38px] p-3"
-              style={{ transform: "rotateY(-22deg) rotateX(7deg) rotateZ(3deg) translateZ(30px)" }}
+              style={{ transform: "rotateY(-28deg) rotateX(9deg) rotateZ(4deg) translateZ(30px)" }}
             >
               <div className="flex h-full flex-col gap-[9px] rounded-[28px] border border-line bg-[#0b0d10] px-3 py-3.5">
                 <div className="flex items-center gap-2.5 border-b border-line pb-2.5 text-[13px] font-semibold">
@@ -72,10 +94,10 @@ export function HeroStage() {
           </div>
 
           {/* Sign-in and the access decision that follows it */}
-          <div className="fc-pos" style={{ left: 0, top: 168, "--i": 0, "--dur": "8s" } as React.CSSProperties}>
+          <div className="fc-pos" data-depth="110" style={{ left: 0, top: 168, "--i": 0, "--dur": "8s", "--wob": "2.5deg" } as React.CSSProperties}>
             <div
               className="fc w-[350px] p-[22px]"
-              style={{ transform: "rotateY(24deg) rotateX(8deg) rotateZ(-3deg) translateZ(60px)" }}
+              style={{ transform: "rotateY(29deg) rotateX(10deg) rotateZ(-4deg) translateZ(70px)" }}
             >
               <div className="flex items-center gap-3">
                 <span className="grid h-[38px] w-[38px] place-items-center rounded-[11px] bg-accent/15 text-coral">
@@ -110,10 +132,10 @@ export function HeroStage() {
           </div>
 
           {/* A milestone, delivered and billed */}
-          <div className="fc-pos" style={{ left: 96, top: 506, "--i": 2, "--dur": "10s", "--delay": "-4s" } as React.CSSProperties}>
+          <div className="fc-pos" data-depth="180" style={{ left: 120, top: 532, "--i": 2, "--dur": "7s", "--delay": "-4s", "--wob": "3deg" } as React.CSSProperties}>
             <div
               className="fc w-[330px] px-5 py-[18px]"
-              style={{ transform: "rotateY(12deg) rotateX(16deg) rotateZ(-2deg) translateZ(90px)" }}
+              style={{ transform: "rotateY(16deg) rotateX(19deg) rotateZ(-3deg) translateZ(150px)" }}
             >
               <div className="flex items-center justify-between font-semibold">
                 Milestone 2 of 5

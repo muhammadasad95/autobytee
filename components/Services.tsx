@@ -22,7 +22,7 @@ export function Services() {
       {/* The lead service: identity and access management */}
       <Reveal
         as="article"
-        className="card relative mt-14 overflow-hidden p-6 md:p-10 lg:p-12"
+        className="card relative mt-10 overflow-hidden p-6 shadow-[var(--shadow-deep)] md:p-9 lg:p-10"
         style={{
           backgroundImage:
             "radial-gradient(44rem 26rem at 100% 0%, rgb(255 106 61 / 0.14), transparent 70%), linear-gradient(160deg, rgb(27 31 38 / 0.9), var(--slate) 55%)",
@@ -51,7 +51,7 @@ export function Services() {
           <AccessDemo />
         </div>
 
-        <h4 className="mt-12 border-t border-line pt-8 font-display text-xl font-bold tracking-[-0.02em]">What we deliver</h4>
+        <h4 className="mt-9 border-t border-line pt-7 font-display text-xl font-bold tracking-[-0.02em]">What we deliver</h4>
         {/* Small screens: one line each, opening on tap. Larger screens: the full grid below. */}
         <div className="mt-4 md:hidden">
           {iam.delivers.map((item) => (
@@ -80,7 +80,7 @@ export function Services() {
           ))}
         </ul>
 
-        <div className="mt-10 flex flex-col gap-5 rounded-2xl border border-line-mid bg-ground/60 p-6 sm:flex-row sm:items-center sm:gap-8 md:p-7">
+        <div className="mt-8 flex flex-col gap-5 rounded-2xl border border-line-mid bg-ground/60 p-6 sm:flex-row sm:items-center sm:gap-8 md:p-7">
           <p className="flex-none">
             <span className="display block text-6xl text-coral md:text-7xl">{iam.proof.figure}</span>
             <span className="mt-1 block max-w-[11rem] text-sm text-soft">{iam.proof.figureLabel}</span>
@@ -93,7 +93,7 @@ export function Services() {
       <div className="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
         {services.map((service, i) => (
           <Reveal key={service.title} index={i % 3}>
-            <Tilt as="article" max={5} className="group card h-full p-7 md:p-8">
+            <Tilt as="article" max={6} className="lift group card h-full p-7 md:p-8">
               <div className="tilt-lift flex h-full flex-col">
                 <span className="tile">
                   <Glyph name={service.icon} />

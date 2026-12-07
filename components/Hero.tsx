@@ -1,12 +1,11 @@
 import { assurances, cta, hero, site, whatsappUrl } from "@/data/site";
 import { FingerprintField } from "./FingerprintField";
 import { HeroStage } from "./HeroStage";
-import { Parallax } from "./Parallax";
 import { Assurances, Chat, Container } from "./ui";
 
 export function Hero() {
   return (
-    <section className="hero pb-16 pt-28 md:pt-36 lg:pb-24">
+    <section className="hero pb-12 pt-28 md:pt-36 lg:pb-16">
       <FingerprintField />
       <Container>
         <div className="grid items-center gap-x-8 gap-y-12 lg:grid-cols-[minmax(0,1fr)_auto]">
@@ -48,10 +47,8 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="flex justify-center lg:justify-end min-[1440px]:-mr-20 min-[1700px]:-mr-36">
-            <Parallax mode="leave" amount={90}>
-              <HeroStage />
-            </Parallax>
+          <div className="flex justify-center lg:justify-end min-[1440px]:-mr-12 min-[1700px]:-mr-32">
+            <HeroStage />
           </div>
         </div>
       </Container>

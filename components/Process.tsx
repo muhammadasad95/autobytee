@@ -65,10 +65,10 @@ export function Process() {
         You know the total before work begins, and you pay as working pieces are delivered.
       </SectionHead>
 
-      <div className="mt-14 grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
+      <div className="mt-10 grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
         {/* Ledger: example of how billing follows delivery */}
         <div className="hidden lg:block">
-          <div className="card sticky top-28 p-7" aria-hidden="true">
+          <div className="card sticky top-28 p-7 shadow-[var(--shadow-deep)]" aria-hidden="true">
             <div className="flex items-center justify-between">
               <p className="font-display text-lg font-bold tracking-[-0.02em]">Project ledger</p>
               <span className="tag">Example</span>
@@ -105,7 +105,7 @@ export function Process() {
             <li
               key={step.title}
               data-active={i === active || undefined}
-              className="step flex gap-5 border-t border-line py-8 first:border-t-0 first:pt-0 lg:min-h-[32vh] lg:gap-7 lg:py-10"
+              className="step flex gap-5 border-t border-line py-8 first:border-t-0 first:pt-0 lg:gap-7 lg:py-9"
             >
               <span className="grid h-11 w-11 flex-none place-items-center rounded-xl border border-accent/50 font-mono text-sm text-coral">
                 0{i + 1}
@@ -125,10 +125,10 @@ export function Process() {
         </ol>
       </div>
 
-      <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-4 lg:grid-cols-4">
+      <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {terms.map((term, i) => (
           <Reveal key={term.title} index={i}>
-            <Tilt max={5} className="group card h-full p-6">
+            <Tilt max={6} className="lift group card h-full p-6">
               <span className="tile">
                 <Glyph name={term.icon} />
               </span>

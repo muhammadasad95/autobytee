@@ -27,7 +27,7 @@ The form's server side (`functions/api/scope.js`) only runs on Cloudflare. In `n
 
 | File | What it holds |
 | --- | --- |
-| `data/site.ts` | Name, email, WhatsApp number, hero copy, IAM service, other services, process, proof numbers, about, FAQ, form options, testimonials |
+| `data/site.ts` | Name, email, WhatsApp number, hero copy, IAM service, other services, process, results numbers, about, FAQ, form options, testimonials |
 | `data/projects.ts` | Every case study (the Work section and the `/work/<slug>` pages are generated from it) |
 | `app/layout.tsx` | Fonts, SEO metadata, Organization and WebSite structured data, header and footer |
 | `app/globals.css` | Theme colours, buttons, cards, form controls and the styles for every animated piece |
@@ -54,7 +54,7 @@ Spam protection: a hidden field people never fill, a minimum time on the form, a
 
 ## Testimonials
 
-`testimonials` in `data/site.ts` is empty, so the block is hidden. Add real quotes, with the person's permission, and it appears under the proof numbers:
+`testimonials` in `data/site.ts` is empty, so the row is hidden. Add real quotes, with the person's permission, and the first three appear as cards in the Results section, under the numbers:
 
 ```ts
 { quote: "…", name: "Full name", role: "Job title", company: "Company" }
@@ -94,10 +94,10 @@ Contrast (WCAG AA needs 4.5 for text, 3 for control outlines): every text pair o
 
 ## Motion
 
-- **Hero field** (`components/FingerprintField.tsx`): about 17,000 particles arranged as a fingerprint, drawn with plain WebGL. It flows like a wave, a band of light sweeps across it, and points near the cursor light up. It starts when the browser is idle and stops when off screen or in a background tab.
-- **Hero cards** (`components/HeroStage.tsx`): three cards in real 3D that float and lean toward the cursor.
-- **Smooth scrolling** (`components/SmoothScroll.tsx`): Lenis, for mouse and trackpad only; touch screens keep native scrolling. GSAP ScrollTrigger drives the process progress bar, the About statement that fills in word by word, and the parallax on the hero cards and featured work. These libraries load after the page is idle, so they are not in the first download.
-- **Tilt cards** (`components/Tilt.tsx`): cards lean toward the cursor with a highlight and an ember rim.
+- **Hero field** (`components/FingerprintField.tsx`): about 24,000 particles arranged as a fingerprint, drawn with plain WebGL. It rides a wave, two bands of light sweep across it, rings of light travel out from the core, and points near the cursor lift and light up. It starts when the browser is idle and stops when off screen or in a background tab.
+- **Hero cards** (`components/HeroStage.tsx`): three cards in real 3D over an ember bloom. They float, lean toward the cursor, and on scroll the nearer cards travel further than the far ones. The fade-in sits on the card, not its wrapper, because an opacity animation on the wrapper would flatten the 3D and break the depth order.
+- **Smooth scrolling** (`components/SmoothScroll.tsx`): Lenis, for mouse and trackpad only; touch screens keep native scrolling. GSAP ScrollTrigger drives the hero cards, the process progress bar, the Results numbers that count up (`components/CountUp.tsx`), the About statement that fills in word by word, and the parallax on featured work. These libraries load after the page is idle, so they are not in the first download.
+- **Tilt and lift** (`components/Tilt.tsx`, `.lift` in `globals.css`): cards lean toward the cursor with a highlight and an ember rim, and rise with a deeper shadow on hover.
 - **Reveals** (`components/Reveal.tsx`): once per element, and they cannot leave content hidden (a 4-second failsafe shows everything if scripts fail).
 - **Reduced motion**: with the system setting on, the field is a still picture, nothing floats, tilts or slides, and neither GSAP nor Lenis is loaded.
 

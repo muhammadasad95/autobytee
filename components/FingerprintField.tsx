@@ -3,9 +3,10 @@
 import { useEffect, useRef } from "react";
 
 /**
- * The hero background: a fingerprint drawn in particles. About 17,000 points
- * sit on warped concentric ridges, lie on a tilted plane and ride a slow wave.
- * A band of ember light sweeps across them, and points near the cursor light up.
+ * The hero background: a fingerprint drawn in particles. About 24,000 points
+ * sit on warped concentric ridges, lie on a tilted plane and ride a wave.
+ * Two bands of ember light sweep across them, rings of light travel outward
+ * from the core, and points near the cursor lift and light up.
  *
  * Drawn with plain WebGL (no 3D library). It starts when the browser is idle,
  * stops when the hero is off screen or the tab is hidden, and draws a single
@@ -13,7 +14,9 @@ import { useEffect, useRef } from "react";
  * still frame is drawn on a 2D canvas.
  */
 
-const RINGS = 46;
+const RINGS = 56;
+/** Radius at which the print has faded out. */
+const REACH = 900;
 const hash = (a: number, b: number) => {
   const s = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453;
   return s - Math.floor(s);
@@ -36,7 +39,7 @@ function buildPoints() {
 
 const VERT = `
 attribute vec3 aP;
-uniform float uT, uTilt, uUnit, uDpr, uSweep;
+uniform float uT, uTilt, uUnit, uDpr, uSweep, uReach;
 uniform vec2 uRes, uCenter, uPtr;
 uniform vec4 uFade;
 varying float vM;
@@ -45,25 +48,29 @@ void main() {
   float i = aP.x;
   float r = 20.0 + i * 15.5;
   float dir = mod(i, 2.0) < 1.0 ? 1.0 : -1.0;
-  float t = aP.y + uT * 0.014 * dir * (0.5 + aP.z);
+  float t = aP.y + uT * 0.03 * dir * (0.5 + aP.z);
   float rr = r * (1.0 + 0.11 * sin(2.0 * t + i * 0.16) + 0.045 * sin(5.0 * t - i * 0.42));
   float a = t + i * 0.085;
   float x = rr * cos(a) * 1.22;
   float z = rr * sin(a);
-  float y = 26.0 * sin(x * 0.011 + z * 0.017 + uT * 0.5) + 10.0 * sin(z * 0.03 - uT * 0.35);
+  // Rings of light leave the core every few seconds and lift the ridge they pass.
+  float ripple = exp(-pow((r - mod(uT * 95.0, uReach + 160.0)) / 30.0, 2.0));
+  float y = 38.0 * sin(x * 0.011 + z * 0.017 + uT * 0.85) + 16.0 * sin(z * 0.03 - uT * 0.6) + ripple * 22.0;
   float p = 1300.0 / (1300.0 + z * sin(uTilt));
+  vec2 ground = uCenter + vec2(x * p, z * cos(uTilt) * p) * uUnit;
+  float near = exp(-pow(distance(ground, uPtr) / (170.0 * uUnit + 50.0), 2.0));
+  y += near * 26.0;
   vec2 px = uCenter + vec2(x * p, (z * cos(uTilt) - y) * p) * uUnit;
-  float sweep = exp(-pow((x * 0.86 - z * 0.5 - uSweep) / 130.0, 2.0));
-  float near = exp(-pow(distance(px, uPtr) / (130.0 * uUnit + 40.0), 2.0));
-  vM = clamp(sweep + near, 0.0, 1.0);
+  float sweep = exp(-pow((x * 0.86 - z * 0.5 - uSweep) / 165.0, 2.0)) + 0.75 * exp(-pow((x * 0.5 + z * 0.86 + uSweep * 0.8) / 120.0, 2.0));
+  vM = clamp(sweep + near + ripple * 0.85, 0.0, 1.0);
   vec2 n = px / uRes;
-  float edge = max(0.0, 1.0 - pow(r / 740.0, 2.2));
-  float side = 0.22 + 0.78 * smoothstep(uFade.x, uFade.y, n.x);
+  float edge = max(0.0, 1.0 - pow(r / uReach, 2.2));
+  float side = 0.2 + 0.8 * smoothstep(uFade.x, uFade.y, n.x);
   float top = smoothstep(uFade.z, uFade.w, n.y);
   float bottom = 1.0 - smoothstep(0.86, 1.0, n.y);
   vA = edge * side * top * bottom;
   gl_Position = vec4(n.x * 2.0 - 1.0, 1.0 - n.y * 2.0, 0.0, 1.0);
-  gl_PointSize = ((0.9 + 1.1 * vM) * p * uUnit * 2.0 + 0.6) * uDpr;
+  gl_PointSize = ((1.05 + 1.6 * vM) * p * uUnit * 2.0 + 0.7) * uDpr;
 }`;
 
 const FRAG = `
@@ -72,8 +79,9 @@ varying float vM;
 varying float vA;
 void main() {
   float d = length(gl_PointCoord - 0.5);
-  float a = smoothstep(0.5, 0.25, d) * (0.34 + 0.66 * vM) * vA;
-  vec3 col = mix(vec3(0.55, 0.573, 0.62), vec3(1.0, 0.416, 0.24), vM);
+  float a = smoothstep(0.5, 0.2, d) * (0.5 + 0.5 * vM) * vA;
+  vec3 col = mix(vec3(0.62, 0.64, 0.7), vec3(1.0, 0.416, 0.24), smoothstep(0.0, 0.7, vM));
+  col = mix(col, vec3(1.0, 0.8, 0.62), vM * vM * 0.55);
   gl_FragColor = vec4(col * a, a);
 }`;
 
@@ -87,11 +95,12 @@ function measure(canvas: HTMLCanvasElement): Frame {
   const w = box.width;
   const h = box.height;
   const wide = w >= 1024;
-  const unit = Math.min(1.2, Math.max(0.56, w / 1520));
+  const unit = Math.min(1.3, Math.max(0.6, w / 1400));
   const cx = stage ? stage.left - box.left + stage.width * 0.34 : w * 0.7;
   const cy = stage ? stage.top - box.top + stage.height * 0.165 : h * 0.3;
-  // Wide screens: fade toward the text on the left. Stacked: fade under the text above.
-  const fade: Frame["fade"] = wide ? [0.36, 0.6, -1, 0] : [-1, 0, (cy - 260) / h, (cy - 90) / h];
+  // Wide screens: fade toward the text on the left. Stacked: stay clear of the text above the cards.
+  const top = stage ? stage.top - box.top : cy - 100;
+  const fade: Frame["fade"] = wide ? [0.36, 0.6, -1, 0] : [-1, 0, (top - 36) / h, (top + 70) / h];
   return { w, h, unit, cx, cy, fade };
 }
 
@@ -134,8 +143,7 @@ export function FingerprintField() {
       gl.attachShader(program, shader(gl.FRAGMENT_SHADER, FRAG));
       gl.linkProgram(program);
       if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-        drawStill2d(canvas, points, frame, dpr);
-        canvas.dataset.ready = "";
+        console.error("FingerprintField: shader failed to link", gl.getShaderInfoLog(gl.getAttachedShaders(program)![0]));
         return;
       }
       gl.useProgram(program);
@@ -151,7 +159,7 @@ export function FingerprintField() {
       gl.clearColor(0, 0, 0, 0);
 
       const u = (name: string) => gl.getUniformLocation(program, name);
-      const uT = u("uT"), uTilt = u("uTilt"), uUnit = u("uUnit"), uDpr = u("uDpr"), uSweep = u("uSweep");
+      const uT = u("uT"), uTilt = u("uTilt"), uUnit = u("uUnit"), uDpr = u("uDpr"), uSweep = u("uSweep"), uReach = u("uReach");
       const uRes = u("uRes"), uCenter = u("uCenter"), uPtr = u("uPtr"), uFade = u("uFade");
 
       const pointer = { x: -9999, y: -9999, tx: -9999, ty: -9999 };
@@ -172,12 +180,13 @@ export function FingerprintField() {
         gl.viewport(0, 0, canvas.width, canvas.height);
         gl.clear(gl.COLOR_BUFFER_BIT);
         gl.uniform1f(uT, clock);
-        gl.uniform1f(uTilt, 0.62 + scrolled * 0.3);
+        gl.uniform1f(uTilt, 0.64 + scrolled * 0.34);
+        gl.uniform1f(uReach, REACH);
         gl.uniform1f(uUnit, frame.unit);
         gl.uniform1f(uDpr, dpr);
-        gl.uniform1f(uSweep, Math.sin(clock * 0.24) * 380 - 30);
+        gl.uniform1f(uSweep, Math.sin(clock * 0.42) * 460 - 30);
         gl.uniform2f(uRes, frame.w, frame.h);
-        gl.uniform2f(uCenter, frame.cx, frame.cy - scrolled * 60);
+        gl.uniform2f(uCenter, frame.cx, frame.cy - scrolled * 90);
         gl.uniform2f(uPtr, pointer.x, pointer.y);
         gl.uniform4f(uFade, ...frame.fade);
         gl.drawArrays(gl.POINTS, 0, points.length / 3);
@@ -255,7 +264,7 @@ function drawStill2d(canvas: HTMLCanvasElement, points: Float32Array, f: Frame, 
   };
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
   g.clearRect(0, 0, f.w, f.h);
-  const tilt = 0.62;
+  const tilt = 0.64;
   for (let k = 0; k < points.length; k += 3) {
     const i = points[k];
     const t = points[k + 1];
@@ -264,23 +273,23 @@ function drawStill2d(canvas: HTMLCanvasElement, points: Float32Array, f: Frame, 
     const a = t + i * 0.085;
     const x = rr * Math.cos(a) * 1.22;
     const z = rr * Math.sin(a);
-    const y = 26 * Math.sin(x * 0.011 + z * 0.017) + 10 * Math.sin(z * 0.03);
+    const y = 38 * Math.sin(x * 0.011 + z * 0.017) + 16 * Math.sin(z * 0.03);
     const p = 1300 / (1300 + z * Math.sin(tilt));
     const sx = f.cx + x * p * f.unit;
     const sy = f.cy + (z * Math.cos(tilt) - y) * p * f.unit;
-    const m = Math.exp(-Math.pow((x * 0.86 - z * 0.5 + 30) / 130, 2));
+    const m = Math.min(1, Math.exp(-Math.pow((x * 0.86 - z * 0.5 + 30) / 165, 2)) + 0.75 * Math.exp(-Math.pow((x * 0.5 + z * 0.86 - 24) / 120, 2)));
     const nx = sx / f.w;
     const ny = sy / f.h;
     const alpha =
-      Math.max(0, 1 - Math.pow(r / 740, 2.2)) *
-      (0.22 + 0.78 * smooth(f.fade[0], f.fade[1], nx)) *
+      Math.max(0, 1 - Math.pow(r / REACH, 2.2)) *
+      (0.2 + 0.8 * smooth(f.fade[0], f.fade[1], nx)) *
       smooth(f.fade[2], f.fade[3], ny) *
       (1 - smooth(0.86, 1, ny)) *
-      (0.34 + 0.66 * m);
+      (0.5 + 0.5 * m);
     if (alpha < 0.02 || nx < 0 || nx > 1 || ny < 0 || ny > 1) continue;
     g.fillStyle = `rgba(${Math.round(140 + 115 * m)},${Math.round(146 - 40 * m)},${Math.round(158 - 97 * m)},${alpha})`;
     g.beginPath();
-    g.arc(sx, sy, (0.9 + 1.1 * m) * p * f.unit + 0.3, 0, 7);
+    g.arc(sx, sy, (1.05 + 1.6 * m) * p * f.unit + 0.35, 0, 7);
     g.fill();
   }
 }

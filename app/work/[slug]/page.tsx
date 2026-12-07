@@ -90,14 +90,14 @@ export default async function CaseStudy({ params }: Props) {
         </Container>
       </header>
 
-      <section className="border-t border-line bg-surface py-14 md:py-20">
+      <section className="border-t border-line bg-surface py-12 md:py-16">
         <Container>
           <ProjectGallery project={project} />
           {project.note && <p className="mt-5 text-sm text-soft">{project.note}</p>}
         </Container>
       </section>
 
-      <section className="border-t border-line py-16 md:py-24">
+      <section className="border-t border-line py-14 md:py-20">
         <Container>
           <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
             <div>
@@ -138,12 +138,12 @@ export default async function CaseStudy({ params }: Props) {
 
           {project.highlights.length > 0 && (
             <>
-              <h2 className="display mt-20 text-[clamp(1.8rem,3.4vw,2.6rem)]">
+              <h2 className="display mt-16 text-[clamp(1.8rem,3.4vw,2.6rem)]">
                 What makes it <em>hold up</em>
               </h2>
               <ul className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
                 {project.highlights.map((item) => (
-                  <li key={item.title} className="card p-7">
+                  <li key={item.title} className="lift card p-7">
                     <h3 className="display text-xl">{item.title}</h3>
                     <p className="mt-3 leading-relaxed text-soft">{item.body}</p>
                   </li>
@@ -154,7 +154,8 @@ export default async function CaseStudy({ params }: Props) {
         </Container>
       </section>
 
-      <section className="contact-band border-t border-line py-16 md:py-24">
+      <section className="contact-band relative isolate overflow-clip border-t border-line py-14 md:py-20">
+        <div aria-hidden="true" className="contact-rings" />
         <Container>
           <div className="grid items-end gap-10 lg:grid-cols-[1.2fr_1fr]">
             <div>
@@ -174,7 +175,7 @@ export default async function CaseStudy({ params }: Props) {
                 </a>
               </div>
             </div>
-            <Link href={`/work/${next.slug}`} className="group card block p-7">
+            <Link href={`/work/${next.slug}`} className="lift group card block p-7">
               <span className="text-sm text-soft">Next case study</span>
               <span className="display mt-2 flex items-center justify-between gap-4 text-2xl">
                 {next.title}

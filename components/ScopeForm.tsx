@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { scopeForm, site, whatsappUrl } from "@/data/site";
-import { Alert, ArrowRight, Chat, Check } from "./ui";
+import { scopeForm, site, whatsappUrl, type IconName } from "@/data/site";
+import { Alert, ArrowRight, Chat, Check, Glyph } from "./ui";
 
 /**
  * The scope request form. It posts JSON to /api/scope (functions/api/scope.js,
@@ -21,6 +21,16 @@ type Status = "idle" | "sending" | "sent" | "failed";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+/** Icon for each "What do you need?" tile. Anything not listed gets the spark. */
+const needIcons: Record<string, IconName> = {
+  "Identity & access": "shield",
+  "AI agent": "chat",
+  "Automation or internal tool": "automation",
+  "Web or mobile app": "app",
+  "SaaS or portal": "platform",
+  Website: "web",
+};
+
 function check(field: Field, value: string): string | undefined {
   const v = value.trim();
   if (field === "name") return v.length < 2 ? "Enter your name." : undefined;
@@ -36,6 +46,7 @@ export function ScopeForm() {
   const [errors, setErrors] = useState<Errors>({});
   const [needs, setNeeds] = useState<string[]>([]);
   const [fallback, setFallback] = useState("");
+  const [sentNeeds, setSentNeeds] = useState<string[]>([]);
 
   useEffect(() => {
     opened.current = Date.now();
@@ -118,7 +129,9 @@ export function ScopeForm() {
         body: JSON.stringify(payload),
       });
       const body = (await res.json().catch(() => null)) as { ok?: boolean } | null;
-      setStatus(res.ok && body?.ok ? "sent" : "failed");
+      const ok = res.ok && !!body?.ok;
+      if (ok) setSentNeeds(needs);
+      setStatus(ok ? "sent" : "failed");
     } catch {
       setStatus("failed");
     }
@@ -126,18 +139,49 @@ export function ScopeForm() {
 
   if (status === "sent") {
     return (
-      <div ref={result} tabIndex={-1} role="status" className="card p-8 outline-none md:p-10">
-        <span className="grid h-14 w-14 place-items-center rounded-2xl bg-mint/15 text-mint">
-          <Check className="h-7 w-7" />
+      <div ref={result} tabIndex={-1} role="status" className="form-card card p-8 outline-none md:p-10">
+        <span className="sent-mark grid h-16 w-16 place-items-center rounded-2xl bg-mint/15 text-mint">
+          <Check className="h-8 w-8" />
         </span>
-        <h3 className="display mt-6 text-3xl">Request sent.</h3>
+        <h3 className="display mt-6 text-[2.2rem]">
+          Request <em>sent.</em>
+        </h3>
         <p className="mt-3 max-w-md text-lg leading-relaxed text-soft">
-          Thank you. We will reply by email with a clear plan, a timeline and a fixed price.
+          Thank you. Your request is with us{sentNeeds.length ? `: ${sentNeeds.join(", ")}` : ""}.
         </p>
-        <a href={whatsappUrl()} target="_blank" rel="noreferrer" className="btn btn-wa mt-8">
-          <Chat />
-          Talk sooner on WhatsApp
-        </a>
+
+        <h4 className="mt-8 font-semibold">What happens next</h4>
+        <ol className="mt-4 space-y-3">
+          {["We read your request.", "We reply by email with a plan, a timeline and a fixed price.", "You decide. Nothing is owed until you approve a scope."].map(
+            (step, i) => (
+              <li key={step} className="flex items-start gap-4">
+                <span className="grid h-8 w-8 flex-none place-items-center rounded-lg border border-accent/50 font-mono text-xs text-coral">
+                  {i + 1}
+                </span>
+                <span className="pt-1 text-soft">{step}</span>
+              </li>
+            ),
+          )}
+        </ol>
+
+        <div className="mt-9 flex flex-wrap gap-3">
+          <a href={whatsappUrl()} target="_blank" rel="noreferrer" className="btn btn-wa">
+            <Chat />
+            Talk sooner on WhatsApp
+          </a>
+          <button
+            type="button"
+            className="btn btn-ghost"
+            onClick={() => {
+              setNeeds([]);
+              setErrors({});
+              opened.current = Date.now();
+              setStatus("idle");
+            }}
+          >
+            Send another request
+          </button>
+        </div>
       </div>
     );
   }
@@ -159,7 +203,7 @@ export function ScopeForm() {
       method="post"
       noValidate
       aria-labelledby="contact-title"
-      className="card grid gap-6 p-6 md:p-9"
+      className="form-card card grid gap-6 p-6 md:p-9"
     >
       <div className="grid gap-6 sm:grid-cols-2">
         <div className="field">
@@ -206,10 +250,12 @@ export function ScopeForm() {
       </div>
 
       <fieldset>
-        <legend className="legend">What do you need?</legend>
-        <div className="mt-3 flex flex-wrap gap-2">
+        <legend className="legend">
+          What do you need? <span className="font-normal text-faint">(pick all that apply)</span>
+        </legend>
+        <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
           {scopeForm.needs.map((need) => (
-            <label key={need} className="choice">
+            <label key={need} className="need-tile last:odd:sm:col-span-2">
               <input
                 type="checkbox"
                 name="needs"
@@ -217,7 +263,13 @@ export function ScopeForm() {
                 checked={needs.includes(need)}
                 onChange={(e) => setNeeds((list) => (e.target.checked ? [...list, need] : list.filter((n) => n !== need)))}
               />
-              <span>{need}</span>
+              <span className="need-icon">
+                <Glyph name={needIcons[need] ?? "spark"} className="h-[1.1rem] w-[1.1rem]" />
+              </span>
+              <span className="flex-1">{need}</span>
+              <span className="need-check">
+                <Check className="h-3 w-3" />
+              </span>
             </label>
           ))}
         </div>

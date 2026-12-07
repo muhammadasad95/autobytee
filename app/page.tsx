@@ -4,7 +4,7 @@ import { Faq } from "@/components/Faq";
 import { Hero } from "@/components/Hero";
 import { Marquee } from "@/components/Marquee";
 import { Process } from "@/components/Process";
-import { Proof } from "@/components/Proof";
+import { Results } from "@/components/Results";
 import { Services } from "@/components/Services";
 import { Work } from "@/components/Work";
 import type { Metadata } from "next";
@@ -33,7 +33,7 @@ export default function Home() {
       <Services />
       <Work />
       <Process />
-      <Proof />
+      <Results />
       <About />
       <Faq />
       <Contact />

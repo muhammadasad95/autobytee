@@ -170,8 +170,8 @@ export const services: {
     title: "Custom AI Agents",
     icon: "chat",
     outcome: "Customers answered day and night, on the channels they already use.",
-    body: "Chat and voice agents for WhatsApp, your website and the phone. They answer from facts you approve, qualify leads, take bookings and hand over to a person when it matters.",
-    includes: ["WhatsApp agents", "Website chat", "Voice agents", "Human handover"],
+    body: "Multilingual chat and voice agents for WhatsApp, your website and the phone. They answer from facts you approve, in your customer's language, qualify leads, take bookings and hand over to a person when it matters.",
+    includes: ["WhatsApp agents", "Website chat", "Voice agents", "Multilingual"],
   },
   {
     title: "Workflow Automation & Internal Tools",
@@ -278,12 +278,15 @@ export const terms: { icon: IconName; title: string; body: string }[] = [
 
 /* ---------- Proof ---------- */
 
-/** Every figure comes from a case study in data/projects.ts (`slug`). */
-export const proof = [
-  { value: "15", label: "applications signed in through one multi-tenant identity platform", slug: "enterprise-iam" },
-  { value: "756", label: "automated tests behind the school management system", slug: "school-management-system" },
-  { value: "94", label: "stocks scored after every market close on Cyrren PSX", slug: "cyrren-psx" },
-  { value: "~1 s", label: "from a spoken question to Sara's answer", slug: "sara-ai-insurance-agent" },
+/**
+ * Headline numbers for the Results section. Each one is backed by something on
+ * this site (`href`). A fourth, the number of live builds, is counted from
+ * data/projects.ts.
+ */
+export const results = [
+  { value: 15, suffix: "", label: "applications on one identity platform", source: "Enterprise IAM Platform", href: "/work/enterprise-iam" },
+  { value: 100, suffix: "%", label: "of the code and accounts belong to the client", source: "How we work", href: "/#process" },
+  { value: 756, suffix: "", label: "automated tests behind one school platform", source: "Smart School", href: "/work/school-management-system" },
 ];
 
 export const ownership = {
@@ -299,7 +302,7 @@ export const ownership = {
 /**
  * Client testimonials. Add real quotes only, with the person's permission:
  *   { quote: "…", name: "Full name", role: "Job title", company: "Company" }
- * The block stays hidden while this list is empty.
+ * The row shows the first three and stays hidden while this list is empty.
  */
 export const testimonials: { quote: string; name: string; role: string; company?: string }[] = [];
 
@@ -309,13 +312,16 @@ export const about = {
   statement:
     "The people who plan your project have designed, shipped and still run their own live products. We scope like owners, because on our own products we are.",
   detail:
-    "Autobytee is led by Muhammad Asad, a Principal Engineer who designed and ran an enterprise multi-tenant IAM platform serving 15 applications. Our own builds include the Cyrren PSX analytics platform, the Sara AI agents and a multi-campus school management system, and we work with businesses anywhere in the world.",
+    "Autobytee is led by Muhammad Asad, a Principal Engineer who designed and ran an enterprise multi-tenant IAM platform serving 15 applications. Our own builds include the Cyrren PSX analytics platform, the Sara AI agents and Smart School, a multi-campus school ecosystem, and we work with businesses anywhere in the world.",
+  detail2:
+    "That identity background shapes everything we build. Who can sign in, what each role can see and do, and how every change is recorded are decided at the start of a project, whether it is an AI agent on WhatsApp, a client portal or a platform for many organisations. It is why Smart School keeps every school's data apart, denies access by default and has an audit log nobody can edit.",
   /** Short facts shown under the paragraph. */
   glance: [
     { label: "Core practice", value: "Identity and access management" },
     { label: "Led by", value: "A Principal Engineer who has run IAM in production" },
     { label: "Where", value: "Registered in Pakistan, working remotely worldwide" },
     { label: "Terms", value: "Fixed scope, billed by milestone, in USD or PKR" },
+    { label: "Also built", value: "AI agents, a multi-campus school platform, a market analytics product" },
   ],
   principles: [
     { icon: "shield", title: "Access is designed in", body: "Who can see and do what is decided at the start of a build, not patched on before launch." },
@@ -325,7 +331,9 @@ export const about = {
   ] satisfies { icon: IconName; title: string; body: string }[],
 };
 
-/* ---------- FAQ ---------- */
+/* ---------- FAQ ----------
+ * Ordered by what buyers ask first: ownership, money and timing.
+ */
 
 export const faqs = [
   {
@@ -339,6 +347,10 @@ export const faqs = [
   {
     q: "How long does a project take?",
     a: "It depends on scope, so we scope first. As a reference point, a 12-module B2B booking portal with card and wallet payments was planned as 5 milestones over roughly 16 weeks. Websites and chatbots are much shorter, and you get a dated plan before we start.",
+  },
+  {
+    q: "How do we start?",
+    a: "Fill in the scope request form or message us on WhatsApp with a short description of what you need. We reply with a clear plan, a timeline and a fixed price.",
   },
   {
     q: "What identity and access work do you take on?",
@@ -364,10 +376,13 @@ export const faqs = [
     q: "What technology do you use?",
     a: "Node.js, NestJS, React, Next.js and TypeScript for most builds, PostgreSQL for data, Cloudflare for hosting and edge services, and Stripe for payments. For AI work we pick the model and voice stack that fits the job.",
   },
-  {
-    q: "How do we start?",
-    a: "Fill in the scope request form or message us on WhatsApp with a short description of what you need. We reply with a clear plan, a timeline and a fixed price.",
-  },
+];
+
+/** What happens after someone gets in touch, shown beside the form. */
+export const nextSteps = [
+  "Send the form, or message us on WhatsApp.",
+  "We reply with a plan, a timeline and a fixed price.",
+  "You decide. Nothing is owed until you approve a scope.",
 ];
 
 /* ---------- Scope request form ---------- */

@@ -35,7 +35,9 @@
   --ember-tint: rgb(255 106 61 / 0.14);
   --mint-tint: rgb(95 221 176 / 0.1);
   --shadow-card: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 30px 60px -34px rgb(0 0 0 / 0.9);
-  --shadow-float: 0 1px 0 rgb(255 255 255 / 0.08) inset, 0 60px 90px -40px #000, 0 30px 60px -30px rgb(255 106 61 / 0.25);
+  --shadow-float: 0 1px 0 rgb(255 255 255 / 0.1) inset, 0 44px 70px -40px rgb(0 0 0 / 0.85), 0 30px 70px -24px rgb(255 106 61 / 0.5);
+  --shadow-deep: 0 1px 0 rgb(255 255 255 / 0.06) inset, 0 50px 90px -40px #000, 0 24px 44px -28px rgb(0 0 0 / 0.9);
+  --shadow-hover: 0 1px 0 rgb(255 255 255 / 0.1) inset, 0 70px 110px -42px #000, 0 30px 70px -30px rgb(255 106 61 / 0.4);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -163,7 +165,16 @@ section[tabindex="-1"]:focus {
       border-color 0.3s ease,
       color 0.3s ease,
       box-shadow 0.4s var(--ease),
-      translate 0.4s var(--ease);
+      translate 0.4s var(--ease),
+      scale 0.4s var(--ease);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn:hover,
+    .btn:active {
+      translate: none;
+      scale: none;
+    }
   }
 
   .btn-sm {
@@ -182,15 +193,36 @@ section[tabindex="-1"]:focus {
       0 18px 40px -16px rgb(255 106 61 / 0.7);
   }
 
+  /* A band of light crosses the button on hover. */
+  .btn-primary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.45) 50%, transparent 70%);
+    background-size: 250% 100%;
+    background-position: 130% 0;
+    transition: background-position 0.7s var(--ease);
+  }
+
   .btn-primary:hover {
     translate: 0 -2px;
+    scale: 1.04;
     box-shadow:
-      0 1px 0 rgb(255 255 255 / 0.45) inset,
-      0 24px 50px -16px rgb(255 106 61 / 0.85);
+      0 1px 0 rgb(255 255 255 / 0.5) inset,
+      0 0 0 1px rgb(255 190 160 / 0.5),
+      0 26px 60px -14px rgb(255 106 61 / 0.95),
+      0 0 44px -6px rgb(255 106 61 / 0.6);
+  }
+
+  .btn-primary:hover::before {
+    background-position: -30% 0;
   }
 
   .btn-primary:active {
     translate: 0 0;
+    scale: 0.98;
   }
 
   .btn-ghost {
@@ -202,6 +234,13 @@ section[tabindex="-1"]:focus {
   .btn-ghost:hover {
     border-color: var(--paper);
     background: rgb(246 244 240 / 0.08);
+    translate: 0 -1px;
+    scale: 1.02;
+  }
+
+  .btn-ghost:active,
+  .btn-wa:active {
+    scale: 0.98;
   }
 
   /* WhatsApp: the one place mint is an action colour. */
@@ -218,6 +257,9 @@ section[tabindex="-1"]:focus {
   .btn-wa:hover {
     border-color: var(--mint);
     background: rgb(95 221 176 / 0.18);
+    translate: 0 -1px;
+    scale: 1.02;
+    box-shadow: 0 18px 40px -18px rgb(95 221 176 / 0.6);
   }
 
   .btn[disabled] {
@@ -474,6 +516,90 @@ section[tabindex="-1"]:focus {
     outline: 2px solid var(--coral);
     outline-offset: 3px;
   }
+
+  /* "What do you need?" tiles: a checkbox drawn as a row with an icon and a tick. */
+  .need-tile {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3.5rem;
+    padding: 0.6rem 0.9rem;
+    border-radius: 0.85rem;
+    border: 1px solid var(--line-strong);
+    background: rgb(20 23 28 / 0.7);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--fog);
+    cursor: pointer;
+    transition:
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      color 0.25s ease;
+  }
+
+  .need-tile input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .need-icon {
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    flex: none;
+    border-radius: 0.6rem;
+    background: rgb(246 244 240 / 0.06);
+    color: var(--fog);
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease;
+  }
+
+  .need-check {
+    display: grid;
+    place-items: center;
+    width: 1.35rem;
+    height: 1.35rem;
+    flex: none;
+    border-radius: 0.4rem;
+    border: 1.5px solid var(--line-strong);
+    color: transparent;
+    transition:
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      color 0.25s ease;
+  }
+
+  .need-tile:hover {
+    border-color: var(--fog);
+    color: var(--paper);
+  }
+
+  .need-tile:has(input:checked) {
+    border-color: var(--ember);
+    background: var(--ember-tint);
+    color: var(--paper);
+  }
+
+  .need-tile:has(input:checked) .need-icon {
+    background: var(--ember);
+    color: var(--on-ember);
+  }
+
+  .need-tile:has(input:checked) .need-check {
+    background: var(--ember);
+    border-color: var(--ember);
+    color: var(--on-ember);
+  }
+
+  .need-tile:has(input:focus-visible) {
+    outline: 2px solid var(--coral);
+    outline-offset: 3px;
+  }
 }
 
 /* ---------- 3D tilt cards ----------
@@ -487,7 +613,7 @@ section[tabindex="-1"]:focus {
   --mx: 50%;
   --my: 50%;
   --hl: 0;
-  transform: perspective(1200px) rotateX(var(--rx)) rotateY(var(--ry));
+  transform: perspective(1200px) translateY(var(--ty, 0px)) rotateX(var(--rx)) rotateY(var(--ry));
   transform-style: preserve-3d;
 }
 
@@ -545,6 +671,100 @@ section[tabindex="-1"]:focus {
   }
 }
 
+/* ---------- Cards that rise on hover ----------
+ * Deeper resting shadow, then a lift, an ember edge and an ember glow.
+ * Works on its own or together with .tilt (which reads --ty).
+ */
+.lift {
+  box-shadow: var(--shadow-deep);
+  transition:
+    transform 0.6s var(--ease),
+    translate 0.6s var(--ease),
+    box-shadow 0.5s var(--ease),
+    border-color 0.4s ease;
+}
+
+.lift:hover,
+.lift:focus-within {
+  border-color: rgb(255 106 61 / 0.45);
+  box-shadow: var(--shadow-hover);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lift.tilt:hover,
+  .lift.tilt:focus-within {
+    --ty: -6px;
+  }
+
+  .lift:not(.tilt):hover {
+    translate: 0 -6px;
+  }
+
+  .lift .shot img {
+    transition: scale 0.9s var(--ease);
+  }
+
+  .lift:hover .shot img {
+    scale: 1.035;
+  }
+}
+
+/* Status badge over a case-study picture. */
+.status-badge {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2rem;
+  padding: 0.3rem 0.85rem 0.3rem 0.7rem;
+  border-radius: 99px;
+  border: 1px solid rgb(246 244 240 / 0.22);
+  background: rgb(7 8 10 / 0.82);
+  backdrop-filter: blur(8px);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--paper);
+  box-shadow: 0 10px 30px -10px #000;
+}
+
+.status-badge.is-live {
+  border-color: rgb(95 221 176 / 0.6);
+  box-shadow:
+    0 10px 30px -10px #000,
+    0 0 24px -6px rgb(95 221 176 / 0.6);
+}
+
+/* Mint dot with a ring that pulses outward: "this is running now". */
+.live-dot {
+  position: relative;
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--mint);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .live-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--mint);
+    animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+}
+
+@keyframes ping {
+  70%,
+  100% {
+    scale: 2.8;
+    opacity: 0;
+  }
+}
+
 /* ---------- Scroll reveals ----------
  * components/Reveal.tsx adds data-in the first time an element enters the
  * viewport. The hidden state exists only under html[data-js], which the boot
@@ -553,11 +773,11 @@ section[tabindex="-1"]:focus {
 @media (prefers-reduced-motion: no-preference) {
   html[data-js] [data-reveal] {
     opacity: 0;
-    translate: 0 28px;
+    translate: 0 24px;
     transition:
-      opacity 0.9s var(--ease),
-      translate 0.9s var(--ease);
-    transition-delay: calc(var(--i, 0) * 80ms);
+      opacity 0.75s var(--ease),
+      translate 0.75s var(--ease);
+    transition-delay: calc(var(--i, 0) * 70ms);
   }
 
   html[data-js] [data-reveal="left"] {
@@ -677,7 +897,8 @@ section[tabindex="-1"]:focus {
   isolation: isolate;
   overflow: clip;
   background:
-    radial-gradient(60rem 36rem at 74% 30%, rgb(255 106 61 / 0.15), transparent 70%),
+    radial-gradient(62rem 38rem at 76% 34%, rgb(255 106 61 / 0.24), transparent 70%),
+    radial-gradient(30rem 22rem at 96% 78%, rgb(255 155 122 / 0.1), transparent 70%),
     linear-gradient(180deg, #0a0b0e, var(--ink));
 }
 
@@ -793,14 +1014,37 @@ section[tabindex="-1"]:focus {
   height: 620px;
   transform-origin: 0 0;
   transform: scale(var(--s));
-  perspective: 1500px;
+  perspective: 1150px;
+}
+
+/* Soft ember light behind the cards. */
+.stage-bloom {
+  position: absolute;
+  inset: 8% -6% 2% -6%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 106 61 / 0.5), rgb(255 106 61 / 0.16) 55%, transparent);
+  filter: blur(46px);
+  opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stage-bloom {
+    animation: bloom 7s ease-in-out infinite;
+  }
+}
+
+@keyframes bloom {
+  50% {
+    opacity: 1;
+    scale: 1.08;
+  }
 }
 
 .stage-plane {
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
-  transform: rotateX(var(--px, 0deg)) rotateY(var(--py, 0deg));
+  transform: rotateX(calc(var(--px, 0deg) + var(--sx, 0deg))) rotateY(var(--py, 0deg));
   transition: transform 0.9s var(--ease);
 }
 
@@ -809,12 +1053,20 @@ section[tabindex="-1"]:focus {
   transform-style: preserve-3d;
 }
 
+/*
+ * The wrapper floats and wobbles; the card inside fades in. The fade is kept
+ * off the wrapper on purpose: an element with an opacity animation is flattened
+ * by the browser, which would break the depth order of the three cards.
+ */
 @media (prefers-reduced-motion: no-preference) {
   .fc-pos {
-    animation:
-      card-in 1.2s var(--ease) both,
-      float var(--dur, 8s) ease-in-out infinite;
-    animation-delay: calc(var(--i, 0) * 140ms + 500ms), var(--delay, 0s);
+    animation: float var(--dur, 8s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+  }
+
+  .fc {
+    animation: card-in 1.2s var(--ease) both;
+    animation-delay: calc(var(--i, 0) * 140ms + 500ms);
   }
 }
 
@@ -827,7 +1079,8 @@ section[tabindex="-1"]:focus {
 
 @keyframes float {
   50% {
-    translate: 0 -12px;
+    translate: 0 -18px;
+    rotate: 1 0.4 0 var(--wob, 2deg);
   }
 }
 
@@ -966,17 +1219,24 @@ section[tabindex="-1"]:focus {
 
 .faq .mark {
   transition:
-    rotate 0.35s var(--ease),
     background-color 0.3s ease,
     color 0.3s ease,
     border-color 0.3s ease;
 }
 
+.faq .mark svg {
+  transition: rotate 0.35s var(--ease);
+}
+
 .faq[open] .mark {
-  rotate: 45deg;
   background: var(--ember);
   border-color: var(--ember);
   color: var(--on-ember);
+}
+
+/* The plus turns into a cross. */
+.faq[open] .mark svg {
+  rotate: 45deg;
 }
 
 .faq summary:hover .mark {
@@ -1003,13 +1263,91 @@ section[tabindex="-1"]:focus {
   }
 }
 
-/* ---------- Contact band ---------- */
+/* ---------- Results band ---------- */
+
+.results-band {
+  background:
+    radial-gradient(40rem 16rem at 0% 0%, rgb(255 106 61 / 0.16), transparent 70%),
+    linear-gradient(160deg, rgb(27 31 38 / 0.9), var(--slate) 55%);
+  box-shadow: var(--shadow-deep);
+}
+
+/* ---------- FAQ cards ---------- */
+
+.faq-card {
+  border: 1px solid var(--line-mid);
+  border-radius: 1.1rem;
+  background: rgb(20 23 28 / 0.6);
+  transition:
+    border-color 0.4s ease,
+    background-color 0.4s ease,
+    box-shadow 0.5s var(--ease);
+}
+
+.faq-card:hover {
+  border-color: rgb(246 244 240 / 0.3);
+}
+
+.faq-card[open] {
+  border-color: rgb(255 106 61 / 0.5);
+  background: var(--slate);
+  box-shadow: 0 30px 60px -40px rgb(255 106 61 / 0.45);
+}
+
+/* ---------- Contact band (the closing section) ---------- */
 
 .contact-band {
   background:
-    radial-gradient(50rem 30rem at 12% 0%, rgb(255 106 61 / 0.16), transparent 70%),
-    radial-gradient(40rem 26rem at 100% 100%, rgb(255 155 122 / 0.08), transparent 70%),
+    radial-gradient(56rem 34rem at 8% 6%, rgb(255 106 61 / 0.28), transparent 70%),
+    radial-gradient(44rem 28rem at 100% 100%, rgb(255 155 122 / 0.12), transparent 70%),
     var(--graphite);
+}
+
+/* Fingerprint-like rings behind the heading. */
+.contact-rings {
+  position: absolute;
+  z-index: -1;
+  left: -22rem;
+  top: -20rem;
+  width: 66rem;
+  height: 66rem;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle at 50% 50%, transparent 0 21px, rgb(255 132 92 / 0.3) 21px 22.5px);
+  mask-image: radial-gradient(closest-side, #000 12%, transparent 78%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .contact-rings {
+    animation: rings 14s ease-in-out infinite;
+  }
+}
+
+@keyframes rings {
+  50% {
+    scale: 1.06;
+    opacity: 0.7;
+  }
+}
+
+.form-card {
+  border-color: rgb(255 106 61 / 0.28);
+  box-shadow:
+    var(--shadow-deep),
+    0 50px 130px -50px rgb(255 106 61 / 0.5);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sent-mark {
+    animation: pop 0.7s var(--ease) both;
+  }
+}
+
+@keyframes pop {
+  from {
+    scale: 0.4;
+    opacity: 0;
+  }
 }
 
 /* ---------- Floating WhatsApp button ---------- */

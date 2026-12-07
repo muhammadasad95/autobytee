@@ -62,7 +62,10 @@ export function ProjectGallery({ project }: { project: Project }) {
             height={H}
             loading={i === 0 ? "eager" : "lazy"}
             decoding="async"
-            className={`h-auto w-full rounded-2xl border border-line-mid ${i === 0 || media.length === 2 ? "md:col-span-2" : ""}`}
+            className={`h-auto w-full rounded-2xl border border-line-mid ${
+              // The first picture is full width, and so is the last when it would otherwise sit alone.
+              i === 0 || (i === media.length - 1 && media.length % 2 === 0) ? "md:col-span-2" : ""
+            }`}
           />
         ),
       )}

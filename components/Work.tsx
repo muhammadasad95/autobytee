@@ -6,13 +6,31 @@ import { Reveal } from "./Reveal";
 import { Tilt } from "./Tilt";
 import { ArrowRight, ArrowUpRight, Section, SectionHead } from "./ui";
 
+/** Status badge laid over the top corner of the picture. Live builds get a pulsing dot. */
 function Status({ project }: { project: Project }) {
   if (!project.status) return null;
+  const live = project.status.tone === "live";
   return (
-    <span className="flex items-center gap-2 text-sm text-soft">
-      <span className={`h-2 w-2 rounded-full ${project.status.tone === "live" ? "bg-mint" : "bg-coral"}`} />
+    <span className={`status-badge ${live ? "is-live" : ""}`}>
+      <span className={live ? "live-dot" : "h-2 w-2 rounded-full bg-coral"} />
       {project.status.label}
     </span>
+  );
+}
+
+/** The picture with its badge. */
+function Shot({ project, parallax = false }: { project: Project; parallax?: boolean }) {
+  return (
+    <div className="shot relative h-full overflow-hidden rounded-xl">
+      {parallax ? (
+        <Parallax amount={14} className="h-full scale-[1.06]">
+          <ProjectVisual project={project} />
+        </Parallax>
+      ) : (
+        <ProjectVisual project={project} />
+      )}
+      <Status project={project} />
+    </div>
   );
 }
 
@@ -22,8 +40,8 @@ function Facts({ project, className = "" }: { project: Project; className?: stri
     <dl className={`flex flex-wrap gap-x-10 gap-y-4 ${className}`}>
       {project.facts.slice(0, 3).map((fact) => (
         <div key={fact.label} className="flex flex-col">
-          <dt className="order-2 mt-1 max-w-[12rem] text-sm text-soft">{fact.label}</dt>
-          <dd className="display text-3xl text-coral">{fact.value}</dd>
+          <dt className="order-2 mt-1.5 max-w-[12rem] text-sm text-soft">{fact.label}</dt>
+          <dd className="display text-[2.9rem] leading-none text-coral">{fact.value}</dd>
         </div>
       ))}
     </dl>
@@ -56,19 +74,14 @@ function Actions({ project }: { project: Project }) {
 function Featured({ project, flip = false }: { project: Project; flip?: boolean }) {
   return (
     <Reveal>
-      <Tilt as="article" max={2.5} className="card p-4 md:p-5">
+      <Tilt as="article" max={4} className="lift card p-4 md:p-5">
         <div className={`grid gap-6 lg:gap-10 ${flip ? "lg:grid-cols-[1fr_1.3fr]" : "lg:grid-cols-[1.3fr_1fr]"}`}>
-          <div className={`tilt-lift aspect-[16/10] overflow-hidden rounded-xl ${flip ? "lg:order-2" : ""}`}>
-            <Parallax amount={14} className="h-full scale-[1.06]">
-              <ProjectVisual project={project} />
-            </Parallax>
+          <div className={`tilt-lift aspect-[16/10] ${flip ? "lg:order-2" : ""}`}>
+            <Shot project={project} parallax />
           </div>
           <div className={`flex flex-col p-3 md:p-5 lg:py-8 ${flip ? "lg:pr-0" : "lg:pl-0"}`}>
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="tag border-accent/50 text-fg">{project.categories[0]}</span>
-              <Status project={project} />
-            </div>
-            <h3 className="display mt-5 text-[clamp(1.8rem,3vw,2.6rem)]">{project.title}</h3>
+            <p className="text-sm font-semibold text-coral">{project.categories.join(" · ")}</p>
+            <h3 className="display mt-3 text-[clamp(1.9rem,3.2vw,2.8rem)]">{project.title}</h3>
             <p className="mt-4 text-lg leading-relaxed text-soft">{project.tagline}</p>
             <Facts project={project} className="mt-7" />
             <div className="mt-auto pt-8">
@@ -84,18 +97,21 @@ function Featured({ project, flip = false }: { project: Project; flip?: boolean 
 function Card({ project, index }: { project: Project; index: number }) {
   return (
     <Reveal index={index % 2}>
-      <Tilt as="article" max={4} className="card flex h-full flex-col p-4 md:p-5">
+      <Tilt as="article" max={6.5} className="lift card flex h-full flex-col p-4 md:p-5">
         <div className="tilt-lift aspect-[16/10]">
-          <ProjectVisual project={project} />
+          <Shot project={project} />
         </div>
-        <div className="flex flex-1 flex-col p-3 pt-6 md:p-4 md:pt-7">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="tag">{project.categories[0]}</span>
-            <Status project={project} />
-          </div>
-          <h3 className="display mt-4 text-[1.7rem]">{project.title}</h3>
+        <div className="flex flex-1 flex-col p-3 pt-6 md:p-4 md:pt-6">
+          <p className="text-sm font-semibold text-coral">{project.categories.join(" · ")}</p>
+          <h3 className="display mt-2.5 text-[1.8rem]">{project.title}</h3>
           <p className="mt-3 leading-relaxed text-soft">{project.tagline}</p>
-          <div className="mt-auto pt-7">
+          {project.facts[0] && (
+            <p className="mt-5 flex items-baseline gap-3 border-t border-line pt-5">
+              <span className="display text-[2.4rem] leading-none text-coral">{project.facts[0].value}</span>
+              <span className="text-[0.95rem] text-soft">{project.facts[0].label}</span>
+            </p>
+          )}
+          <div className="mt-auto pt-6">
             <Actions project={project} />
           </div>
         </div>
@@ -122,7 +138,7 @@ export function Work() {
         Identity platforms, AI agents, portals and products. Live links where the build is public; names withheld where it is not.
       </SectionHead>
 
-      <div className="mt-14 space-y-6">
+      <div className="mt-10 space-y-6">
         <Featured project={lead} />
         {second && <Featured project={second} flip />}
         <div className="grid gap-6 md:grid-cols-2">
