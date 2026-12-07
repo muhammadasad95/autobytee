@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { categories, projects, type Category, type Project } from "@/data/projects";
 import { Cover } from "./Covers";
-import { ArrowUpRight, Close, Heading, Section } from "./ui";
+import { Reveal } from "./Reveal";
+import { Accent, ArrowUpRight, Close, Eyebrow, Heading, Section } from "./ui";
 
 type Filter = "All" | Category;
 
@@ -12,7 +13,7 @@ function Status({ status }: { status: Project["status"] }) {
   const live = status.tone === "live";
   return (
     <span className="inline-flex items-center gap-2 text-sm font-medium">
-      <span className={`h-2 w-2 rounded-full ${live ? "bg-volt" : "bg-amber-300"}`} />
+      <span className={`h-2 w-2 rounded-full ${live ? "bg-accent" : "bg-amber-300"}`} />
       {status.label}
     </span>
   );
@@ -25,7 +26,7 @@ function LiveLink({ links }: { links: Project["links"] }) {
       href={links.live}
       target="_blank"
       rel="noreferrer"
-      className="inline-flex items-center gap-1 text-sm font-medium text-volt underline-offset-4 hover:underline"
+      className="inline-flex items-center gap-1 text-sm font-medium text-accent underline-offset-4 hover:underline"
     >
       {new URL(links.live).hostname} <ArrowUpRight />
     </a>
@@ -84,63 +85,61 @@ export function Projects() {
   }, []);
 
   return (
-    <Section id="projects" tone="night">
-      <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
-        <Heading>Work we have shipped.</Heading>
-        <div role="group" aria-label="Filter work" className="flex flex-wrap gap-2">
+    <Section id="projects">
+      <Reveal className="flex flex-col items-center text-center">
+        <Eyebrow>Work</Eyebrow>
+        <Heading className="mt-5">
+          Work we have <Accent>shipped.</Accent>
+        </Heading>
+        <div role="group" aria-label="Filter work" className="mt-9 flex flex-wrap justify-center gap-2.5">
           {(["All", ...categories] as Filter[]).map((item) => (
             <button
               key={item}
               type="button"
               aria-pressed={filter === item}
               onClick={() => setFilter(item)}
-              className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
-                filter === item ? "bg-[#eaf0ff] text-ink" : "bg-white/[0.07] text-haze hover:text-white"
-              }`}
+              className="filter-pill"
             >
               {item}
             </button>
           ))}
         </div>
-      </div>
+      </Reveal>
 
-      <ul className="mt-14 grid grid-flow-dense gap-x-6 gap-y-14 md:grid-cols-2 lg:grid-cols-6">
-        {visible.map((project) => {
-          const wide = project.wide && filter === "All";
-          return (
-            <li
-              key={project.slug}
-              onPointerMove={tilt}
-              onPointerLeave={untilt}
-              className={`work-card flex flex-col ${wide ? "md:col-span-2 lg:col-span-4" : "lg:col-span-2"}`}
-            >
-              <div className={`work-cover flex-1 ${wide ? "aspect-[16/8]" : "aspect-[16/10]"}`}>
+      {/* Keyed by filter so a new selection replays the staggered entrance. */}
+      <ul key={filter} className="mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        {visible.map((project, i) => (
+          <Reveal as="li" key={project.slug} index={i % 3} className="flex flex-col">
+            <div onPointerMove={tilt} onPointerLeave={untilt} className="work-card">
+              <div className="work-cover relative aspect-[16/10]">
                 <Cover slug={project.slug} />
+                {project.status && (
+                  <span className="pill absolute left-3 top-3 border-line-strong bg-ground/75 text-fg backdrop-blur">
+                    <Status status={project.status} />
+                  </span>
+                )}
               </div>
+            </div>
 
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-                <Status status={project.status} />
-                <LiveLink links={project.links} />
-              </div>
-              <h3 className="font-display mt-2 text-3xl font-semibold leading-tight">{project.title}</h3>
-              <p className="mt-2 max-w-xl leading-relaxed text-haze">{project.tagline}</p>
+            <h3 className="font-display mt-5 text-2xl font-semibold leading-tight">{project.title}</h3>
+            <p className="mt-2 leading-relaxed text-soft">{project.tagline}</p>
 
+            <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-5">
               {!project.draft && (
-                <div className="mt-4">
-                  <button
-                    type="button"
-                    onClick={() => open(project)}
-                    aria-haspopup="dialog"
-                    className="rounded-full border border-white/20 px-4 py-2 text-sm font-semibold transition-colors hover:border-volt hover:text-volt"
-                  >
-                    Read the case study
-                    <span className="sr-only">: {project.title}</span>
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => open(project)}
+                  aria-haspopup="dialog"
+                  className="btn btn-ghost px-4 py-2.5 text-sm"
+                >
+                  Read the case study
+                  <span className="sr-only">: {project.title}</span>
+                </button>
               )}
-            </li>
-          );
-        })}
+              <LiveLink links={project.links} />
+            </div>
+          </Reveal>
+        ))}
       </ul>
 
       {/* Case-study drawer. Native modal: focus containment, Esc and focus return come from the browser. */}
@@ -148,16 +147,12 @@ export function Projects() {
         <div className="flex items-start justify-between gap-4 px-6 pb-5 pt-6 sm:px-10 sm:pt-8">
           <div>
             <Status status={active.status} />
-            <h1 id="case-title" className="font-display mt-2 text-4xl font-semibold leading-none sm:text-5xl">
+            <h2 id="case-title" className="font-display mt-2 text-4xl font-semibold leading-none sm:text-5xl">
               {active.title}
-            </h1>
+            </h2>
           </div>
           <form method="dialog">
-            <button
-              autoFocus
-              aria-label="Close case study"
-              className="grid h-11 w-11 place-items-center rounded-full bg-white/10 transition-colors hover:bg-white/20"
-            >
+            <button autoFocus aria-label="Close case study" className="icon-btn">
               <Close />
             </button>
           </form>
@@ -170,24 +165,24 @@ export function Projects() {
           <LiveLink links={active.links} />
 
           <section>
-            <h2 className="text-sm font-semibold text-volt">The problem</h2>
+            <h3 className="text-sm font-semibold text-accent">The problem</h3>
             <p className="mt-3 text-xl leading-relaxed">{active.problem}</p>
           </section>
 
           <section>
-            <h2 className="text-sm font-semibold text-volt">How it works</h2>
+            <h3 className="text-sm font-semibold text-accent">How it works</h3>
             <ol className="mt-5">
               {active.architecture.map((item, i) => (
                 <li key={item.step} className="relative flex gap-5 pb-7 last:pb-0">
                   {i < active.architecture.length - 1 && (
-                    <span aria-hidden="true" className="absolute left-[15px] top-8 h-full w-px bg-white/15" />
+                    <span aria-hidden="true" className="absolute left-[15px] top-8 h-full w-px bg-line" />
                   )}
-                  <span className="relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-byte text-sm font-semibold">
+                  <span className="relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-accent2 text-sm font-semibold text-white">
                     {i + 1}
                   </span>
                   <div>
-                    <h3 className="text-lg font-semibold">{item.step}</h3>
-                    <p className="mt-1 leading-relaxed text-haze">{item.detail}</p>
+                    <h4 className="text-lg font-semibold">{item.step}</h4>
+                    <p className="mt-1 leading-relaxed text-soft">{item.detail}</p>
                   </div>
                 </li>
               ))}
@@ -195,12 +190,12 @@ export function Projects() {
           </section>
 
           <section>
-            <h2 className="text-sm font-semibold text-volt">Engineering highlights</h2>
-            <dl className="mt-4 divide-y divide-white/10 border-y border-white/10">
+            <h3 className="text-sm font-semibold text-accent">Engineering highlights</h3>
+            <dl className="mt-4 divide-y divide-line border-y border-line">
               {active.highlights.map((item) => (
                 <div key={item.title} className="py-5">
                   <dt className="text-lg font-semibold">{item.title}</dt>
-                  <dd className="mt-1.5 leading-relaxed text-haze">{item.body}</dd>
+                  <dd className="mt-1.5 leading-relaxed text-soft">{item.body}</dd>
                 </div>
               ))}
             </dl>
@@ -210,7 +205,7 @@ export function Projects() {
             <dl className="grid grid-cols-3 gap-4">
               {active.facts.map((fact) => (
                 <div key={fact.label} className="flex flex-col">
-                  <dt className="order-2 text-sm text-haze">{fact.label}</dt>
+                  <dt className="order-2 text-sm text-soft">{fact.label}</dt>
                   <dd className="font-display order-1 text-5xl font-semibold">{fact.value}</dd>
                 </div>
               ))}
@@ -218,11 +213,11 @@ export function Projects() {
           )}
 
           <section>
-            <h2 className="text-sm font-semibold text-volt">Built with</h2>
+            <h3 className="text-sm font-semibold text-accent">Built with</h3>
             <p className="mt-3 text-lg">{active.stack.join(", ")}</p>
           </section>
 
-          {active.note && <p className="text-sm text-haze">{active.note}</p>}
+          {active.note && <p className="text-sm text-soft">{active.note}</p>}
         </div>
       </dialog>
     </Section>

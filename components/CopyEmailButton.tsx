@@ -18,11 +18,9 @@ export function CopyEmailButton({ email }: { email: string }) {
   };
 
   return (
-    <button type="button" onClick={copy} className="btn btn-ghost !pr-2.5">
+    <button type="button" onClick={copy} className="btn btn-ghost pr-2.5">
       {copied ? "Copied" : email}
-      <span className="grid h-7 w-7 place-items-center rounded-full bg-white/15">
-        {copied ? <Check /> : <Copy />}
-      </span>
+      <span className="grid h-7 w-7 place-items-center rounded-full bg-white/20">{copied ? <Check /> : <Copy />}</span>
       <span className="sr-only">{copied ? "Email address copied" : "Copy email address"}</span>
     </button>
   );

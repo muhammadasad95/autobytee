@@ -5,18 +5,25 @@ import type { ReactNode } from "react";
  * They are drawings of what each product does, not screenshots, and carry
  * no figures. Replace any of them with a real screenshot when you have one:
  * drop the image in /public and render it from <Cover> for that slug.
+ *
+ * Colours point at the theme variables in app/globals.css, so the covers
+ * follow a palette change.
  */
 
-const BYTE = "#2f4bff";
-const VOLT = "#3dffc5";
-const FROST = "#eaf0ff";
+const BYTE = "var(--accent-secondary)";
+const VOLT = "var(--accent-primary)";
+const FROST = "var(--text-primary)";
+const INK = "var(--on-accent)";
+const PANEL = "var(--bg-surface)";
+/** "Down" and stop-loss marks. A meaning, not a brand colour, so it stays fixed. */
+const ROSE = "#ff6b8b";
 
 function Frame({ children, glow = "70% 20%" }: { children: ReactNode; glow?: string }) {
   return (
     <div
-      className="relative h-full w-full overflow-hidden rounded-[1.25rem] border border-white/10"
+      className="relative h-full w-full overflow-hidden rounded-[1.25rem] border border-line"
       style={{
-        background: `radial-gradient(60% 70% at ${glow}, rgb(47 75 255 / 0.38), transparent 70%), #0c1230`,
+        background: `radial-gradient(60% 70% at ${glow}, var(--glow-secondary), transparent 70%), ${PANEL}`,
       }}
     >
       <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" className="lift h-full w-full" aria-hidden="true">
@@ -51,12 +58,12 @@ const covers: Record<string, ReactNode> = {
       ))}
       <line x1="20" x2="380" y1="52" y2="52" stroke={VOLT} strokeDasharray="5 6" strokeOpacity="0.7" />
       <line x1="20" x2="380" y1="118" y2="118" stroke={FROST} strokeDasharray="5 6" strokeOpacity="0.5" />
-      <line x1="20" x2="380" y1="196" y2="196" stroke="#ff6b8b" strokeDasharray="5 6" strokeOpacity="0.7" />
+      <line x1="20" x2="380" y1="196" y2="196" stroke={ROSE} strokeDasharray="5 6" strokeOpacity="0.7" />
       <rect x="20" y="212" width="360" height="22" rx="8" fill={FROST} fillOpacity="0.07" />
       <rect x="28" y="219" width="60" height="8" rx="4" fill={FROST} fillOpacity="0.35" />
       <rect x="120" y="219" width="40" height="8" rx="4" fill={VOLT} />
       <rect x="190" y="219" width="40" height="8" rx="4" fill={FROST} fillOpacity="0.35" />
-      <rect x="260" y="219" width="40" height="8" rx="4" fill="#ff6b8b" fillOpacity="0.8" />
+      <rect x="260" y="219" width="40" height="8" rx="4" fill={ROSE} fillOpacity="0.8" />
     </Frame>
   ),
 
@@ -116,8 +123,8 @@ const covers: Record<string, ReactNode> = {
       <rect x="40" y="32" width="170" height="40" rx="16" fill={FROST} fillOpacity="0.14" />
       <rect x="56" y="48" width="110" height="8" rx="4" fill={FROST} fillOpacity="0.55" />
       <rect x="180" y="86" width="180" height="58" rx="18" fill={VOLT} />
-      <rect x="198" y="102" width="130" height="8" rx="4" fill="#0b1020" fillOpacity="0.7" />
-      <rect x="198" y="120" width="88" height="8" rx="4" fill="#0b1020" fillOpacity="0.45" />
+      <rect x="198" y="102" width="130" height="8" rx="4" fill={INK} fillOpacity="0.7" />
+      <rect x="198" y="120" width="88" height="8" rx="4" fill={INK} fillOpacity="0.45" />
       <rect x="40" y="158" width="120" height="40" rx="16" fill={FROST} fillOpacity="0.14" />
       <rect x="56" y="174" width="70" height="8" rx="4" fill={FROST} fillOpacity="0.55" />
       <rect x="236" y="208" width="124" height="30" rx="15" fill={VOLT} fillOpacity="0.25" />
@@ -156,7 +163,7 @@ const covers: Record<string, ReactNode> = {
         { x: 104, y: 28, w: 200, tone: BYTE, op: 1 },
       ].map((b, i) => (
         <g key={i}>
-          <rect x={b.x} y={b.y} width={b.w} height="150" rx="12" fill="#0c1230" stroke={FROST} strokeOpacity="0.25" />
+          <rect x={b.x} y={b.y} width={b.w} height="150" rx="12" fill={PANEL} stroke={FROST} strokeOpacity="0.25" />
           <rect x={b.x} y={b.y} width={b.w} height="22" rx="12" fill={FROST} fillOpacity="0.1" />
           {[10, 22, 34].map((dx) => (
             <circle key={dx} cx={b.x + dx} cy={b.y + 11} r="3.5" fill={FROST} fillOpacity="0.45" />
@@ -194,7 +201,7 @@ const covers: Record<string, ReactNode> = {
     <Frame glow="20% 15%">
       {[
         [0, 150, FROST, 0.3],
-        [1, 210, "#ff6b8b", 0.75],
+        [1, 210, ROSE, 0.75],
         [2, 240, VOLT, 0.95],
         [3, 180, VOLT, 0.95],
         [4, 120, FROST, 0.3],

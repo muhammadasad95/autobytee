@@ -1,23 +1,36 @@
 import { faqs } from "@/data/site";
-import { Heading, Plus, Section } from "./ui";
+import { Reveal } from "./Reveal";
+import { Accent, Eyebrow, Heading, Plus, Section } from "./ui";
 
 export function Faq() {
   return (
-    <Section id="faq" tone="day" className="!pt-0">
+    <Section id="faq" tone="surface">
       <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
-        <Heading>Questions, answered.</Heading>
-        {/* Native <details>; the shared name keeps one open at a time where supported. */}
-        <div className="border-t border-ink/15">
+        <Reveal>
+          <Eyebrow>FAQ</Eyebrow>
+          <Heading className="mt-5">
+            Questions, <Accent>answered.</Accent>
+          </Heading>
+          <p className="mt-5 max-w-sm leading-relaxed text-soft">
+            The short version of how we scope, price and hand over a project.
+          </p>
+        </Reveal>
+
+        {/* Native <details>: keyboard, find-in-page and screen readers work without script.
+            Several answers can be open at once, so two can be compared side by side. */}
+        <div className="flex flex-col gap-3">
           {faqs.map((item, i) => (
-            <details key={item.q} name="faq" open={i === 0} className="faq border-b border-ink/15">
-              <summary className="flex items-center justify-between gap-6 py-6 text-xl font-semibold">
-                {item.q}
-                <span className="mark grid h-9 w-9 shrink-0 place-items-center rounded-full bg-ink text-white">
-                  <Plus />
-                </span>
-              </summary>
-              <p className="max-w-2xl pb-7 text-lg leading-relaxed text-graphite">{item.a}</p>
-            </details>
+            <Reveal key={item.q} index={i}>
+              <details open={i === 0} className="faq card px-5 sm:px-6">
+                <summary className="flex items-center gap-4 py-5 text-lg font-semibold">
+                  <span className="mark grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line-strong">
+                    <Plus />
+                  </span>
+                  {item.q}
+                </summary>
+                <p className="max-w-2xl pb-6 pl-12 leading-relaxed text-soft">{item.a}</p>
+              </details>
+            </Reveal>
           ))}
         </div>
       </div>

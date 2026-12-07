@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useAmbientPaused } from "./ambient";
 
 /**
  * Interactive 3D particle terrain for the hero.
@@ -8,7 +9,10 @@ import { useEffect, useRef } from "react";
  * computed in the vertex shader.
  *  - On load the terrain rises out of a flat plane (u_intro).
  *  - The surface swells under the pointer and the camera leans with it.
- *  - Pauses off-screen; reduced-motion users get one still frame.
+ *  - Colours are read from --accent-secondary (valleys) and --accent-primary
+ *    (peaks), so the terrain follows the theme in globals.css.
+ *  - Pauses off-screen and with the page's pause button; reduced-motion users
+ *    get one still frame.
  */
 
 const VERT = `
@@ -57,21 +61,40 @@ void main() {
 
 const FRAG = `
 precision mediump float;
+uniform vec3 u_low;
+uniform vec3 u_high;
 varying float v_glow;
 varying float v_mix;
 
 void main() {
   vec2 d = gl_PointCoord - 0.5;
   float a = smoothstep(0.5, 0.12, length(d));
-  vec3 byte = vec3(0.24, 0.38, 1.0);
-  vec3 volt = vec3(0.24, 1.0, 0.77);
-  vec3 col = mix(byte, volt, v_mix) + vec3(0.3) * max(v_glow - 1.0, 0.0);
+  vec3 col = mix(u_low, u_high, v_mix) + vec3(0.3) * max(v_glow - 1.0, 0.0);
   gl_FragColor = vec4(col * v_glow * a, v_glow * a);
 }
 `;
 
+/** Resolves a CSS colour (any syntax, including a variable's value) to 0..1 RGB. */
+function readColour(variable: string, fallback: [number, number, number]): [number, number, number] {
+  const value = getComputedStyle(document.documentElement).getPropertyValue(variable).trim();
+  const ctx = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  if (!value || !ctx) return fallback;
+  ctx.fillStyle = value;
+  ctx.fillRect(0, 0, 1, 1);
+  const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+  return [r / 255, g / 255, b / 255];
+}
+
 export function HeroWave() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const paused = useAmbientPaused();
+  const pausedRef = useRef(paused);
+  const resume = useRef<() => void>(() => {});
+
+  useEffect(() => {
+    pausedRef.current = paused;
+    if (!paused) resume.current();
+  }, [paused]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -117,6 +140,12 @@ export function HeroWave() {
     const uPointer = u("u_pointer");
     const uHover = u("u_hover");
 
+    // Lift the secondary accent a little: deep blues go muddy as additive dots.
+    const low = readColour("--accent-secondary", [0.18, 0.29, 1]);
+    const high = readColour("--accent-primary", [0.24, 1, 0.77]);
+    gl.uniform3f(u("u_low"), low[0] * 0.8 + 0.1, low[1] * 0.8 + 0.1, low[2] * 0.8 + 0.2);
+    gl.uniform3f(u("u_high"), high[0], high[1], high[2]);
+
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE); // additive: overlapping dots glow
     gl.clearColor(0, 0, 0, 0);
@@ -157,7 +186,10 @@ export function HeroWave() {
     };
     const loop = () => {
       draw();
-      if (visible && !reduced) raf = requestAnimationFrame(loop);
+      raf = visible && !reduced && !pausedRef.current ? requestAnimationFrame(loop) : 0;
+    };
+    resume.current = () => {
+      if (!raf && visible && !reduced) raf = requestAnimationFrame(loop);
     };
 
     const resize = () => {
@@ -176,7 +208,8 @@ export function HeroWave() {
     const io = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       cancelAnimationFrame(raf);
-      if (visible && !reduced) raf = requestAnimationFrame(loop);
+      raf = 0;
+      resume.current();
     });
     io.observe(canvas);
 
@@ -187,6 +220,7 @@ export function HeroWave() {
 
     return () => {
       cancelAnimationFrame(raf);
+      resume.current = () => {};
       ro.disconnect();
       io.disconnect();
       window.removeEventListener("pointermove", onMove);
