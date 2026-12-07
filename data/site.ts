@@ -8,57 +8,45 @@ export const site = {
   founder: "Muhammad Asad",
   email: "contact@autobytee.com",
   url: "https://autobytee.com",
+  country: "Pakistan",
+  whatsapp: {
+    /** Digits only, with country code, for wa.me links. */
+    number: "923122121257",
+    display: "+92 312 2121257",
+    greeting: "Hi Autobytee, I'd like to talk about a project.",
+  },
   links: {
     linkedin: "[PLACEHOLDER_LINKEDIN_URL]",
     instagram: "[PLACEHOLDER_INSTAGRAM_URL]",
     github: "[PLACEHOLDER_GITHUB_URL]",
-    /** Calendly / Cal.com link. Until it is set, the main button opens an email instead. */
-    booking: "[PLACEHOLDER_BOOKING_URL]",
   },
   copyrightYear: 2026,
-  availability: "Now taking on new projects",
+  availability: "Taking on new projects",
 };
 
 export const isSet = (value?: string): value is string => !!value && !value.startsWith("[PLACEHOLDER");
 
-/* ---------- Main call to action ----------
- * One button, used everywhere. With a booking link it books a call; without
- * one it opens an email that already asks the three things we need to quote.
- */
+/** Opens a WhatsApp chat with us, with `text` already typed. */
+export const whatsappUrl = (text: string = site.whatsapp.greeting) =>
+  `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(text)}`;
 
-const enquiry = [
-  "Hi Autobytee,",
-  "",
-  "What we need built:",
-  "",
-  "When we need it:",
-  "",
-  "Anything else you should know:",
-  "",
-].join("\n");
+/** The main button, used everywhere. It always leads to the scope request form. */
+export const cta = { label: "Request a scope & quote", short: "Get a quote", href: "/#contact" };
 
-export const cta = isSet(site.links.booking)
-  ? { label: "Book a discovery call", short: "Book a call", href: site.links.booking }
-  : {
-      label: "Request a scope & quote",
-      short: "Get a quote",
-      href: `mailto:${site.email}?subject=${encodeURIComponent("Scope and quote request")}&body=${encodeURIComponent(enquiry)}`,
-    };
-
-/** The commercial terms, in three short lines. Each is spelled out under "How we work" and in the FAQ. */
+/** The commercial terms, in three short lines. */
 export const assurances = [
   "Fixed scope, billed by milestone",
   "You own the code and accounts",
-  "Remote, quoted in USD or PKR",
+  "Remote team, quoted in USD or PKR",
 ];
 
 /** Same order as the sections on the page, so the active link moves left to right. */
 export const nav = [
-  { label: "Services", href: "#services" },
-  { label: "How we work", href: "#process" },
-  { label: "Work", href: "#projects" },
-  { label: "About", href: "#about" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Services", href: "/#services" },
+  { label: "Work", href: "/#work" },
+  { label: "Process", href: "/#process" },
+  { label: "About", href: "/#about" },
+  { label: "FAQ", href: "/#faq" },
 ];
 
 export type IconName =
@@ -67,6 +55,8 @@ export type IconName =
   | "platform"
   | "web"
   | "chat"
+  | "enterprise"
+  | "shield"
   | "ship"
   | "spark"
   | "chart"
@@ -78,38 +68,95 @@ export type IconName =
 /* ---------- Hero ---------- */
 
 export const hero = {
-  /** `accent` is the closing phrase, set in the accent colour. */
-  headline: "Software and AI agents that",
-  accent: "take real work off your team.",
-  sub: "Autobytee is a software and AI studio. We automate manual operations, put AI agents on your customer channels, and ship MVPs, portals and websites, so you get working software without hiring a full team.",
+  /** Each entry is one line of the headline. `accent` is the italic closing line. */
+  lines: ["Production software", "and AI agents with"],
+  accent: "identity built in.",
+  sub: "Autobytee is a software and AI studio with identity and access management at its core. We build AI agents, portals, apps and platforms on a fixed scope, so you ship production software without hiring a full team.",
 };
 
-/** The three problems we are hired for. `problem` is the buyer's situation, `title` what they get. */
-export const fixes: { icon: IconName; problem: string; title: string; body: string }[] = [
-  {
-    icon: "automation",
-    problem: "Manual operations",
-    title: "Work that runs without someone pushing it",
-    body: "Custom AI tools and automations, connected to the systems you already use, take repetitive tasks off your team.",
-  },
-  {
-    icon: "chat",
-    problem: "Slow customer response",
-    title: "Customers answered day and night",
-    body: "Chat and voice agents answer enquiries, qualify leads and book appointments on your website, WhatsApp and phone, with a clean handover to a person when it matters.",
-  },
-  {
-    icon: "platform",
-    problem: "No product team",
-    title: "MVPs and portals, shipped by milestone",
-    body: "We scope, design, build and launch SaaS products, portals and apps for a fixed price. You get a live product without recruiting a department.",
-  },
+/* ---------- Marquee ----------
+ * Technologies we build with, and sectors we have built for. These are tools
+ * and markets, not partners or clients. Add an entry only when work backs it.
+ */
+export const stack = [
+  "Keycloak",
+  "OpenID Connect",
+  "SAML 2.0",
+  "OAuth2",
+  "Microsoft Entra ID",
+  "Okta",
+  "Auth0",
+  "Node.js",
+  "NestJS",
+  "TypeScript",
+  "React",
+  "Next.js",
+  "PostgreSQL",
+  "Cloudflare Workers",
+  "LiveKit",
+  "Stripe",
 ];
 
-/** Sectors behind the work in data/projects.ts. Add one only when a project backs it. */
-export const sectors = ["Education", "Insurance", "Dental clinics", "Real estate", "Market data"];
+export const sectors = ["Enterprise IT", "Insurance", "Education", "Dental clinics", "Real estate", "Market data"];
 
 /* ---------- Services ---------- */
+
+/** The lead service. */
+export const iam = {
+  label: "Identity & Access Management",
+  /** `accent` is the italic close of the headline. */
+  headline: "Secure sign-in and access control, built by engineers who have",
+  accent: "run identity in production.",
+  intro:
+    "We design, build and integrate identity platforms for SaaS products and enterprises, covering single sign-on, multi-tenant isolation and fine-grained permissions.",
+  delivers: [
+    {
+      title: "Single sign-on and federation",
+      body: "OAuth2, OpenID Connect (including PKCE), SAML 2.0 and social logins (Google, Microsoft, GitHub).",
+    },
+    {
+      title: "Multi-tenant SaaS identity",
+      body: "Tenant isolation, self-service organisation onboarding, domain verification, bring-your-own identity provider and secure cross-tenant access.",
+    },
+    {
+      title: "Authorization",
+      body: "Role-based (RBAC), attribute-based (ABAC), relationship-based (ReBAC) and policy-based access, with approval workflows.",
+    },
+    {
+      title: "Keycloak engineering",
+      body: "Custom authentication flows and SPIs, branded login themes, token customisation, Admin API automation, upgrades, backups and disaster recovery.",
+    },
+    {
+      title: "Enterprise directory integration",
+      body: "Microsoft Entra ID, Okta, Auth0, LDAP and Active Directory federation, plus SCIM provisioning and deprovisioning.",
+    },
+    {
+      title: "Strong authentication",
+      body: "MFA and OTP, passkeys (WebAuthn) and conditional access.",
+    },
+    {
+      title: "Machine-to-machine identity",
+      body: "Client-credentials access for partner and internal systems calling your APIs.",
+    },
+    {
+      title: "Governance and audit",
+      body: "Access reviews, segregation of duties, audit logging and just-in-time admin access.",
+    },
+    {
+      title: "Auth security",
+      body: "Rate limiting, abuse and account-takeover protection, threat modelling and security design reviews.",
+    },
+  ],
+  proof: {
+    figure: "15",
+    figureLabel: "applications on one identity platform",
+    line: "Led by a Principal Engineer who designed and ran an enterprise multi-tenant IAM platform serving 15 applications across customer and partner organisations.",
+    slug: "enterprise-iam",
+  },
+  cta: "Book an IAM review",
+  /** Ticked in the scope form when someone arrives from the IAM button. */
+  need: "Identity & access",
+};
 
 export const services: {
   title: string;
@@ -120,34 +167,62 @@ export const services: {
   includes: string[];
 }[] = [
   {
-    title: "Custom AI Agents & Automation",
+    title: "Custom AI Agents",
+    icon: "chat",
+    outcome: "Customers answered day and night, on the channels they already use.",
+    body: "Chat and voice agents for WhatsApp, your website and the phone. They answer from facts you approve, qualify leads, take bookings and hand over to a person when it matters.",
+    includes: ["WhatsApp agents", "Website chat", "Voice agents", "Human handover"],
+  },
+  {
+    title: "Workflow Automation & Internal Tools",
     icon: "automation",
-    outcome: "Take repetitive work and first-line conversations off your team.",
-    body: "AI tools wired into the systems you already use, chatbots for your website and WhatsApp, and voice agents that answer calls, qualify leads and book appointments. Trained on your business, with a clean handover to a person when it matters.",
-    includes: ["Workflow automation", "Website & WhatsApp chatbots", "Voice call agents", "LLM integrations"],
+    outcome: "Work that runs without someone pushing it.",
+    body: "Automations and internal tools wired into the systems you already use, so repetitive tasks, approvals and reports stop depending on one person's inbox.",
+    includes: ["Workflow automation", "Admin panels", "LLM integrations", "Reporting"],
   },
   {
     title: "Web & Mobile Applications",
     icon: "app",
-    outcome: "Give customers and staff an app built around what they need to do.",
+    outcome: "An app built around what your customers and staff need to do.",
     body: "iOS, Android and web applications designed around real tasks. They share one backend with your website or SaaS product, so nothing is built twice.",
     includes: ["iOS & Android", "Web applications", "App UI/UX", "API & backend"],
   },
   {
-    title: "SaaS & B2B Platforms",
+    title: "SaaS Products & B2B Portals",
     icon: "platform",
     outcome: "Launch a product, or move a manual process into a portal.",
-    body: "We take SaaS ideas from zero to live with sign-in, payments and dashboards, and build management systems and B2B portals shaped around how your organisation works. We run our own products, so we know what launch really takes.",
-    includes: ["MVP to launch", "Auth & payments", "Dashboards", "B2B portals & admin panels"],
+    body: "We take SaaS ideas from zero to live with sign-in, payments and dashboards, and build B2B portals shaped around how your organisation works. We run our own products, so we know what launch takes.",
+    includes: ["MVP to launch", "Sign-in & payments", "Dashboards", "B2B portals"],
   },
   {
     title: "High-Converting Websites",
     icon: "web",
     outcome: "Turn visitors into enquiries.",
-    body: "Fast, modern business websites and landing pages, built SEO-ready. We have designed sites for schools, dental clinics and real estate businesses.",
+    body: "Fast, modern business websites and landing pages, built SEO-ready, with enquiries routed to a form, WhatsApp or an AI assistant.",
     includes: ["Business websites", "Landing pages", "SEO-ready builds"],
   },
+  {
+    title: "Enterprise Systems & Custom Platforms",
+    icon: "enterprise",
+    outcome: "Complex systems, planned in modules and delivered in milestones.",
+    body: "Multi-tenant platforms, management systems and integrations for organisations with many roles, sites and rules. Access control and audit are designed in from the first milestone.",
+    includes: ["Multi-tenant platforms", "Management systems", "Integrations", "Role-based access"],
+  },
 ];
+
+/* ---------- Access check demo (beside the IAM service) ----------
+ * A small, made-up example of role-based access. It shows the idea; it is not
+ * a picture of any client's system.
+ */
+export const accessDemo = {
+  resources: ["View invoices", "Approve invoices", "Export payroll", "Manage users", "Read audit log"],
+  roles: [
+    { name: "Finance admin", allow: [0, 1, 2] },
+    { name: "Support agent", allow: [0] },
+    { name: "Partner user", allow: [0] },
+    { name: "Org owner", allow: [0, 1, 2, 3, 4] },
+  ],
+};
 
 /* ---------- How we work ---------- */
 
@@ -155,20 +230,27 @@ export const process = [
   {
     title: "Discovery & Scoping",
     body: "Your requirements become modules, milestones and a fixed price before any code is written. One recent proposal broke a B2B portal into 12 modules across 5 milestones.",
+    ledger: "Scope, milestones and price are written down and agreed.",
   },
   {
     title: "Design & Prototype",
-    body: "We build the riskiest part first, whether that is the AI conversation, the payment flow or the core screen. You see something real early, not a slide deck.",
+    body: "We build the riskiest part first, whether that is the sign-in flow, the AI conversation or the core screen. You see something real early, not a slide deck.",
+    ledger: "First milestone delivered. You pay for it once you have it.",
   },
   {
     title: "Build, Test & Launch",
     body: "Security and access rules go in before launch, not after. Everything is tested against real data and deployed so the live product is the tested product.",
+    ledger: "Each milestone is billed only when its working piece is delivered.",
   },
   {
     title: "Support & Improve",
     body: "After launch we watch how the product is used and keep improving it. You are never left alone with a system you cannot change.",
+    ledger: "Handed over: the code is in your repository, the product on your accounts.",
   },
 ];
+
+/** Names of the milestones in the ledger beside the process steps. */
+export const milestones = ["Scope & plan", "Prototype", "Build & launch", "Handover & support"];
 
 /** The terms every project runs on. */
 export const terms: { icon: IconName; title: string; body: string }[] = [
@@ -194,20 +276,52 @@ export const terms: { icon: IconName; title: string; body: string }[] = [
   },
 ];
 
+/* ---------- Proof ---------- */
+
+/** Every figure comes from a case study in data/projects.ts (`slug`). */
+export const proof = [
+  { value: "15", label: "applications signed in through one multi-tenant identity platform", slug: "enterprise-iam" },
+  { value: "756", label: "automated tests behind the school management system", slug: "school-management-system" },
+  { value: "94", label: "stocks scored after every market close on Cyrren PSX", slug: "cyrren-psx" },
+  { value: "~1 s", label: "from a spoken question to Sara's answer", slug: "sara-ai-insurance-agent" },
+];
+
+export const ownership = {
+  title: "You own the code and the accounts.",
+  body: "Nothing we build is held hostage. If you ever want another team to take over, they can.",
+  points: [
+    "The code lives in your repository",
+    "The product runs on your cloud, domain and app accounts",
+    "No licence fee to us and no lock-in",
+  ],
+};
+
+/**
+ * Client testimonials. Add real quotes only, with the person's permission:
+ *   { quote: "…", name: "Full name", role: "Job title", company: "Company" }
+ * The block stays hidden while this list is empty.
+ */
+export const testimonials: { quote: string; name: string; role: string; company?: string }[] = [];
+
 /* ---------- About ---------- */
 
 export const about = {
-  heading: "We are builders first.",
-  statement: "The people who plan your project have designed, shipped and still run their own live products.",
+  statement:
+    "The people who plan your project have designed, shipped and still run their own live products. We scope like owners, because on our own products we are.",
   detail:
-    "Autobytee was founded by Muhammad Asad, a full-stack engineer with a background in Node.js, NestJS, React and Azure DevOps. Our work includes the Cyrren PSX analytics platform, the Sara AI agents and a multi-campus school management system, and we build for businesses anywhere in the world.",
-  /** The two projects shown beside the text (slugs from data/projects.ts). */
-  showcase: ["ai-chatbot", "sara-ai-insurance-agent"],
+    "Autobytee is led by Muhammad Asad, a Principal Engineer who designed and ran an enterprise multi-tenant IAM platform serving 15 applications. Our own builds include the Cyrren PSX analytics platform, the Sara AI agents and a multi-campus school management system, and we work with businesses anywhere in the world.",
+  /** Short facts shown under the paragraph. */
+  glance: [
+    { label: "Core practice", value: "Identity and access management" },
+    { label: "Led by", value: "A Principal Engineer who has run IAM in production" },
+    { label: "Where", value: "Registered in Pakistan, working remotely worldwide" },
+    { label: "Terms", value: "Fixed scope, billed by milestone, in USD or PKR" },
+  ],
   principles: [
+    { icon: "shield", title: "Access is designed in", body: "Who can see and do what is decided at the start of a build, not patched on before launch." },
     { icon: "ship", title: "Ship real things", body: "A working product in your hands beats a perfect plan in a document." },
     { icon: "spark", title: "AI where it helps", body: "AI where conversation and speed are the product. Plain, reliable code where a result has to be explained." },
     { icon: "chart", title: "No fake numbers", body: "We do not pad results or show sample data where real data belongs." },
-    { icon: "key", title: "You own it", body: "Your code, your accounts, your data. You are never locked in to us." },
   ] satisfies { icon: IconName; title: string; body: string }[],
 };
 
@@ -215,31 +329,60 @@ export const about = {
 
 export const faqs = [
   {
-    q: "How do we start?",
-    a: "Send a short description of what you need built. We reply with a clear plan, a timeline and a fixed price.",
+    q: "Who owns the code and the accounts?",
+    a: "You do. The code lives in your repository and the product runs on your accounts, so you are never locked in to us.",
   },
   {
-    q: "How do you price a project?",
-    a: "Fixed price, paid by milestone. You know the total before work begins and you pay as working pieces are delivered.",
+    q: "How do you price and bill a project?",
+    a: "Fixed price, paid by milestone. Scope, milestones and price are written down before any code, and you pay as working pieces are delivered. We quote in US dollars or Pakistani rupees.",
   },
   {
-    q: "How fast can you deliver?",
+    q: "How long does a project take?",
     a: "It depends on scope, so we scope first. As a reference point, a 12-module B2B booking portal with card and wallet payments was planned as 5 milestones over roughly 16 weeks. Websites and chatbots are much shorter, and you get a dated plan before we start.",
   },
   {
-    q: "Who owns the product when it is done?",
-    a: "You do. The code lives in your repository and the product runs on your accounts.",
+    q: "What identity and access work do you take on?",
+    a: "Single sign-on and federation (OAuth2, OpenID Connect, SAML 2.0), multi-tenant SaaS identity, role, attribute and policy-based authorization, MFA and passkeys, machine-to-machine access, and governance such as access reviews and audit logging. We can build a new identity layer or fix and extend the one you have.",
   },
   {
-    q: "What does Autobytee build?",
-    a: "Custom AI agents and automation, web and mobile applications, SaaS products and B2B platforms such as management systems and portals, and business websites.",
+    q: "Do you only work with Keycloak?",
+    a: "Keycloak is where we go deepest: custom authentication flows and SPIs, login themes, token customisation, Admin API automation, upgrades and disaster recovery. We also integrate Microsoft Entra ID, Okta, Auth0, LDAP and Active Directory, including SCIM provisioning.",
+  },
+  {
+    q: "How do you handle security?",
+    a: "Security and access rules go in before launch, not after. For sign-in and access work that includes threat modelling, a security design review, rate limiting and protection against abuse and account takeover.",
+  },
+  {
+    q: "What happens after launch?",
+    a: "We watch how the product is used and keep improving it. Ongoing work is scoped and priced the same way as the build, so you always know what it covers.",
   },
   {
     q: "Do you work with clients outside Pakistan?",
-    a: "Yes. We work remotely with clients worldwide and quote in US dollars or Pakistani rupees.",
+    a: "Yes. We are a remote team registered in Pakistan and work with clients worldwide.",
   },
   {
     q: "What technology do you use?",
-    a: "Node.js, NestJS, React and TypeScript for most builds, Cloudflare for hosting and edge services, and Stripe for payments. For AI work we pick the model and voice stack that fits the job.",
+    a: "Node.js, NestJS, React, Next.js and TypeScript for most builds, PostgreSQL for data, Cloudflare for hosting and edge services, and Stripe for payments. For AI work we pick the model and voice stack that fits the job.",
+  },
+  {
+    q: "How do we start?",
+    a: "Fill in the scope request form or message us on WhatsApp with a short description of what you need. We reply with a clear plan, a timeline and a fixed price.",
   },
 ];
+
+/* ---------- Scope request form ---------- */
+
+/** Keep these lists in step with functions/api/scope.js, which checks them on the server. */
+export const scopeForm = {
+  needs: [
+    "Identity & access",
+    "AI agent",
+    "Automation or internal tool",
+    "Web or mobile app",
+    "SaaS or portal",
+    "Website",
+    "Something else",
+  ],
+  budgets: ["Under $5k", "$5k to $15k", "$15k to $40k", "Over $40k", "Not sure yet"],
+  timelines: ["As soon as possible", "In 1 to 3 months", "In 3 months or more", "Flexible"],
+};

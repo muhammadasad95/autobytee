@@ -1,0 +1,300 @@
+"use client";
+
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { scopeForm, site, whatsappUrl } from "@/data/site";
+import { Alert, ArrowRight, Chat, Check } from "./ui";
+
+/**
+ * The scope request form. It posts JSON to /api/scope (functions/api/scope.js,
+ * a Cloudflare Pages Function) which emails the request to us.
+ *
+ *  - Errors appear when a field is left, or on submit, never while typing.
+ *    On a failed submit, focus moves to the first field that needs fixing.
+ *  - If sending fails, the same details can be sent on WhatsApp in one tap,
+ *    so a request is never lost.
+ *  - Without JavaScript the form still posts to the same address.
+ */
+
+type Field = "name" | "email" | "details";
+type Errors = Partial<Record<Field, string>>;
+type Status = "idle" | "sending" | "sent" | "failed";
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+function check(field: Field, value: string): string | undefined {
+  const v = value.trim();
+  if (field === "name") return v.length < 2 ? "Enter your name." : undefined;
+  if (field === "email") return !EMAIL.test(v) ? "Enter an email address we can reply to, like name@company.com." : undefined;
+  return v.length < 20 ? "Tell us a little more: a sentence or two about what you need built." : undefined;
+}
+
+export function ScopeForm() {
+  const form = useRef<HTMLFormElement>(null);
+  const result = useRef<HTMLDivElement>(null);
+  const opened = useRef(0);
+  const [status, setStatus] = useState<Status>("idle");
+  const [errors, setErrors] = useState<Errors>({});
+  const [needs, setNeeds] = useState<string[]>([]);
+  const [fallback, setFallback] = useState("");
+
+  useEffect(() => {
+    opened.current = Date.now();
+    // Arriving from a service button ("Book an IAM review") ticks that need.
+    const tick = (need: string | null | undefined) => {
+      if (need && scopeForm.needs.includes(need)) setNeeds((list) => (list.includes(need) ? list : [...list, need]));
+    };
+    tick(new URLSearchParams(window.location.search).get("need"));
+    const onClick = (e: MouseEvent) => {
+      const link = (e.target as HTMLElement | null)?.closest?.<HTMLElement>("[data-need]");
+      if (link) tick(link.dataset.need);
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
+
+  useEffect(() => {
+    if (status === "sent" || status === "failed") result.current?.focus();
+  }, [status]);
+
+  const onBlur = (field: Field) => (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    // Only judge a field the visitor has actually typed in.
+    if (!e.target.value) return;
+    setErrors((prev) => ({ ...prev, [field]: check(field, e.target.value) }));
+  };
+  const onInput = (field: Field) => () => {
+    if (errors[field]) setErrors((prev) => ({ ...prev, [field]: undefined }));
+  };
+
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (status === "sending") return;
+    const data = new FormData(e.currentTarget);
+    const text = (key: string) => String(data.get(key) ?? "").trim();
+
+    const found: Errors = {};
+    (["name", "email", "details"] as Field[]).forEach((field) => {
+      const message = check(field, text(field));
+      if (message) found[field] = message;
+    });
+    setErrors(found);
+    const first = (Object.keys(found) as Field[])[0];
+    if (first) {
+      form.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+      return;
+    }
+
+    const payload = {
+      name: text("name"),
+      email: text("email"),
+      company: text("company"),
+      needs,
+      budget: text("budget"),
+      timeline: text("timeline"),
+      details: text("details"),
+      website: text("website"), // spam trap: people never see or fill this
+      elapsed: Date.now() - opened.current,
+    };
+
+    // Kept ready in case sending fails: the same request as a WhatsApp message.
+    setFallback(
+      [
+        `Scope request from ${payload.name}${payload.company ? ` (${payload.company})` : ""}`,
+        `Email: ${payload.email}`,
+        needs.length ? `Needs: ${needs.join(", ")}` : "",
+        payload.budget ? `Budget: ${payload.budget}` : "",
+        payload.timeline ? `Timeline: ${payload.timeline}` : "",
+        "",
+        payload.details,
+      ]
+        .filter((line, i) => line || i === 5)
+        .join("\n"),
+    );
+
+    setStatus("sending");
+    try {
+      const res = await fetch("/api/scope", {
+        method: "POST",
+        headers: { "content-type": "application/json", accept: "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const body = (await res.json().catch(() => null)) as { ok?: boolean } | null;
+      setStatus(res.ok && body?.ok ? "sent" : "failed");
+    } catch {
+      setStatus("failed");
+    }
+  };
+
+  if (status === "sent") {
+    return (
+      <div ref={result} tabIndex={-1} role="status" className="card p-8 outline-none md:p-10">
+        <span className="grid h-14 w-14 place-items-center rounded-2xl bg-mint/15 text-mint">
+          <Check className="h-7 w-7" />
+        </span>
+        <h3 className="display mt-6 text-3xl">Request sent.</h3>
+        <p className="mt-3 max-w-md text-lg leading-relaxed text-soft">
+          Thank you. We will reply by email with a clear plan, a timeline and a fixed price.
+        </p>
+        <a href={whatsappUrl()} target="_blank" rel="noreferrer" className="btn btn-wa mt-8">
+          <Chat />
+          Talk sooner on WhatsApp
+        </a>
+      </div>
+    );
+  }
+
+  const describe = (field: Field) => (errors[field] ? `${field}-error` : undefined);
+  const Problem = ({ field }: { field: Field }) =>
+    errors[field] ? (
+      <p id={`${field}-error`} className="field-error">
+        <Alert className="h-4 w-4 flex-none" />
+        {errors[field]}
+      </p>
+    ) : null;
+
+  return (
+    <form
+      ref={form}
+      onSubmit={submit}
+      action="/api/scope"
+      method="post"
+      noValidate
+      aria-labelledby="contact-title"
+      className="card grid gap-6 p-6 md:p-9"
+    >
+      <div className="grid gap-6 sm:grid-cols-2">
+        <div className="field">
+          <label htmlFor="sf-name">Your name</label>
+          <input
+            id="sf-name"
+            name="name"
+            className="input"
+            autoComplete="name"
+            required
+            aria-invalid={errors.name ? true : undefined}
+            aria-describedby={describe("name")}
+            onBlur={onBlur("name")}
+            onInput={onInput("name")}
+          />
+          <Problem field="name" />
+        </div>
+        <div className="field">
+          <label htmlFor="sf-email">Work email</label>
+          <input
+            id="sf-email"
+            name="email"
+            type="email"
+            className="input"
+            autoComplete="email"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            required
+            aria-invalid={errors.email ? true : undefined}
+            aria-describedby={describe("email")}
+            onBlur={onBlur("email")}
+            onInput={onInput("email")}
+          />
+          <Problem field="email" />
+        </div>
+      </div>
+
+      <div className="field">
+        <label htmlFor="sf-company">
+          Company <span className="font-normal text-faint">(optional)</span>
+        </label>
+        <input id="sf-company" name="company" className="input" autoComplete="organization" />
+      </div>
+
+      <fieldset>
+        <legend className="legend">What do you need?</legend>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {scopeForm.needs.map((need) => (
+            <label key={need} className="choice">
+              <input
+                type="checkbox"
+                name="needs"
+                value={need}
+                checked={needs.includes(need)}
+                onChange={(e) => setNeeds((list) => (e.target.checked ? [...list, need] : list.filter((n) => n !== need)))}
+              />
+              <span>{need}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <div className="grid gap-6 sm:grid-cols-2">
+        <div className="field">
+          <label htmlFor="sf-budget">
+            Budget <span className="font-normal text-faint">(optional)</span>
+          </label>
+          <select id="sf-budget" name="budget" className="input" defaultValue="">
+            <option value="">Choose a range</option>
+            {scopeForm.budgets.map((option) => (
+              <option key={option}>{option}</option>
+            ))}
+          </select>
+        </div>
+        <div className="field">
+          <label htmlFor="sf-timeline">
+            Timeline <span className="font-normal text-faint">(optional)</span>
+          </label>
+          <select id="sf-timeline" name="timeline" className="input" defaultValue="">
+            <option value="">Choose a timeline</option>
+            {scopeForm.timelines.map((option) => (
+              <option key={option}>{option}</option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      <div className="field">
+        <label htmlFor="sf-details">What should we build?</label>
+        <textarea
+          id="sf-details"
+          name="details"
+          className="input"
+          required
+          minLength={20}
+          maxLength={5000}
+          placeholder="What it should do, who will use it, and anything it has to connect to."
+          aria-invalid={errors.details ? true : undefined}
+          aria-describedby={describe("details")}
+          onBlur={onBlur("details")}
+          onInput={onInput("details")}
+        />
+        <Problem field="details" />
+      </div>
+
+      {/* Spam trap. Hidden from people and from assistive technology. */}
+      <div aria-hidden="true" className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
+        <label htmlFor="sf-website">Leave this field empty</label>
+        <input id="sf-website" name="website" tabIndex={-1} autoComplete="off" />
+      </div>
+
+      {status === "failed" && (
+        <div ref={result} tabIndex={-1} role="alert" className="rounded-xl border border-rose/50 bg-rose/10 p-5 outline-none">
+          <p className="flex items-start gap-2.5 font-semibold">
+            <Alert className="mt-0.5 h-5 w-5 flex-none text-rose" />
+            We could not send your request just now.
+          </p>
+          <p className="mt-2 text-soft">
+            Nothing you typed is lost. Send the same details on WhatsApp, or try again. You can also write to {site.email}.
+          </p>
+          <a href={whatsappUrl(fallback)} target="_blank" rel="noreferrer" className="btn btn-sm btn-wa mt-4">
+            <Chat />
+            Send it on WhatsApp
+          </a>
+        </div>
+      )}
+
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+        <button type="submit" className="btn btn-primary" disabled={status === "sending"}>
+          {status === "sending" ? "Sending…" : status === "failed" ? "Try again" : "Send scope request"}
+          {status !== "sending" && <ArrowRight />}
+        </button>
+        <p className="text-sm text-soft">We reply with a plan, a timeline and a fixed price.</p>
+      </div>
+    </form>
+  );
+}

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Check, Copy } from "./ui";
 
+/** Shows the email address and copies it on click. A secondary route; the form is the main one. */
 export function CopyEmailButton({ email }: { email: string }) {
   const [copied, setCopied] = useState(false);
 
@@ -12,15 +13,15 @@ export function CopyEmailButton({ email }: { email: string }) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      // Clipboard blocked (permissions / insecure origin): fall back to the mail client.
+      // Clipboard blocked (permissions or an insecure origin): open the mail app instead.
       window.location.href = `mailto:${email}`;
     }
   };
 
   return (
-    <button type="button" onClick={copy} className="btn btn-ghost pr-2.5">
+    <button type="button" onClick={copy} className="btn btn-ghost">
       {copied ? "Copied" : email}
-      <span className="grid h-7 w-7 place-items-center rounded-full bg-current/15">{copied ? <Check /> : <Copy />}</span>
+      {copied ? <Check /> : <Copy />}
       <span className="sr-only">{copied ? "Email address copied" : "Copy email address"}</span>
     </button>
   );

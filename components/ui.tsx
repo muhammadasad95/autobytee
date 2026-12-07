@@ -4,13 +4,13 @@ import type { IconName } from "@/data/site";
 /* ---------- Layout ---------- */
 
 export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`mx-auto w-full max-w-[80rem] px-5 md:px-8 lg:px-10 ${className}`}>{children}</div>;
+  return <div className={`mx-auto w-full max-w-[82rem] px-5 md:px-8 lg:px-10 ${className}`}>{children}</div>;
 }
 
 /**
- * Page band. tone="ground" is the page background, tone="surface" the slightly
- * deeper one, so neighbouring sections read as separate bands.
- * tabIndex lets in-page links move keyboard focus here.
+ * Page band. tone="surface" is the slightly lighter graphite, so neighbouring
+ * sections read as separate bands. tabIndex lets in-page links move keyboard
+ * focus here.
  */
 export function Section({
   id,
@@ -27,33 +27,55 @@ export function Section({
     <section
       id={id}
       tabIndex={-1}
-      className={`${tone === "surface" ? "bg-surface" : "bg-ground"} border-t border-line py-24 md:py-32 ${className}`}
+      className={`${tone === "surface" ? "bg-surface" : "bg-ground"} border-t border-line py-20 md:py-28 ${className}`}
     >
       <Container>{children}</Container>
     </section>
   );
 }
 
-export function Eyebrow({ children }: { children: ReactNode }) {
-  return <p className="eyebrow">{children}</p>;
+/** Section heading. Wrap the accent words in <em>. */
+export function Heading({
+  as: Tag = "h2",
+  children,
+  className = "",
+}: {
+  as?: "h1" | "h2" | "h3";
+  children: ReactNode;
+  className?: string;
+}) {
+  return <Tag className={`display text-[clamp(2.1rem,4.4vw,3.6rem)] ${className}`}>{children}</Tag>;
 }
 
-export function Heading({ children, className = "" }: { children: ReactNode; className?: string }) {
+/** Label + heading + optional side text, the standard opening of a section. */
+export function SectionHead({
+  kicker,
+  title,
+  children,
+  className = "",
+}: {
+  kicker: string;
+  title: ReactNode;
+  children?: ReactNode;
+  className?: string;
+}) {
   return (
-    <h2
-      className={`font-display text-balance text-[clamp(2rem,3.8vw,3rem)] leading-[1.08] ${className}`}
-    >
-      {children}
-    </h2>
+    <div className={`grid items-end gap-6 lg:grid-cols-[1.25fr_1fr] lg:gap-16 ${className}`}>
+      <div>
+        <p className="kicker">{kicker}</p>
+        <Heading className="mt-5">{title}</Heading>
+      </div>
+      {children && <div className="max-w-xl text-lg leading-relaxed text-soft lg:justify-self-end">{children}</div>}
+    </div>
   );
 }
 
 /** A commercial term with its tick, e.g. "Fixed scope, billed by milestone". */
 export function Assurances({ items, className = "" }: { items: string[]; className?: string }) {
   return (
-    <ul className={`flex flex-wrap gap-x-7 gap-y-3 text-sm font-medium ${className}`}>
+    <ul className={`flex flex-wrap gap-x-7 gap-y-3 text-[0.95rem] font-medium ${className}`}>
       {items.map((item) => (
-        <li key={item} className="flex items-center gap-2">
+        <li key={item} className="flex items-center gap-2.5">
           <span className="tick">
             <Check className="h-3 w-3" />
           </span>
@@ -97,6 +119,12 @@ export const ArrowRight = ({ className }: IconProps) => (
   </Svg>
 );
 
+export const ArrowLeft = ({ className }: IconProps) => (
+  <Svg className={className}>
+    <path d="M19 12H5M11 6l-6 6 6 6" />
+  </Svg>
+);
+
 export const Plus = ({ className }: IconProps) => (
   <Svg className={className}>
     <path d="M12 5v14M5 12h14" />
@@ -104,7 +132,7 @@ export const Plus = ({ className }: IconProps) => (
 );
 
 export const Close = ({ className }: IconProps) => (
-  <Svg className={className}>
+  <Svg className={className ?? "h-5 w-5"}>
     <path d="M6 6l12 12M18 6 6 18" />
   </Svg>
 );
@@ -125,6 +153,27 @@ export const Copy = ({ className }: IconProps) => (
 export const Check = ({ className }: IconProps) => (
   <Svg className={className}>
     <path d="m5 12.5 4.5 4.5L19 7.5" />
+  </Svg>
+);
+
+export const Lock = ({ className }: IconProps) => (
+  <Svg className={className}>
+    <rect x="4" y="11" width="16" height="9" rx="2" />
+    <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+  </Svg>
+);
+
+export const Alert = ({ className }: IconProps) => (
+  <Svg className={className}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 7.5v5M12 16.2v.1" />
+  </Svg>
+);
+
+/** A plain speech bubble, used for the WhatsApp buttons. */
+export const Chat = ({ className }: IconProps) => (
+  <Svg className={className ?? "h-[1.1rem] w-[1.1rem]"}>
+    <path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5Z" />
   </Svg>
 );
 
@@ -157,6 +206,18 @@ const glyphs: Record<IconName, ReactNode> = {
     <>
       <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H12l-4.5 4v-4h-1A2.5 2.5 0 0 1 4 13.5Z" />
       <path d="M8.5 10h.01M12 10h.01M15.5 10h.01" />
+    </>
+  ),
+  enterprise: (
+    <>
+      <path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16M15 10h3a2 2 0 0 1 2 2v9M2.5 21h19" />
+      <path d="M8 7.5h3M8 11.5h3M8 15.5h3" />
+    </>
+  ),
+  shield: (
+    <>
+      <path d="M12 3 4.5 6v5.5c0 4.6 3.1 8 7.5 9.5 4.4-1.5 7.5-4.9 7.5-9.5V6Z" />
+      <path d="m9 12 2.2 2.2L15.2 10" />
     </>
   ),
   ship: <path d="M21 3 10 14M21 3l-7 18-4-7-7-4Z" />,
@@ -192,18 +253,23 @@ export function Glyph({ name, className = "h-5 w-5" }: { name: IconName; classNa
   return <Svg className={className}>{glyphs[name]}</Svg>;
 }
 
-/**
- * Brand mark: a 2×2 block of bits with one switched on.
- * Colours come from the theme variables, so the mark follows the palette and
- * the light or dark scope it sits in. (app/icon.svg has its own colours.)
- */
+/** Brand mark: a 2×2 block of bits with one switched on. (app/icon.svg has its own copy of the colours.) */
 export function Logo({ className = "h-7 w-7" }: IconProps) {
   return (
     <svg viewBox="0 0 32 32" aria-hidden="true" className={className}>
-      <rect x="2" y="2" width="12" height="12" rx="3.5" fill="var(--text-primary)" />
-      <rect x="18" y="2" width="12" height="12" rx="3.5" fill="var(--accent-primary)" />
-      <rect x="2" y="18" width="12" height="12" rx="3.5" fill="var(--accent-secondary)" />
-      <rect x="18" y="18" width="12" height="12" rx="3.5" fill="var(--text-primary)" fillOpacity="0.28" />
+      <rect x="2" y="2" width="12" height="12" rx="3.5" fill="var(--paper)" />
+      <rect x="18" y="2" width="12" height="12" rx="3.5" fill="var(--ember)" />
+      <rect x="2" y="18" width="12" height="12" rx="3.5" fill="var(--paper)" fillOpacity="0.3" />
+      <rect x="18" y="18" width="12" height="12" rx="3.5" fill="var(--coral)" />
     </svg>
+  );
+}
+
+export function Wordmark({ className = "" }: { className?: string }) {
+  return (
+    <span className={`flex items-center gap-2.5 font-display text-[1.3rem] font-bold tracking-[-0.03em] ${className}`}>
+      <Logo />
+      autobytee
+    </span>
   );
 }

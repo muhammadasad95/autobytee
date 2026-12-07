@@ -1,42 +1,109 @@
-import { cta, services } from "@/data/site";
+import Link from "next/link";
+import { cta, iam, services } from "@/data/site";
+import { AccessDemo } from "./AccessDemo";
 import { Reveal } from "./Reveal";
 import { Tilt } from "./Tilt";
-import { ArrowRight, Check, Eyebrow, Glyph, Heading, Section } from "./ui";
+import { Check, Glyph, Plus, Section, SectionHead } from "./ui";
 
-const WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"];
-const count = WORDS[services.length] ?? String(services.length);
-
-/** Services as four tilting cards: the outcome first, then what is included. */
 export function Services() {
   return (
-    <Section id="services" tone="surface">
-      <div className="grid items-end gap-6 lg:grid-cols-[1.3fr_1fr]">
-        <Reveal>
-          <Eyebrow>Services</Eyebrow>
-          <Heading className="mt-5">{count} services. One accountable team.</Heading>
-        </Reveal>
-        <Reveal index={1} className="lg:justify-self-end">
-          <p className="max-w-md text-lg leading-relaxed text-soft">
-            Take one, or combine them. The same team designs, builds and supports all of it.
-          </p>
-        </Reveal>
-      </div>
+    <Section id="services">
+      <SectionHead
+        kicker="Services"
+        title={
+          <>
+            One team for the product <em>and the identity layer behind it.</em>
+          </>
+        }
+      >
+        Take one service or combine them. The same team scopes, builds and supports all of it.
+      </SectionHead>
 
-      <ul className="mt-14 grid gap-5 md:grid-cols-2">
+      {/* The lead service: identity and access management */}
+      <Reveal
+        as="article"
+        className="card relative mt-14 overflow-hidden p-6 md:p-10 lg:p-12"
+        style={{
+          backgroundImage:
+            "radial-gradient(44rem 26rem at 100% 0%, rgb(255 106 61 / 0.14), transparent 70%), linear-gradient(160deg, rgb(27 31 38 / 0.9), var(--slate) 55%)",
+        }}
+      >
+        <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-14">
+          <div>
+            <p className="chip">
+              <Glyph name="shield" className="h-4 w-4 text-coral" />
+              Core practice
+            </p>
+            <h3 className="mt-5 text-sm font-semibold text-coral">{iam.label}</h3>
+            <p className="display mt-3 text-[clamp(1.75rem,3.1vw,2.7rem)]">
+              {iam.headline} <em>{iam.accent}</em>
+            </p>
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-soft">{iam.intro}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href={cta.href} data-need={iam.need} className="btn btn-primary">
+                {iam.cta}
+              </a>
+              <Link href={`/work/${iam.proof.slug}`} className="btn btn-ghost">
+                Read the IAM case study
+              </Link>
+            </div>
+          </div>
+          <AccessDemo />
+        </div>
+
+        <h4 className="mt-12 border-t border-line pt-8 font-display text-xl font-bold tracking-[-0.02em]">What we deliver</h4>
+        {/* Small screens: one line each, opening on tap. Larger screens: the full grid below. */}
+        <div className="mt-4 md:hidden">
+          {iam.delivers.map((item) => (
+            <details key={item.title} className="faq border-b border-line">
+              <summary className="flex items-center justify-between gap-4 py-4 font-semibold">
+                {item.title}
+                <span className="mark grid h-8 w-8 flex-none place-items-center rounded-lg border border-line-strong">
+                  <Plus className="h-3.5 w-3.5" />
+                </span>
+              </summary>
+              <p className="pb-5 leading-relaxed text-soft">{item.body}</p>
+            </details>
+          ))}
+        </div>
+        <ul className="mt-6 hidden gap-x-10 gap-y-7 md:grid md:grid-cols-2 xl:grid-cols-3">
+          {iam.delivers.map((item) => (
+            <li key={item.title} className="flex gap-3">
+              <span className="tick mt-0.5">
+                <Check className="h-3 w-3" />
+              </span>
+              <div>
+                <p className="font-semibold">{item.title}</p>
+                <p className="mt-1.5 text-[0.95rem] leading-relaxed text-soft">{item.body}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-10 flex flex-col gap-5 rounded-2xl border border-line-mid bg-ground/60 p-6 sm:flex-row sm:items-center sm:gap-8 md:p-7">
+          <p className="flex-none">
+            <span className="display block text-6xl text-coral md:text-7xl">{iam.proof.figure}</span>
+            <span className="mt-1 block max-w-[11rem] text-sm text-soft">{iam.proof.figureLabel}</span>
+          </p>
+          <p className="text-lg leading-relaxed sm:border-l sm:border-line sm:pl-8">{iam.proof.line}</p>
+        </div>
+      </Reveal>
+
+      {/* Everything else we build */}
+      <div className="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
         {services.map((service, i) => (
-          <Reveal as="li" key={service.title} index={i % 2}>
-            <Tilt as="article" max={4} className="group card flex h-full flex-col p-7 sm:p-9">
+          <Reveal key={service.title} index={i % 3}>
+            <Tilt as="article" max={5} className="group card h-full p-7 md:p-8">
               <div className="tilt-lift flex h-full flex-col">
                 <span className="tile">
                   <Glyph name={service.icon} />
                 </span>
-                <h3 className="font-display mt-8 text-2xl leading-tight">{service.title}</h3>
-                <p className="mt-3 text-lg leading-snug text-fg">{service.outcome}</p>
-                <p className="mt-3 leading-relaxed text-soft">{service.body}</p>
-                <ul className="mt-auto flex flex-wrap gap-2 pt-7">
+                <h3 className="display mt-6 text-[1.45rem]">{service.title}</h3>
+                <p className="mt-3 font-medium">{service.outcome}</p>
+                <p className="mt-3 hidden leading-relaxed text-soft sm:block">{service.body}</p>
+                <ul className="mt-auto flex flex-wrap gap-2 pt-6">
                   {service.includes.map((item) => (
                     <li key={item} className="tag">
-                      <Check className="h-3 w-3 text-accent" />
                       {item}
                     </li>
                   ))}
@@ -45,17 +112,7 @@ export function Services() {
             </Tilt>
           </Reveal>
         ))}
-      </ul>
-
-      <Reveal className="mt-10 flex flex-wrap items-center justify-between gap-5 rounded-2xl border border-line px-7 py-6">
-        <p className="max-w-xl text-lg leading-relaxed">
-          Not sure which one you need? Describe the problem and we will tell you what we would build.
-        </p>
-        <a href={cta.href} className="btn btn-primary">
-          {cta.label}
-          <ArrowRight />
-        </a>
-      </Reveal>
+      </div>
     </Section>
   );
 }

@@ -1,14 +1,13 @@
 /**
  * Case studies. Add, remove or reorder freely: the Work section and the
- * case-study drawer are driven by this file.
+ * pages under /work/<slug> are generated from this file.
  *
  * Images and videos live in public/work/<slug>/. The first item in `media`
- * is the card's picture; the drawer shows them all. A project without media
- * uses its drawn artwork from components/Covers.tsx.
+ * is the card's picture; the case-study page shows them all.
  */
 
 export type Category =
-  "AI & Agents" | "SaaS & Products" | "Websites" | "Platforms";
+  "Identity & Access" | "AI & Agents" | "SaaS & Products" | "Websites" | "Platforms";
 
 export type Media =
   | { type: "image"; src: string; alt: string }
@@ -19,11 +18,13 @@ export type Project = {
   title: string;
   tagline: string;
   status?: { label: string; tone: "live" | "progress" };
+  /** One line saying whose work this was, shown on the case-study page. */
+  context?: string;
   categories: Category[];
   links: { live?: string; repo?: string };
   media?: Media[];
   problem: string;
-  /** Ordered data-flow / build steps shown in the drawer. */
+  /** Ordered data-flow / build steps. */
   architecture: { step: string; detail: string }[];
   highlights: { title: string; body: string }[];
   facts: { value: string; label: string }[];
@@ -32,6 +33,90 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: "enterprise-iam",
+    title: "Enterprise IAM Platform",
+    tagline:
+      "A multi-tenant identity platform on Keycloak that gives 15 applications one sign-in across customer and partner organisations.",
+    status: { label: "In production", tone: "live" },
+    context:
+      "Designed and run by our Principal Engineer inside an enterprise IT company. The organisation is not named.",
+    categories: ["Identity & Access", "Platforms"],
+    links: {},
+    media: [
+      {
+        type: "image",
+        src: "/work/enterprise-iam/architecture.webp",
+        alt: "Illustration: customer, partner and internal organisations sign in through one Keycloak identity platform to reach 15 applications and their APIs",
+      },
+      {
+        type: "image",
+        src: "/work/enterprise-iam/console.webp",
+        alt: "Illustration of an organisation admin screen with a verified domain, a connected identity provider and role requests waiting for approval",
+      },
+      {
+        type: "image",
+        src: "/work/enterprise-iam/signin.webp",
+        alt: "Illustration of a sign-in screen that sends a user to their own organisation's identity provider, beside the access token it results in",
+      },
+    ],
+    problem:
+      "Fifteen applications, used by customer and partner organisations, need one sign-in, strict separation between organisations, and access that can be approved and reviewed. The platform does that in one place instead of fifteen.",
+    architecture: [
+      {
+        step: "One identity layer",
+        detail:
+          "Keycloak is the single identity provider. Applications sign users in with OpenID Connect or SAML 2.0, so a person has one account across all of them.",
+      },
+      {
+        step: "Organisations kept apart",
+        detail:
+          "The platform is multi-tenant. Each organisation's users, roles and settings are isolated from every other organisation's.",
+      },
+      {
+        step: "Bring your own identity provider",
+        detail:
+          "An organisation verifies its domain, connects its own identity provider, and its people sign in with the accounts they already have.",
+      },
+      {
+        step: "Roles and approvals",
+        detail:
+          "Access is role-based and managed through admin screens that show each admin only their own organisation. Requests for more access go through an approval workflow.",
+      },
+      {
+        step: "Machine-to-machine access",
+        detail:
+          "Partner and internal systems call APIs with service accounts and the OAuth2 client-credentials flow, not with a person's login.",
+      },
+    ],
+    highlights: [
+      {
+        title: "Fifteen applications, one account",
+        body: "Single sign-on across every application, for customer organisations, partner organisations and internal staff.",
+      },
+      {
+        title: "Federation without tickets",
+        body: "Domain verification decides which organisation an email address belongs to, so connecting a new identity provider is configuration, not a custom project.",
+      },
+      {
+        title: "Designed to stay up",
+        body: "Sign-in is the front door to everything, so the platform was designed for high availability from the start.",
+      },
+    ],
+    facts: [
+      { value: "15", label: "applications on one sign-in" },
+      { value: "2", label: "protocols: OpenID Connect & SAML 2.0" },
+    ],
+    stack: [
+      "Keycloak",
+      "OpenID Connect",
+      "SAML 2.0",
+      "OAuth2 client credentials",
+      "RBAC",
+      "Multi-tenancy",
+    ],
+    note: "The pictures are illustrations, not screenshots. The platform is private to the organisation it was built for.",
+  },
   {
     slug: "ai-chatbot",
     title: "AI Chatbot",

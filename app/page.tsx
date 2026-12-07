@@ -1,32 +1,42 @@
-import { Navbar } from "@/components/Navbar";
-import { Hero } from "@/components/Hero";
-import { Services } from "@/components/Services";
-import { Process } from "@/components/Process";
-import { Projects } from "@/components/Projects";
 import { About } from "@/components/About";
+import { Contact } from "@/components/Contact";
 import { Faq } from "@/components/Faq";
-import { FooterCta } from "@/components/FooterCta";
+import { Hero } from "@/components/Hero";
+import { Marquee } from "@/components/Marquee";
+import { Process } from "@/components/Process";
+import { Proof } from "@/components/Proof";
+import { Services } from "@/components/Services";
+import { Work } from "@/components/Work";
+import type { Metadata } from "next";
+import { faqs } from "@/data/site";
 
-/** What we fix → what we sell → how it runs → proof → who we are → objections → ask. */
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+/** The FAQ again as structured data, so search engines can show the answers. */
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+};
+
+/** Promise → trust → what we sell → proof → how it runs → results → who we are → objections → ask. */
 export default function Home() {
   return (
     <>
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-on-accent"
-      >
-        Skip to content
-      </a>
-      <Navbar />
-      <main id="main">
-        <Hero />
-        <Services />
-        <Process />
-        <Projects />
-        <About />
-        <Faq />
-      </main>
-      <FooterCta />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
+      <Hero />
+      <Marquee />
+      <Services />
+      <Work />
+      <Process />
+      <Proof />
+      <About />
+      <Faq />
+      <Contact />
     </>
   );
 }

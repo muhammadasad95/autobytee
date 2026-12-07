@@ -1,6 +1,6 @@
 # Autobytee company site
 
-Next.js (App Router) + TypeScript + Tailwind CSS v4. Single landing page, exported as static files to `out/` for Cloudflare.
+Next.js (App Router) + TypeScript + Tailwind CSS v4, exported as static files to `out/` and hosted on Cloudflare Pages. One Cloudflare Pages Function handles the scope request form.
 
 ## Run it
 
@@ -11,34 +11,69 @@ npm run dev
 
 Open http://localhost:3000. Production build: `npm run build` (output in `out/`).
 
+The form's server side (`functions/api/scope.js`) only runs on Cloudflare. In `npm run dev` a submit shows the "could not send" message with the WhatsApp fallback, which is the expected behaviour without it.
+
+## Pages
+
+| Address | File |
+| --- | --- |
+| `/` | `app/page.tsx` (section order) |
+| `/work/<slug>` | `app/work/[slug]/page.tsx`, one page per project in `data/projects.ts` |
+| `/privacy`, `/terms` | `app/privacy/page.tsx`, `app/terms/page.tsx` |
+| `/api/scope` | `functions/api/scope.js` (form handler) |
+| `/sitemap.xml`, `/robots.txt` | `app/sitemap.ts`, `app/robots.ts` |
+
 ## Where things live
 
 | File | What it holds |
 | --- | --- |
-| `data/site.ts` | Name, email, links, the main button, hero copy, services, process, terms, about, FAQ |
-| `data/projects.ts` | Every project (the Work section and case-study drawer are generated from it) |
-| `app/page.tsx` | Section order |
-| `app/layout.tsx` | Fonts, SEO metadata and the small script that switches reveals on |
-| `app/globals.css` | Theme colours, buttons, and the styles for every animated piece |
-| `components/` | One file per section, plus `ui.tsx` (shared pieces, icons), `Reveal.tsx` (scroll entrance), `Tilt.tsx` (3D cards), `HeroScene.tsx` / `HeroVisual.tsx` (hero 3D) and `ProjectVisual.tsx` (project images and video) |
+| `data/site.ts` | Name, email, WhatsApp number, hero copy, IAM service, other services, process, proof numbers, about, FAQ, form options, testimonials |
+| `data/projects.ts` | Every case study (the Work section and the `/work/<slug>` pages are generated from it) |
+| `app/layout.tsx` | Fonts, SEO metadata, Organization and WebSite structured data, header and footer |
+| `app/globals.css` | Theme colours, buttons, cards, form controls and the styles for every animated piece |
+| `components/` | One file per section, plus shared pieces (`ui.tsx`, `Reveal.tsx`, `Tilt.tsx`, `Parallax.tsx`, `SmoothScroll.tsx`) |
+| `public/work/<slug>/` | Case-study images and video |
 
-## The main button
+## The scope request form
 
-Every call-to-action button comes from `cta` in `data/site.ts`. While `links.booking` is a placeholder it reads "Request a scope & quote" and opens a pre-filled email. Put a Calendly or Cal.com link in `links.booking` and it becomes "Book a discovery call" everywhere.
+`components/ScopeForm.tsx` posts to `/api/scope`. The function checks the request and emails it through [Resend](https://resend.com).
 
-## Work section
+Set these in Cloudflare (Pages project → Settings → Variables and Secrets), then redeploy:
 
-Every card and case-study drawer is generated from `data/projects.ts`. The first project with a video becomes the large featured card; the rest follow in a two-column grid. Images and videos live in `public/work/<slug>/`. A project shows a green "live" dot when `status.tone` is `"live"`, a blue one otherwise.
+| Name | Needed | Value |
+| --- | --- | --- |
+| `RESEND_API_KEY` | Yes (add as a secret) | API key from resend.com |
+| `LEADS_TO` | No | Where requests are sent. Default `contact@autobytee.com` |
+| `LEADS_FROM` | No | Sender. Default `Autobytee website <onboarding@resend.dev>` |
+
+With the default sender, Resend only delivers to the email address the Resend account was created with. To send to any address, verify `autobytee.com` in Resend and set `LEADS_FROM` to an address on it, for example `Autobytee website <forms@autobytee.com>`.
+
+Until the key is set the form cannot send; visitors see a message with a button that sends the same details on WhatsApp.
+
+Spam protection: a hidden field people never fill, a minimum time on the form, a same-site check and length limits. The option lists (needs, budgets, timelines) exist in both `data/site.ts` and `functions/api/scope.js`; change them in both.
+
+## Testimonials
+
+`testimonials` in `data/site.ts` is empty, so the block is hidden. Add real quotes, with the person's permission, and it appears under the proof numbers:
+
+```ts
+{ quote: "…", name: "Full name", role: "Job title", company: "Company" }
+```
+
+## Case studies
+
+Add or edit an entry in `data/projects.ts`. The first project is the wide card at the top of the Work section, the first one with a video is the second wide card, and the rest follow in a grid. The pictures for the Enterprise IAM Platform are illustrations (the platform is private); their source is not in this repo.
 
 ## Type
 
 | Role | Font | Where |
 | --- | --- | --- |
-| Headings | Plus Jakarta Sans, weight 650, tracking -0.028em | `.font-display` |
+| Headings | Plus Jakarta Sans 700, tracking -0.035em | `.display` |
+| Accent words in headings | Newsreader Italic 500, coral | an `<em>` inside `.display` |
 | Body and UI | Inter | default |
-| Tags, metrics, step numbers | JetBrains Mono | `.font-mono`, `.tag`, `.eyebrow` |
+| System details (role names, hostnames) | JetBrains Mono | `.font-mono` |
 
-All three are self-hosted from `@fontsource-variable` through `next/font/local` in `app/layout.tsx`, so nothing is fetched from Google at runtime. JetBrains Mono is not preloaded because it is only used for small labels.
+All fonts are self-hosted through `next/font/local`. Newsreader is a 13 KB cut made for headings; see `app/fonts/README.md`.
 
 ## Theme
 
@@ -46,39 +81,38 @@ Every colour comes from the variables at the top of `app/globals.css`:
 
 | Variable | Value | Use |
 | --- | --- | --- |
-| `--bg-primary` / `--bg-surface` / `--bg-elevated` | #0a0c10 / #0f1218 / #151a22 | page, bands, cards |
-| `--text-primary` / `--text-secondary` / `--text-muted` | #f4f1ea / #bcc2cc / #8f97a4 | warm-white type |
-| `--accent-primary` | #d8b46a gold | buttons, marks, highlights |
-| `--accent-secondary` | #7d9cff cobalt | 3D scene, "in progress" status |
-| `--success` | #5cc79d emerald | "live" status only |
+| `--ink` / `--graphite` / `--slate` / `--raised` | #07080A / #0D0F13 / #14171C / #1B1F26 | page, bands, cards, raised pieces |
+| `--paper` / `--fog` / `--faint` | #F6F4F0 / #B7BCC5 / #8A909B | text |
+| `--ember` | #FF6A3D | buttons and actions |
+| `--coral` | #FF9B7A | italic accent words, icons, links |
+| `--mint` | #5FDDB0 | "allowed", "live" and WhatsApp only |
+| `--rose` | #FF8494 | form errors |
 
-`app/icon.svg` and `themeColor` in `app/layout.tsx` hold their own copies.
+`app/icon.svg`, `public/logo.png`, `public/og.jpg` and `themeColor` in `app/layout.tsx` hold their own copies.
 
-Contrast (WCAG AA needs 4.5 for text, 3 for control outlines), measured on all three backgrounds:
-
-| Pair | Ratio |
-| --- | --- |
-| Primary text | 15.5 to 17.4 |
-| Secondary text | 9.8 to 10.9 |
-| Muted text | 5.9 to 6.6 |
-| Gold as text | 8.9 to 9.9 |
-| Cobalt as text | 6.7 to 7.5 |
-| Button text on gold | 9.3 |
-| Outline of ghost and round buttons | 3.7 to 3.8 |
+Contrast (WCAG AA needs 4.5 for text, 3 for control outlines): every text pair on the site measures 5.3 or better. Button text is dark (#190A04) on ember at 6.8; white on ember would fail, so do not switch it.
 
 ## Motion
 
-- **Hero scene** (`components/HeroScene.tsx`): about 80 connected nodes drawn on a canvas with a small 3D projection, no 3D library. It turns slowly, follows the cursor and tilts as you scroll. It starts when the browser is idle, pauses when off screen or in a background tab, and caps the pixel ratio at 2.
-- **Hero chips** (`components/HeroVisual.tsx`): four glass labels at different depths that shift with the cursor. Hidden on small phones.
-- **Tilt cards** (`components/Tilt.tsx`): service, process, work and about cards lean toward the cursor (at most 6 degrees) with a soft highlight and a gold rim that follows the pointer. Touch screens keep the cards still.
-- **Scroll**: reveals happen once per element and cannot leave content hidden (the hidden state exists only while the page script is known to be running; a 4-second failsafe shows everything). The hero visual drifts up as you scroll in browsers that support scroll-driven animations.
-- Every transition uses `cubic-bezier(0.22, 1, 0.36, 1)`.
-- With the system's reduced-motion setting on, the scene draws one still frame, cards stay flat and nothing slides.
+- **Hero field** (`components/FingerprintField.tsx`): about 17,000 particles arranged as a fingerprint, drawn with plain WebGL. It flows like a wave, a band of light sweeps across it, and points near the cursor light up. It starts when the browser is idle and stops when off screen or in a background tab.
+- **Hero cards** (`components/HeroStage.tsx`): three cards in real 3D that float and lean toward the cursor.
+- **Smooth scrolling** (`components/SmoothScroll.tsx`): Lenis, for mouse and trackpad only; touch screens keep native scrolling. GSAP ScrollTrigger drives the process progress bar, the About statement that fills in word by word, and the parallax on the hero cards and featured work. These libraries load after the page is idle, so they are not in the first download.
+- **Tilt cards** (`components/Tilt.tsx`): cards lean toward the cursor with a highlight and an ember rim.
+- **Reveals** (`components/Reveal.tsx`): once per element, and they cannot leave content hidden (a 4-second failsafe shows everything if scripts fail).
+- **Reduced motion**: with the system setting on, the field is a still picture, nothing floats, tilts or slides, and neither GSAP nor Lenis is loaded.
+
+## SEO
+
+- Page titles, descriptions, canonical addresses and share images come from `metadata` in each page file.
+- Structured data: Organization and WebSite in `app/layout.tsx`, FAQPage in `app/page.tsx` (built from `faqs`).
+- `app/sitemap.ts` lists the home page, every case study and the legal pages.
 
 ## Placeholders to fill
 
-Search the project for `[PLACEHOLDER` to find them all. Links that still hold a placeholder are hidden, and the main button falls back to a mailto link until `links.booking` is set.
+Search for `[PLACEHOLDER` (social links in `data/site.ts`). Links that still hold a placeholder are not shown.
+
+The Privacy Policy and Terms are plain-language drafts. Have a lawyer review them.
 
 ## Deploy
 
-Cloudflare builds this repo with `npm run build` and serves the `out` directory.
+Cloudflare Pages builds this repo with `npm run build`, serves the `out` directory and picks up `functions/` automatically.
