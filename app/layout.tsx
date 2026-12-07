@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
+import { ReturnScroll } from "@/components/ReturnScroll";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { WhatsAppFab } from "@/components/WhatsAppFab";
 import { site } from "@/data/site";
@@ -91,8 +92,6 @@ const jsonLd = {
       image: `${site.url}/og.jpg`,
       description,
       email: site.email,
-      founder: { "@type": "Person", name: site.founder },
-      address: { "@type": "PostalAddress", addressCountry: "PK" },
       areaServed: "Worldwide",
       contactPoint: {
         "@type": "ContactPoint",
@@ -147,6 +146,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <WhatsAppFab />
         <SmoothScroll />
+        <ReturnScroll />
       </body>
     </html>
   );

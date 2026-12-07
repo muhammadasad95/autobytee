@@ -37,10 +37,10 @@ export const projects: Project[] = [
     slug: "enterprise-iam",
     title: "Enterprise IAM Platform",
     tagline:
-      "A multi-tenant identity platform on Keycloak that gives 15 applications one sign-in across customer and partner organisations.",
+      "A multi-tenant identity platform on Keycloak: one sign-in for millions of users across 15 applications, with more than a million logins a day.",
     status: { label: "In production", tone: "live" },
     context:
-      "Designed and run by our Principal Engineer inside an enterprise IT company. The organisation is not named.",
+      "Designed and run by our team for an enterprise IT company that operates in 150 countries. The company is not named.",
     categories: ["Identity & Access", "Platforms"],
     links: {},
     media: [
@@ -61,7 +61,7 @@ export const projects: Project[] = [
       },
     ],
     problem:
-      "Fifteen applications, used by customer and partner organisations, need one sign-in, strict separation between organisations, and access that can be approved and reviewed. The platform does that in one place instead of fifteen.",
+      "Fifteen applications, used by millions of people at customer and partner organisations in 150 countries, need one sign-in, strict separation between organisations, and access that can be approved and reviewed. The platform does that in one place instead of fifteen.",
     architecture: [
       {
         step: "One identity layer",
@@ -104,7 +104,9 @@ export const projects: Project[] = [
       },
     ],
     facts: [
+      { value: "1M+", label: "logins a day" },
       { value: "15", label: "applications on one sign-in" },
+      { value: "150", label: "countries the company operates in" },
       { value: "2", label: "protocols: OpenID Connect & SAML 2.0" },
     ],
     stack: [
@@ -364,44 +366,44 @@ export const projects: Project[] = [
     slug: "business-websites",
     title: "Websites for Schools, Dental Clinics & Real Estate",
     tagline:
-      "Website design and builds for schools, dental clinics and real estate businesses.",
-    status: { label: "Concept redesigns", tone: "progress" },
+      "Around 300 websites designed and built, for schools, dental clinics, real estate and other businesses.",
+    status: { label: "300+ built", tone: "live" },
     categories: ["Websites"],
     links: {},
     media: [
       {
         type: "image",
-        src: "/work/business-websites/school-1.webp",
-        alt: "Concept homepage for a school, with an illustrated lamp and book",
+        src: "/work/business-websites/school.webp",
+        alt: "School website: a dark night-sky homepage with a glowing crescent moon, the motto Faith. Unity. Discipline. and an Apply via WhatsApp button",
       },
       {
         type: "image",
-        src: "/work/business-websites/school-2.webp",
-        alt: "Concept homepage for a school, with a 3D crystal and admission dates",
+        src: "/work/business-websites/dental.webp",
+        alt: "Dental clinic website: a light homepage with an illustrated tooth, a Book on WhatsApp button and a card for picking an appointment time",
       },
       {
         type: "image",
-        src: "/work/business-websites/school-3.webp",
-        alt: "Concept homepage for a school, with an illustrated seedling",
+        src: "/work/business-websites/estate.webp",
+        alt: "Real estate website: a dark homepage with a lit city skyline, a property search bar and three featured listings",
       },
     ],
     problem:
-      "A school's website is the first thing parents see, and many look years old. Each redesign is built around what parents look for first: admissions, fees, campuses and a quick way to ask.",
+      "A website is the first thing a parent, a patient or a buyer sees, and many look years old. Each site is built around what visitors look for first, and a quick way to ask: admissions and fees for a school, treatments and a booking time for a clinic, verified listings and a viewing for real estate.",
     architecture: [
       {
         step: "Content",
         detail:
-          "Built from the school's own published information: programmes, admissions, campuses and fees.",
+          "Built from the business's own information: programmes and fees, treatments and timings, or listings and prices.",
       },
       {
         step: "Design",
         detail:
-          "A look of its own for each school, with illustrated artwork and an optional 3D mode.",
+          "A look of its own for each business, with illustrated artwork, Urdu and English, and an optional 3D mode.",
       },
       {
         step: "Enquiries",
         detail:
-          "Admission enquiries go straight to WhatsApp or to the Sara chat assistant.",
+          "Admissions, appointments and viewings go straight to WhatsApp or to the Sara chat assistant.",
       },
       {
         step: "Hosting",
@@ -409,9 +411,9 @@ export const projects: Project[] = [
       },
     ],
     highlights: [],
-    facts: [{ value: "7", label: "school concepts" }],
+    facts: [{ value: "300+", label: "websites built" }],
     stack: ["Static sites", "Cloudflare Pages", "WhatsApp"],
-    note: "Concept redesigns prepared for schools in Pakistan. School names are blurred.",
+    note: "Shown: a school redesign, a dental clinic and a real estate agency. Business names are blurred.",
   },
   {
     slug: "cyrren-psx",
@@ -446,7 +448,7 @@ export const projects: Project[] = [
       {
         step: "Ingest",
         detail:
-          "End-of-day OHLCV for every KSE-100 constituent, plus Brent, USD/PKR and the index, lands in a five-year store. Corporate actions are adjusted forward.",
+          "End-of-day OHLCV for every KSE-100 constituent, plus Brent, the US dollar exchange rate and the index, lands in a five-year store. Corporate actions are adjusted forward.",
       },
       {
         step: "Score",

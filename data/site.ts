@@ -5,7 +5,6 @@
 
 export const site = {
   name: "Autobytee",
-  founder: "Muhammad Asad",
   email: "contact@autobytee.com",
   url: "https://autobytee.com",
   country: "Pakistan",
@@ -37,7 +36,7 @@ export const cta = { label: "Request a scope & quote", short: "Get a quote", hre
 export const assurances = [
   "Fixed scope, billed by milestone",
   "You own the code and accounts",
-  "Remote team, quoted in USD or PKR",
+  "Remote team, working worldwide",
 ];
 
 /** Same order as the sections on the page, so the active link moves left to right. */
@@ -148,9 +147,9 @@ export const iam = {
     },
   ],
   proof: {
-    figure: "15",
-    figureLabel: "applications on one identity platform",
-    line: "Led by a Principal Engineer who designed and ran an enterprise multi-tenant IAM platform serving 15 applications across customer and partner organisations.",
+    figure: "1M+",
+    figureLabel: "logins a day on one identity platform",
+    line: "Our team designed and runs an enterprise multi-tenant IAM platform with millions of users and more than a million logins a day, for a company that operates in 150 countries.",
     slug: "enterprise-iam",
   },
   cta: "Book an IAM review",
@@ -271,8 +270,8 @@ export const terms: { icon: IconName; title: string; body: string }[] = [
   },
   {
     icon: "globe",
-    title: "Remote, USD or PKR",
-    body: "We work with clients worldwide and quote in US dollars or Pakistani rupees.",
+    title: "Remote, worldwide",
+    body: "We work with clients in any time zone and quote in US dollars.",
   },
 ];
 
@@ -284,7 +283,7 @@ export const terms: { icon: IconName; title: string; body: string }[] = [
  * data/projects.ts.
  */
 export const results = [
-  { value: 15, suffix: "", label: "applications on one identity platform", source: "Enterprise IAM Platform", href: "/work/enterprise-iam" },
+  { value: 1, suffix: "M+", label: "logins a day on an identity platform we run", source: "Enterprise IAM Platform", href: "/work/enterprise-iam" },
   { value: 100, suffix: "%", label: "of the code and accounts belong to the client", source: "How we work", href: "/#process" },
   { value: 756, suffix: "", label: "automated tests behind one school platform", source: "Smart School", href: "/work/school-management-system" },
 ];
@@ -312,16 +311,15 @@ export const about = {
   statement:
     "The people who plan your project have designed, shipped and still run their own live products. We scope like owners, because on our own products we are.",
   detail:
-    "Autobytee is led by Muhammad Asad, a Principal Engineer who designed and ran an enterprise multi-tenant IAM platform serving 15 applications. Our own builds include the Cyrren PSX analytics platform, the Sara AI agents and Smart School, a multi-campus school ecosystem, and we work with businesses anywhere in the world.",
+    "Autobytee is three partners. Between us we run an identity platform with millions of users and more than a million logins a day, have built around 300 websites, and ship our own products: the Cyrren PSX analytics platform, the Sara AI agents and Smart School, a multi-campus school ecosystem.",
   detail2:
     "That identity background shapes everything we build. Who can sign in, what each role can see and do, and how every change is recorded are decided at the start of a project, whether it is an AI agent on WhatsApp, a client portal or a platform for many organisations. It is why Smart School keeps every school's data apart, denies access by default and has an audit log nobody can edit.",
   /** Short facts shown under the paragraph. */
   glance: [
-    { label: "Core practice", value: "Identity and access management" },
-    { label: "Led by", value: "A Principal Engineer who has run IAM in production" },
-    { label: "Where", value: "Registered in Pakistan, working remotely worldwide" },
-    { label: "Terms", value: "Fixed scope, billed by milestone, in USD or PKR" },
-    { label: "Also built", value: "AI agents, a multi-campus school platform, a market analytics product" },
+    { label: "Identity at scale", value: "1M+ logins a day, millions of users, a company in 150 countries" },
+    { label: "Websites", value: "Around 300 built, for schools, clinics, real estate and more" },
+    { label: "Own products", value: "AI agents, a multi-campus school platform, a market analytics product" },
+    { label: "Terms", value: "Fixed scope, billed by milestone, and you own the code" },
   ],
   principles: [
     { icon: "shield", title: "Access is designed in", body: "Who can see and do what is decided at the start of a build, not patched on before launch." },
@@ -342,7 +340,7 @@ export const faqs = [
   },
   {
     q: "How do you price and bill a project?",
-    a: "Fixed price, paid by milestone. Scope, milestones and price are written down before any code, and you pay as working pieces are delivered. We quote in US dollars or Pakistani rupees.",
+    a: "Fixed price, paid by milestone. Scope, milestones and price are written down before any code, and you pay as working pieces are delivered. We quote in US dollars.",
   },
   {
     q: "How long does a project take?",
@@ -369,8 +367,8 @@ export const faqs = [
     a: "We watch how the product is used and keep improving it. Ongoing work is scoped and priced the same way as the build, so you always know what it covers.",
   },
   {
-    q: "Do you work with clients outside Pakistan?",
-    a: "Yes. We are a remote team registered in Pakistan and work with clients worldwide.",
+    q: "Do you work with clients in other countries?",
+    a: "Yes. We are a remote team and work with clients worldwide, across time zones.",
   },
   {
     q: "What technology do you use?",

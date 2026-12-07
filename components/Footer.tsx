@@ -102,9 +102,9 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col gap-3 border-t border-line pt-7 text-sm text-soft sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {site.copyrightYear} {site.name}. A registered business in {site.country}.
+            © {site.copyrightYear} {site.name}. All rights reserved.
           </p>
-          <p>Remote team. Quoted in USD or PKR.</p>
+          <p>Remote team, working with clients worldwide.</p>
         </div>
       </Container>
     </footer>

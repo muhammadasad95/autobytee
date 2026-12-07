@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProjectGallery } from "@/components/ProjectVisual";
+import { BackToWork } from "@/components/ReturnScroll";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Chat, Container } from "@/components/ui";
 import { projects } from "@/data/projects";
 import { cta, iam, whatsappUrl } from "@/data/site";
@@ -41,10 +42,10 @@ export default async function CaseStudy({ params }: Props) {
     <article>
       <header className="hero pb-14 pt-32 md:pt-40">
         <Container>
-          <a href="/#work" className="link-line text-sm">
+          <BackToWork className="link-line text-sm">
             <ArrowLeft className="h-3.5 w-3.5" />
             All work
-          </a>
+          </BackToWork>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             {project.categories.map((category) => (

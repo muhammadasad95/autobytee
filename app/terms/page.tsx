@@ -20,7 +20,7 @@ export default function Terms() {
       updated="8 December 2026"
     >
       <p>
-        These terms apply to your use of {site.url.replace("https://", "")}, the website of {site.name}, a business registered in {site.country}. By using the site you agree to them.
+        These terms apply to your use of {site.url.replace("https://", "")}, the website of {site.name}. By using the site you agree to them.
       </p>
 
       <h2>What this website is</h2>

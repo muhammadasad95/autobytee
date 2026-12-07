@@ -19,7 +19,7 @@ export default function Privacy() {
       updated="8 December 2026"
     >
       <p>
-        This policy explains what personal information {site.name} (&ldquo;we&rdquo;, &ldquo;us&rdquo;) collects through {site.url.replace("https://", "")}, why we collect it and what you can ask us to do with it. {site.name} is a business registered in {site.country}.
+        This policy explains what personal information {site.name} (&ldquo;we&rdquo;, &ldquo;us&rdquo;) collects through {site.url.replace("https://", "")}, why we collect it and what you can ask us to do with it.
       </p>
 
       <h2>What we collect</h2>
