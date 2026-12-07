@@ -8,7 +8,7 @@ export function Faq() {
       <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
         <Reveal>
           <Eyebrow>FAQ</Eyebrow>
-          <Heading className="mt-4">Questions, answered.</Heading>
+          <Heading className="mt-5">Questions, answered.</Heading>
           <p className="mt-5 max-w-sm leading-relaxed text-soft">
             The short version of how we scope, price and hand over a project.
           </p>
@@ -23,8 +23,8 @@ export function Faq() {
           {faqs.map((item, i) => (
             <Reveal key={item.q} index={i}>
               <details open={i === 0} className="faq card px-5 sm:px-6">
-                <summary className="flex items-center gap-4 py-5 text-lg font-semibold">
-                  <span className="mark grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line-strong">
+                <summary className="font-display flex items-center gap-4 py-5 text-lg">
+                  <span className="mark grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-line-strong">
                     <Plus />
                   </span>
                   {item.q}

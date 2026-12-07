@@ -6,9 +6,8 @@ import type { ReactNode } from "react";
  * no figures. Replace any of them with a real screenshot when you have one:
  * drop the image in /public and render it from <Cover> for that slug.
  *
- * Each cover is a small dark "screen": the frame carries .tone-dark, so the
- * theme variables below resolve to the dark set in app/globals.css and the
- * covers follow a palette change.
+ * Colours point at the theme variables in app/globals.css, so the covers
+ * follow a palette change.
  */
 
 const BYTE = "var(--accent-secondary)";
@@ -21,7 +20,7 @@ const ROSE = "#ff6b8b";
 function Frame({ children, glow = "70% 20%" }: { children: ReactNode; glow?: string }) {
   return (
     <div
-      className="tone-dark relative h-full w-full overflow-hidden rounded-xl"
+      className="relative h-full w-full overflow-hidden rounded-xl"
       style={{
         background: `radial-gradient(60% 70% at ${glow}, color-mix(in oklab, var(--accent-secondary) 24%, transparent), transparent 70%), ${PANEL}`,
       }}

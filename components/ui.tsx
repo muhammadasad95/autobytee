@@ -27,7 +27,7 @@ export function Section({
     <section
       id={id}
       tabIndex={-1}
-      className={`${tone === "surface" ? "bg-surface" : "bg-ground"} py-20 md:py-28 ${className}`}
+      className={`${tone === "surface" ? "bg-surface" : "bg-ground"} border-t border-line py-24 md:py-32 ${className}`}
     >
       <Container>{children}</Container>
     </section>
@@ -41,7 +41,7 @@ export function Eyebrow({ children }: { children: ReactNode }) {
 export function Heading({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <h2
-      className={`font-display text-balance text-[clamp(2rem,4.2vw,3.25rem)] font-semibold leading-[1.06] ${className}`}
+      className={`font-display text-balance text-[clamp(2rem,3.8vw,3rem)] leading-[1.08] ${className}`}
     >
       {children}
     </h2>

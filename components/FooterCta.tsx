@@ -21,11 +21,11 @@ export function FooterCta() {
   ].filter((s) => isSet(s.href));
 
   return (
-    <div className="tone-dark bg-ground">
-      <section id="contact" tabIndex={-1} className="hero-panel py-20 md:py-28">
+    <div className="bg-ground">
+      <section id="contact" tabIndex={-1} className="cta-band border-t border-line py-24 md:py-32">
         <Container>
           <Reveal>
-            <h2 className="font-display max-w-4xl text-balance text-[clamp(2.5rem,6.4vw,5.25rem)] font-semibold leading-[1.0]">
+            <h2 className="font-display max-w-4xl text-balance text-[clamp(2.5rem,6vw,4.75rem)] leading-[1.02]">
               Tell us what you need built.
             </h2>
           </Reveal>
@@ -52,7 +52,7 @@ export function FooterCta() {
             <div>
               <a href="#top" className="inline-flex items-center gap-2.5" aria-label={`${site.name}, back to top`}>
                 <Logo />
-                <span className="font-display text-xl font-semibold">autobytee</span>
+                <span className="font-display text-xl">autobytee</span>
               </a>
               <p className="mt-5 max-w-xs leading-relaxed text-soft">
                 A software and AI studio. Fixed scope, billed by milestone, and you own what we build.
@@ -68,7 +68,7 @@ export function FooterCta() {
                         href={s.href}
                         target="_blank"
                         rel="noreferrer"
-                        className="pill gap-1 px-3.5 py-2 transition-colors hover:border-accent hover:text-fg"
+                        className="tag px-3 py-2 transition-colors hover:border-accent hover:text-fg"
                       >
                         {s.label} <ArrowUpRight className="h-3 w-3" />
                       </a>

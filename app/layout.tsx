@@ -1,16 +1,36 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { GeistSans } from "geist/font/sans";
 import { isSet, site } from "@/data/site";
 import "./globals.css";
 
-/* Display face, loaded through next/font so it gets a preload and a
-   size-matched fallback (no jump when the real font arrives). */
-const bricolage = localFont({
-  src: "../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2",
-  variable: "--font-bricolage",
+/*
+ * Typefaces, self-hosted from npm (@fontsource-variable) through next/font, so
+ * each gets a preload and a size-matched fallback and the build needs no call
+ * to Google Fonts.
+ *   Plus Jakarta Sans  headings
+ *   Inter              body text
+ *   JetBrains Mono     small technical tags and figures only
+ */
+const jakarta = localFont({
+  src: "../node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2",
+  variable: "--font-jakarta",
   weight: "200 800",
   display: "swap",
+});
+
+const inter = localFont({
+  src: "../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
+  variable: "--font-inter",
+  weight: "100 900",
+  display: "swap",
+});
+
+const mono = localFont({
+  src: "../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+  variable: "--font-mono-jb",
+  weight: "100 800",
+  display: "swap",
+  preload: false,
 });
 
 const title = `${site.name} | AI Agents, Automation, Apps, SaaS & Websites`;
@@ -26,7 +46,7 @@ export const metadata: Metadata = {
 
 /** Browser chrome colour. Matches --bg-primary in globals.css. */
 export const viewport: Viewport = {
-  themeColor: "#f6f4ef",
+  themeColor: "#0a0c10",
 };
 
 /**
@@ -41,7 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${GeistSans.variable} ${bricolage.variable} antialiased`}
+      className={`${jakarta.variable} ${inter.variable} ${mono.variable} antialiased`}
       // The boot script adds data-js before React attaches.
       suppressHydrationWarning
     >

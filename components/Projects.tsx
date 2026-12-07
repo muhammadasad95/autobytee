@@ -4,14 +4,15 @@ import { useEffect, useRef, useState } from "react";
 import { projects, type Project } from "@/data/projects";
 import { ProjectGallery, ProjectVisual } from "./ProjectVisual";
 import { Reveal } from "./Reveal";
+import { Tilt } from "./Tilt";
 import { ArrowUpRight, Close, Eyebrow, Heading, Section } from "./ui";
 
 function Status({ status }: { status: Project["status"] }) {
   if (!status) return null;
   return (
-    <span className="inline-flex items-center gap-2 text-sm font-medium">
+    <span className="inline-flex items-center gap-2 font-mono text-xs text-soft">
       <span
-        className={`h-2 w-2 rounded-full ${status.tone === "live" ? "bg-accent" : "bg-amber-500"}`}
+        className={`h-2 w-2 rounded-full ${status.tone === "live" ? "bg-success" : "bg-accent2"}`}
       />
       {status.label}
     </span>
@@ -25,49 +26,93 @@ function LiveLink({ links }: { links: Project["links"] }) {
       href={links.live}
       target="_blank"
       rel="noreferrer"
-      className="inline-flex items-center gap-1 text-sm font-semibold text-accent underline-offset-4 hover:underline"
+      className="inline-flex items-center gap-1 font-mono text-xs text-accent underline-offset-4 hover:underline"
     >
       {new URL(links.live).hostname} <ArrowUpRight />
     </a>
   );
 }
 
-function Card({
-  project,
-  onOpen,
-}: {
-  project: Project;
-  onOpen: (project: Project) => void;
-}) {
+function Facts({ project }: { project: Project }) {
+  if (project.facts.length === 0) return null;
   return (
-    <article className="card card-lift flex h-full flex-col p-3">
-      <div className="aspect-[16/10]">
+    <dl className="flex flex-wrap gap-x-8 gap-y-3">
+      {project.facts.slice(0, 2).map((fact) => (
+        <div key={fact.label} className="flex flex-col">
+          <dt className="order-2 font-mono text-[0.7rem] text-faint">{fact.label}</dt>
+          <dd className="font-display order-1 text-2xl text-fg">{fact.value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function OpenButton({ project, onOpen }: { project: Project; onOpen: (project: Project) => void }) {
+  return (
+    <button type="button" onClick={() => onOpen(project)} aria-haspopup="dialog" className="btn btn-ghost px-4 py-2.5 text-sm">
+      {project.media?.some((m) => m.type === "video") ? "Watch the demo" : "Read the case study"}
+      <span className="sr-only">: {project.title}</span>
+    </button>
+  );
+}
+
+function Card({ project, onOpen }: { project: Project; onOpen: (project: Project) => void }) {
+  return (
+    <Tilt as="article" max={4} className="card flex h-full flex-col p-3">
+      <div className="tilt-lift aspect-[16/10]">
         <ProjectVisual project={project} />
       </div>
-      <div className="flex flex-1 flex-col px-3 pb-3 pt-5">
-        <Status status={project.status} />
-        <h3 className="font-display mt-2 text-2xl font-semibold leading-tight">
-          {project.title}
-        </h3>
+      <div className="flex flex-1 flex-col px-4 pb-4 pt-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <Status status={project.status} />
+          <ul className="flex flex-wrap gap-1.5">
+            {project.categories.slice(0, 2).map((c) => (
+              <li key={c} className="tag">
+                {c}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <h3 className="font-display mt-4 text-2xl leading-tight">{project.title}</h3>
         <p className="mt-2 leading-relaxed text-soft">{project.tagline}</p>
-        <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-5">
-          <button
-            type="button"
-            onClick={() => onOpen(project)}
-            aria-haspopup="dialog"
-            className="btn btn-ghost px-4 py-2.5 text-sm"
-          >
-            {project.media?.some((m) => m.type === "video")
-              ? "Watch the demo"
-              : "Read the case study"}
-            <span className="sr-only">: {project.title}</span>
-          </button>
+        <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-6">
+          <OpenButton project={project} onOpen={onOpen} />
           <LiveLink links={project.links} />
         </div>
       </div>
-    </article>
+    </Tilt>
   );
 }
+
+/** The lead case study: media on the left, the story and figures on the right. */
+function Featured({ project, onOpen }: { project: Project; onOpen: (project: Project) => void }) {
+  return (
+    <Tilt as="article" max={2.5} className="card grid gap-8 p-3 lg:grid-cols-[1.35fr_1fr] lg:items-center">
+      <div className="tilt-lift aspect-[16/10]">
+        <ProjectVisual project={project} />
+      </div>
+      <div className="px-4 pb-5 lg:py-6 lg:pr-8">
+        <p className="eyebrow">Featured case study</p>
+        <div className="mt-5">
+          <Status status={project.status} />
+        </div>
+        <h3 className="font-display mt-3 text-3xl leading-tight sm:text-4xl">{project.title}</h3>
+        <p className="mt-4 text-lg leading-relaxed text-soft">{project.tagline}</p>
+        <div className="mt-7">
+          <Facts project={project} />
+        </div>
+        <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2">
+          <OpenButton project={project} onOpen={onOpen} />
+          <LiveLink links={project.links} />
+        </div>
+      </div>
+    </Tilt>
+  );
+}
+
+/** The project with a demo video leads; the rest follow in data order. */
+const featured = projects.find((p) => p.media?.some((m) => m.type === "video")) ?? projects[0];
+const rest = projects.filter((p) => p !== featured);
 
 /** Work: every project as a card; each opens a case-study drawer with its images or video. */
 export function Projects() {
@@ -123,7 +168,7 @@ export function Projects() {
       <div className="grid items-end gap-6 lg:grid-cols-[1.4fr_1fr]">
         <Reveal>
           <Eyebrow>Work</Eyebrow>
-          <Heading className="mt-4">Work you can check for yourself.</Heading>
+          <Heading className="mt-5">Work you can check for yourself.</Heading>
         </Reveal>
         <Reveal index={1} className="lg:justify-self-end">
           <p className="max-w-md text-lg leading-relaxed text-soft">
@@ -133,9 +178,13 @@ export function Projects() {
         </Reveal>
       </div>
 
-      <ul className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {projects.map((project, i) => (
-          <Reveal as="li" key={project.slug} index={i % 3}>
+      <Reveal className="mt-14">
+        <Featured project={featured} onOpen={open} />
+      </Reveal>
+
+      <ul className="mt-5 grid gap-5 md:grid-cols-2">
+        {rest.map((project, i) => (
+          <Reveal as="li" key={project.slug} index={i % 2}>
             <Card project={project} onOpen={open} />
           </Reveal>
         ))}
@@ -153,7 +202,7 @@ export function Projects() {
             <Status status={active.status} />
             <h2
               id="case-title"
-              className="font-display mt-2 text-4xl font-semibold leading-none sm:text-5xl"
+              className="font-display mt-2 text-4xl leading-none sm:text-5xl"
             >
               {active.title}
             </h2>
@@ -195,7 +244,7 @@ export function Projects() {
                       className="absolute left-[15px] top-8 h-full w-px bg-line"
                     />
                   )}
-                  <span className="relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-fg text-sm font-semibold text-ground">
+                  <span className="relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-accent/40 bg-surface font-mono text-xs text-accent">
                     {i + 1}
                   </span>
                   <div>
@@ -232,7 +281,7 @@ export function Projects() {
               {active.facts.map((fact) => (
                 <div key={fact.label} className="flex flex-col">
                   <dt className="order-2 text-sm text-soft">{fact.label}</dt>
-                  <dd className="font-display order-1 text-5xl font-semibold">
+                  <dd className="font-display order-1 text-5xl">
                     {fact.value}
                   </dd>
                 </div>

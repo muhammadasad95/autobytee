@@ -139,7 +139,7 @@ export function Navbar() {
       <div className="site-header-bar mx-auto flex h-16 w-full max-w-[84rem] items-center justify-between gap-4 rounded-2xl border border-line pl-4 pr-2.5 backdrop-blur-md md:h-[4.25rem] md:pl-5">
         <a href="#top" className="flex items-center gap-2.5" aria-label={`${site.name}, home`}>
           <Logo />
-          <span className="font-display text-xl font-semibold">autobytee</span>
+          <span className="font-display text-xl">autobytee</span>
         </a>
 
         <nav aria-label="Primary" className="hidden lg:block">
@@ -183,7 +183,7 @@ export function Navbar() {
             <div className="flex items-center justify-between">
               <span className="flex items-center gap-2.5">
                 <Logo />
-                <span className="font-display text-xl font-semibold">autobytee</span>
+                <span className="font-display text-xl">autobytee</span>
               </span>
               {/* autoFocus reaches the HTML as the autofocus attribute, which is what a dialog looks for on open. */}
               <button type="button" autoFocus className="icon-btn" aria-label="Close menu" onClick={closeDrawer}>
@@ -198,7 +198,7 @@ export function Navbar() {
                     href={item.href}
                     onClick={closeDrawer}
                     aria-current={current(item.href)}
-                    className="nav-drawer-link font-display text-2xl font-semibold"
+                    className="nav-drawer-link font-display text-2xl"
                   >
                     {item.label}
                     <ArrowUpRight className="h-4 w-4 text-faint" />

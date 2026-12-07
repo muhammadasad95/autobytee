@@ -1,66 +1,79 @@
 import type { CSSProperties } from "react";
 import { assurances, cta, fixes, hero, sectors } from "@/data/site";
-import { Assurances, Container, Glyph } from "./ui";
+import { HeroVisual } from "./HeroVisual";
+import { Reveal } from "./Reveal";
+import { ArrowRight, Assurances, Container, Glyph } from "./ui";
 
 const step = (i: number) => ({ "--i": i }) as CSSProperties;
 
 /**
- * Opens with the outcome, the one action we want, and the terms it comes with.
- * The dark panel then names the three problems we are hired to fix.
+ * Outcome headline, one action and its terms on the left; the 3D mesh of
+ * agents and systems on the right. Below: the three problems we are hired for.
  */
 export function Hero() {
   return (
-    <section id="top" className="hero pb-16 pt-32 md:pb-20 md:pt-36 lg:pt-40">
-      <Container className="rise">
-        <div style={step(0)} className="grid items-end gap-x-10 gap-y-6 lg:grid-cols-12">
-          <h1 className="font-display text-balance text-[clamp(2.5rem,6vw,5rem)] font-semibold leading-[1.03] lg:col-span-8">
-            {hero.headline} <span className="text-accent">{hero.accent}</span>
-          </h1>
-          <p className="max-w-md text-pretty text-[1.05rem] leading-relaxed text-soft lg:col-span-4 lg:pb-2">{hero.sub}</p>
+    <section id="top" className="hero overflow-clip pb-20 pt-28 md:pb-24 md:pt-32 lg:pt-36">
+      <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0 -z-10" />
+      <Container>
+        <div className="grid items-center gap-x-8 gap-y-6 lg:grid-cols-[1.05fr_1fr]">
+          <div className="rise">
+            <p style={step(0)} className="eyebrow">
+              Software &amp; AI studio
+            </p>
+            <h1
+              style={step(1)}
+              className="font-display mt-6 text-balance text-[clamp(2.5rem,5.4vw,4.6rem)] leading-[1.04]"
+            >
+              {hero.headline} <span className="text-accent">{hero.accent}</span>
+            </h1>
+            <p style={step(2)} className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-soft">
+              {hero.sub}
+            </p>
+            <div style={step(3)} className="mt-9 flex flex-wrap gap-3">
+              <a href={cta.href} className="btn btn-primary">
+                {cta.label}
+                <ArrowRight />
+              </a>
+              <a href="#projects" className="btn btn-ghost">
+                See our work
+              </a>
+            </div>
+            <div style={step(4)} className="mt-8">
+              <Assurances items={assurances} />
+            </div>
+          </div>
+
+          <HeroVisual />
         </div>
 
-        <div style={step(1)} className="mt-9 flex flex-wrap gap-3">
-          <a href={cta.href} className="btn btn-primary">
-            {cta.label}
-          </a>
-          <a href="#projects" className="btn btn-ghost">
-            See our work
-          </a>
+        {/* The problems we are hired to fix */}
+        <div className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:mt-20 md:grid-cols-3">
+          {fixes.map((fix, i) => (
+            <Reveal key={fix.problem} index={i} className="bg-surface p-7 sm:p-8">
+              <div className="flex items-center gap-3">
+                <span className="tile h-9 w-9 rounded-lg">
+                  <Glyph name={fix.icon} className="h-4 w-4" />
+                </span>
+                <p className="font-mono text-xs text-faint">{fix.problem}</p>
+              </div>
+              <h2 className="font-display mt-5 text-xl leading-snug">{fix.title}</h2>
+              <p className="mt-3 leading-relaxed text-soft">{fix.body}</p>
+            </Reveal>
+          ))}
         </div>
 
-        <div style={step(2)} className="mt-7">
-          <Assurances items={assurances} />
-        </div>
-
-        <div
-          style={step(3)}
-          className="tone-dark hero-panel mt-12 overflow-hidden rounded-[1.25rem] p-6 sm:p-9 lg:mt-14 lg:p-11"
-        >
-          <h2 className="eyebrow">What we fix</h2>
-          <ul className="mt-8 grid gap-10 md:grid-cols-3 md:gap-0 md:divide-x md:divide-line">
-            {fixes.map((fix) => (
-              <li key={fix.problem} className="md:px-8 md:first:pl-0 md:last:pr-0">
-                <Glyph name={fix.icon} className="h-6 w-6 text-accent" />
-                <p className="mt-5 text-sm text-faint">{fix.problem}</p>
-                <h3 className="font-display mt-1.5 text-2xl font-semibold leading-snug">{fix.title}</h3>
-                <p className="mt-3 leading-relaxed text-soft">{fix.body}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div style={step(4)} className="mt-9 flex flex-wrap items-center gap-x-4 gap-y-3">
-          <p id="sectors-label" className="text-sm font-medium text-faint">
+        <Reveal className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3">
+          <p id="sectors-label" className="font-mono text-xs text-faint">
             Sectors we build for
           </p>
           <ul aria-labelledby="sectors-label" className="flex flex-wrap gap-2">
             {sectors.map((sector) => (
-              <li key={sector} className="pill">
+              <li key={sector} className="tag">
                 {sector}
               </li>
             ))}
           </ul>
-        </div>
+        </Reveal>
       </Container>
     </section>
   );

@@ -1,22 +1,19 @@
 import { cta, services } from "@/data/site";
 import { Reveal } from "./Reveal";
+import { Tilt } from "./Tilt";
 import { ArrowRight, Check, Eyebrow, Glyph, Heading, Section } from "./ui";
 
 const WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"];
 const count = WORDS[services.length] ?? String(services.length);
 
-/**
- * Services as a ledger: one row each, with the business outcome leading and
- * what is included on the right. All four can be read without scrolling a
- * carousel.
- */
+/** Services as four tilting cards: the outcome first, then what is included. */
 export function Services() {
   return (
     <Section id="services" tone="surface">
-      <div className="grid items-end gap-6 lg:grid-cols-[1.4fr_1fr]">
+      <div className="grid items-end gap-6 lg:grid-cols-[1.3fr_1fr]">
         <Reveal>
           <Eyebrow>Services</Eyebrow>
-          <Heading className="mt-4">{count} services. One team.</Heading>
+          <Heading className="mt-5">{count} services. One accountable team.</Heading>
         </Reveal>
         <Reveal index={1} className="lg:justify-self-end">
           <p className="max-w-md text-lg leading-relaxed text-soft">
@@ -25,34 +22,32 @@ export function Services() {
         </Reveal>
       </div>
 
-      <ul className="mt-12 border-b border-line md:mt-14">
+      <ul className="mt-14 grid gap-5 md:grid-cols-2">
         {services.map((service, i) => (
-          <Reveal as="li" key={service.title} index={i}>
-            <article className="svc-row group grid gap-x-10 gap-y-5 border-t border-line py-8 md:px-4 lg:grid-cols-[1.05fr_1.5fr_0.95fr] lg:py-10">
-              <div className="flex items-start gap-4">
+          <Reveal as="li" key={service.title} index={i % 2}>
+            <Tilt as="article" max={4} className="group card flex h-full flex-col p-7 sm:p-9">
+              <div className="tilt-lift flex h-full flex-col">
                 <span className="tile">
                   <Glyph name={service.icon} />
                 </span>
-                <h3 className="font-display text-[1.6rem] font-semibold leading-tight">{service.title}</h3>
-              </div>
-              <div>
-                <p className="text-lg font-medium leading-snug">{service.outcome}</p>
+                <h3 className="font-display mt-8 text-2xl leading-tight">{service.title}</h3>
+                <p className="mt-3 text-lg leading-snug text-fg">{service.outcome}</p>
                 <p className="mt-3 leading-relaxed text-soft">{service.body}</p>
+                <ul className="mt-auto flex flex-wrap gap-2 pt-7">
+                  {service.includes.map((item) => (
+                    <li key={item} className="tag">
+                      <Check className="h-3 w-3 text-accent" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <ul className="flex flex-col gap-2.5 text-[0.95rem] text-soft">
-                {service.includes.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5">
-                    <Check className="mt-1 h-4 w-4 shrink-0 text-accent" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </article>
+            </Tilt>
           </Reveal>
         ))}
       </ul>
 
-      <Reveal className="mt-10 flex flex-wrap items-center justify-between gap-5">
+      <Reveal className="mt-10 flex flex-wrap items-center justify-between gap-5 rounded-2xl border border-line px-7 py-6">
         <p className="max-w-xl text-lg leading-relaxed">
           Not sure which one you need? Describe the problem and we will tell you what we would build.
         </p>
