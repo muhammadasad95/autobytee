@@ -74,7 +74,7 @@ export default async function CaseStudy({ params }: Props) {
               </a>
             )}
             <a href={isIam ? `/?need=${encodeURIComponent(iam.need)}#contact` : cta.href} className={`btn ${live ? "btn-ghost" : "btn-primary"}`}>
-              {isIam ? iam.cta : "Request something like this"}
+              {isIam ? iam.cta : "Request a demo"}
             </a>
           </div>
 
@@ -161,10 +161,10 @@ export default async function CaseStudy({ params }: Props) {
           <div className="grid items-end gap-10 lg:grid-cols-[1.2fr_1fr]">
             <div>
               <h2 className="display text-[clamp(2.2rem,4.6vw,3.8rem)]">
-                Need something <em>like this?</em>
+                Want to see it <em>in action?</em>
               </h2>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-soft">
-                Tell us what you need built. We reply with a clear plan, a timeline and a fixed price.
+                Book a demo and we will walk you through it, then reply with a clear plan, a timeline and a fixed price.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <a href={cta.href} className="btn btn-primary">

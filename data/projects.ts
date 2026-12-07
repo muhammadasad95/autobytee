@@ -106,7 +106,7 @@ export const projects: Project[] = [
     facts: [
       { value: "1M+", label: "logins a day" },
       { value: "15", label: "applications on one sign-in" },
-      { value: "150", label: "countries the company operates in" },
+      { value: "150", label: "countries served" },
       { value: "2", label: "protocols: OpenID Connect & SAML 2.0" },
     ],
     stack: [

@@ -37,11 +37,11 @@ function Shot({ project, parallax = false }: { project: Project; parallax?: bool
 function Facts({ project, className = "" }: { project: Project; className?: string }) {
   if (project.facts.length === 0) return null;
   return (
-    <dl className={`flex flex-wrap gap-x-10 gap-y-4 ${className}`}>
+    <dl className={`grid grid-cols-3 gap-x-5 gap-y-4 ${className}`}>
       {project.facts.slice(0, 3).map((fact) => (
-        <div key={fact.label} className="flex flex-col">
-          <dt className="order-2 mt-1.5 max-w-[12rem] text-sm text-soft">{fact.label}</dt>
-          <dd className="display text-[2.9rem] leading-none text-coral">{fact.value}</dd>
+        <div key={fact.label} className="flex min-w-0 flex-col">
+          <dt className="order-2 mt-1.5 text-sm leading-snug text-soft">{fact.label}</dt>
+          <dd className="display text-[clamp(1.9rem,2.6vw,2.6rem)] leading-none text-coral">{fact.value}</dd>
         </div>
       ))}
     </dl>
@@ -76,7 +76,7 @@ function Featured({ project, flip = false }: { project: Project; flip?: boolean 
     <Reveal>
       <Tilt as="article" max={4} className="lift card p-4 md:p-5">
         <div className={`grid gap-6 lg:gap-10 ${flip ? "lg:grid-cols-[1fr_1.3fr]" : "lg:grid-cols-[1.3fr_1fr]"}`}>
-          <div className={`tilt-lift aspect-[16/10] ${flip ? "lg:order-2" : ""}`}>
+          <div className={`tilt-lift aspect-[16/10] lg:self-center ${flip ? "lg:order-2" : ""}`}>
             <Shot project={project} parallax />
           </div>
           <div className={`flex flex-col p-3 md:p-5 lg:py-8 ${flip ? "lg:pr-0" : "lg:pl-0"}`}>

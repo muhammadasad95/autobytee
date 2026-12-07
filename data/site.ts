@@ -19,6 +19,8 @@ export const site = {
     instagram: "[PLACEHOLDER_INSTAGRAM_URL]",
     github: "[PLACEHOLDER_GITHUB_URL]",
   },
+  /** Calendly page (e.g. https://calendly.com/autobytee/30min). Booking buttons stay hidden until it is set. */
+  calendly: "[PLACEHOLDER_CALENDLY_URL]",
   copyrightYear: 2026,
   availability: "Taking on new projects",
 };
