@@ -1,6 +1,6 @@
-import { faqs } from "@/data/site";
+import { cta, faqs } from "@/data/site";
 import { Reveal } from "./Reveal";
-import { Accent, Eyebrow, Heading, Plus, Section } from "./ui";
+import { Eyebrow, Heading, Plus, Section } from "./ui";
 
 export function Faq() {
   return (
@@ -8,12 +8,13 @@ export function Faq() {
       <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
         <Reveal>
           <Eyebrow>FAQ</Eyebrow>
-          <Heading className="mt-5">
-            Questions, <Accent>answered.</Accent>
-          </Heading>
+          <Heading className="mt-4">Questions, answered.</Heading>
           <p className="mt-5 max-w-sm leading-relaxed text-soft">
             The short version of how we scope, price and hand over a project.
           </p>
+          <a href={cta.href} className="btn btn-ghost mt-7">
+            {cta.label}
+          </a>
         </Reveal>
 
         {/* Native <details>: keyboard, find-in-page and screen readers work without script.

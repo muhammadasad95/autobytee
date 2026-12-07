@@ -1,7 +1,6 @@
 /**
- * Site-wide config. Swap every "[PLACEHOLDER_…]" token for the real value.
- * Any link still holding a placeholder is hidden in the UI (see `isSet`),
- * so the site runs cleanly before you fill them in.
+ * Site-wide config and copy. Swap every "[PLACEHOLDER_…]" token for the real
+ * value. A link that still holds a placeholder is never rendered (see `isSet`).
  */
 
 export const site = {
@@ -13,116 +12,144 @@ export const site = {
     linkedin: "[PLACEHOLDER_LINKEDIN_URL]",
     instagram: "[PLACEHOLDER_INSTAGRAM_URL]",
     github: "[PLACEHOLDER_GITHUB_URL]",
-    /** Calendly / Cal.com link. Falls back to a mailto: until set. */
+    /** Calendly / Cal.com link. Until it is set, the main button opens an email instead. */
     booking: "[PLACEHOLDER_BOOKING_URL]",
   },
   copyrightYear: 2026,
   availability: "Now taking on new projects",
-  /** Shown with a live clock in the hero. */
-  location: { label: "Pakistan", timeZone: "Asia/Karachi" },
 };
 
-export const isSet = (value?: string): value is string =>
-  !!value && !value.startsWith("[PLACEHOLDER");
+export const isSet = (value?: string): value is string => !!value && !value.startsWith("[PLACEHOLDER");
 
-/** Where the "Request a Proposal" buttons go. */
-export const bookingHref = isSet(site.links.booking)
-  ? site.links.booking
-  : `mailto:${site.email}?subject=${encodeURIComponent("Project enquiry")}`;
+/* ---------- Main call to action ----------
+ * One button, used everywhere. With a booking link it books a call; without
+ * one it opens an email that already asks the three things we need to quote.
+ */
+
+const enquiry = [
+  "Hi Autobytee,",
+  "",
+  "What we need built:",
+  "",
+  "When we need it:",
+  "",
+  "Anything else you should know:",
+  "",
+].join("\n");
+
+export const cta = isSet(site.links.booking)
+  ? { label: "Book a discovery call", short: "Book a call", href: site.links.booking }
+  : {
+      label: "Request a scope & quote",
+      short: "Get a quote",
+      href: `mailto:${site.email}?subject=${encodeURIComponent("Scope and quote request")}&body=${encodeURIComponent(enquiry)}`,
+    };
+
+/** The commercial terms, in three short lines. Each is spelled out under "How we work" and in the FAQ. */
+export const assurances = [
+  "Fixed scope, billed by milestone",
+  "You own the code and accounts",
+  "Remote, quoted in USD or PKR",
+];
 
 /** Same order as the sections on the page, so the active link moves left to right. */
 export const nav = [
   { label: "Services", href: "#services" },
-  { label: "About", href: "#about" },
-  { label: "Process", href: "#process" },
+  { label: "How we work", href: "#process" },
   { label: "Work", href: "#projects" },
+  { label: "About", href: "#about" },
   { label: "FAQ", href: "#faq" },
 ];
+
+export type IconName =
+  | "automation"
+  | "app"
+  | "platform"
+  | "web"
+  | "chat"
+  | "ship"
+  | "spark"
+  | "chart"
+  | "key"
+  | "price"
+  | "milestone"
+  | "globe";
 
 /* ---------- Hero ---------- */
 
 export const hero = {
-  /** `accent` is the closing phrase, set in the accent typeface. */
-  headline: "AI agents, websites and apps that get",
-  accent: "real work done.",
-  sub: "Autobytee is a software studio. We design and ship chatbots, voice call agents, AI video, websites, mobile apps and SaaS products, from the first idea to a live product.",
+  /** `accent` is the closing phrase, set in the accent colour. */
+  headline: "Software and AI agents that",
+  accent: "take real work off your team.",
+  sub: "Autobytee is a software and AI studio. We automate manual operations, put AI agents on your customer channels, and ship MVPs, portals and websites, so you get working software without hiring a full team.",
 };
 
-/** Scrolling strip under the hero. Only list what you actually build with. */
-export const stack = [
-  "Node.js",
-  "NestJS",
-  "React",
-  "TypeScript",
-  "Cloudflare Workers",
-  "Cloudflare D1",
-  "Stripe",
-  "Google OAuth",
-  "Azure DevOps",
-  "WhatsApp",
+/** The three problems we are hired for. `problem` is the buyer's situation, `title` what they get. */
+export const fixes: { icon: IconName; problem: string; title: string; body: string }[] = [
+  {
+    icon: "automation",
+    problem: "Manual operations",
+    title: "Work that runs without someone pushing it",
+    body: "Custom AI tools and automations, connected to the systems you already use, take repetitive tasks off your team.",
+  },
+  {
+    icon: "chat",
+    problem: "Slow customer response",
+    title: "Customers answered day and night",
+    body: "Chat and voice agents answer enquiries, qualify leads and book appointments on your website, WhatsApp and phone, with a clean handover to a person when it matters.",
+  },
+  {
+    icon: "platform",
+    problem: "No product team",
+    title: "MVPs and portals, shipped by milestone",
+    body: "We scope, design, build and launch SaaS products, portals and apps for a fixed price. You get a live product without recruiting a department.",
+  },
 ];
+
+/** Sectors behind the work in data/projects.ts. Add one only when a project backs it. */
+export const sectors = ["Education", "Insurance", "Dental clinics", "Real estate", "Market data"];
 
 /* ---------- Services ---------- */
 
-export type ServiceIcon = "automation" | "chat" | "voice" | "video" | "web" | "mobile" | "saas" | "platform";
-
 export const services: {
   title: string;
-  icon: ServiceIcon;
+  icon: IconName;
+  /** The business result, in one line. */
+  outcome: string;
   body: string;
-  deliverables: string[];
+  includes: string[];
 }[] = [
   {
-    title: "AI Tools & Automation",
+    title: "Custom AI Agents & Automation",
     icon: "automation",
-    body: "Custom AI tools that take repetitive work off your team. We connect them to the systems you already use, so they do real work instead of sitting in a demo.",
-    deliverables: ["Workflow automation", "Internal AI tools", "LLM integrations"],
+    outcome: "Take repetitive work and first-line conversations off your team.",
+    body: "AI tools wired into the systems you already use, chatbots for your website and WhatsApp, and voice agents that answer calls, qualify leads and book appointments. Trained on your business, with a clean handover to a person when it matters.",
+    includes: ["Workflow automation", "Website & WhatsApp chatbots", "Voice call agents", "LLM integrations"],
   },
   {
-    title: "AI Chatbots",
-    icon: "chat",
-    body: "Chatbots that answer customers on your website and inside WhatsApp, day and night. Trained on your business, with a clean handover to a human when it matters.",
-    deliverables: ["Website chat", "WhatsApp chatbots", "Lead capture"],
+    title: "Web & Mobile Applications",
+    icon: "app",
+    outcome: "Give customers and staff an app built around what they need to do.",
+    body: "iOS, Android and web applications designed around real tasks. They share one backend with your website or SaaS product, so nothing is built twice.",
+    includes: ["iOS & Android", "Web applications", "App UI/UX", "API & backend"],
   },
   {
-    title: "AI Voice Call Agents",
-    icon: "voice",
-    body: "Voice agents that pick up the phone, talk naturally and get the job done. They answer enquiries, qualify leads and book appointments without putting anyone on hold.",
-    deliverables: ["Inbound & outbound calls", "Appointment booking", "Call summaries"],
-  },
-  {
-    title: "AI Video",
-    icon: "video",
-    body: "AI-generated video for ads, explainers and social content. You get a finished, on-brand video without a film crew or a studio day.",
-    deliverables: ["Promo & ad videos", "Explainers", "Social clips"],
-  },
-  {
-    title: "Websites",
-    icon: "web",
-    body: "Fast, modern websites that turn visitors into enquiries. We have designed sites for schools, dental clinics and real estate businesses.",
-    deliverables: ["Business websites", "Landing pages", "SEO-ready builds"],
-  },
-  {
-    title: "Mobile Apps",
-    icon: "mobile",
-    body: "iOS and Android apps designed around what your users actually need to do. Built to share one backend with your website or SaaS product.",
-    deliverables: ["iOS & Android", "App UI/UX", "API & backend"],
-  },
-  {
-    title: "SaaS Products",
-    icon: "saas",
-    body: "We take SaaS ideas from zero to live: sign-in, payments, dashboards and the engine underneath. We run our own products, so we know what launch really takes.",
-    deliverables: ["MVP to launch", "Auth & payments", "Dashboards"],
-  },
-  {
-    title: "Custom Platforms",
+    title: "SaaS & B2B Platforms",
     icon: "platform",
-    body: "Management systems and portals shaped around how your organisation works. School management and B2B booking portals are two we have worked on.",
-    deliverables: ["Management systems", "B2B portals", "Admin panels"],
+    outcome: "Launch a product, or move a manual process into a portal.",
+    body: "We take SaaS ideas from zero to live with sign-in, payments and dashboards, and build management systems and B2B portals shaped around how your organisation works. We run our own products, so we know what launch really takes.",
+    includes: ["MVP to launch", "Auth & payments", "Dashboards", "B2B portals & admin panels"],
+  },
+  {
+    title: "High-Converting Websites",
+    icon: "web",
+    outcome: "Turn visitors into enquiries.",
+    body: "Fast, modern business websites and landing pages, built SEO-ready. We have designed sites for schools, dental clinics and real estate businesses.",
+    includes: ["Business websites", "Landing pages", "SEO-ready builds"],
   },
 ];
 
-/* ---------- Process ---------- */
+/* ---------- How we work ---------- */
 
 export const process = [
   {
@@ -143,91 +170,53 @@ export const process = [
   },
 ];
 
-/* ---------- About ---------- */
-
-export const about = {
-  heading: "We are builders",
-  headingAccent: "first.",
-  statement:
-    "The people who plan your project have designed, shipped and still run their own live products.",
-  detail:
-    "Autobytee was founded by Muhammad Asad, a full-stack engineer with a background in Node.js, NestJS, React and Azure DevOps. Our own products include the Cyrren PSX analytics platform and the FileHush file tools, and we build for businesses anywhere in the world.",
-  /** The two live products shown beside the text (slugs from data/projects.ts). */
-  showcase: ["cyrren-psx", "filehush"],
-  principles: [
-    { icon: "ship" as const, title: "Ship real things", body: "A working product in your hands beats a perfect plan in a document." },
-    { icon: "spark" as const, title: "AI where it helps", body: "AI where conversation and speed are the product. Plain, reliable code where a result has to be explained." },
-    { icon: "chart" as const, title: "No fake numbers", body: "We do not pad results or show sample data where real data belongs." },
-    { icon: "key" as const, title: "You own it", body: "Your code, your accounts, your data. You are never locked in to us." },
-  ],
-};
-
-/* ---------- Results ---------- */
-
-/**
- * Metric cards. Every figure is taken from a case study in data/projects.ts.
- * Keep it that way: change a number here only when the product itself changes.
- */
-export const results: {
-  value: number;
-  label: string;
-  project: string;
-  body: string;
-  tags: string[];
-}[] = [
+/** The terms every project runs on. */
+export const terms: { icon: IconName; title: string; body: string }[] = [
   {
-    value: 94,
-    label: "symbols per run",
-    project: "Cyrren PSX",
-    body: "Entry, stop-loss and target levels recalculated for every KSE-100 stock after each market close.",
-    tags: ["Cloudflare Workers", "Cloudflare D1"],
+    icon: "price",
+    title: "Fixed price, agreed first",
+    body: "You know the total before work begins. Scope, milestones and price are written down before any code.",
   },
   {
-    value: 6,
-    label: "score components",
-    project: "Cyrren PSX",
-    body: "Trend, momentum, structure, volume, volatility and timeframe agreement combine into one 0–10 score.",
-    tags: ["Deterministic scoring", "Public ledger"],
+    icon: "milestone",
+    title: "Billed by milestone",
+    body: "You pay as working pieces are delivered, so every payment is tied to something you can use.",
   },
   {
-    value: 10,
-    label: "tools",
-    project: "FileHush",
-    body: "Convert and compress PDFs and images across ten tools in three families, free and with no sign-up.",
-    tags: ["Client-side JavaScript", "Browser file APIs"],
+    icon: "key",
+    title: "You own everything",
+    body: "The code lives in your repository and the product runs on your accounts. You are never locked in to us.",
   },
   {
-    value: 0,
-    label: "uploads",
-    project: "FileHush",
-    body: "Every file is processed inside the browser tab, so documents never leave the device.",
-    tags: ["PDF rendering", "Image codecs"],
-  },
-  {
-    value: 12,
-    label: "modules",
-    project: "B2B Hotel & Transport Portal",
-    body: "Scoped across 5 milestones over roughly 16 weeks, fixed price and paid by milestone.",
-    tags: ["Stripe", "Prepaid wallet ledger"],
-  },
-  {
-    value: 1,
-    label: "account, all instruments",
-    project: "Cyrren Identity",
-    body: "One sign-in unlocks every Cyrren instrument, with Google sign-in handled at the edge.",
-    tags: ["Google OAuth", "Edge route gating"],
+    icon: "globe",
+    title: "Remote, USD or PKR",
+    body: "We work with clients worldwide and quote in US dollars or Pakistani rupees.",
   },
 ];
 
-/** Short promises repeated in the closing call to action. Each one is spelled out in the FAQ. */
-export const assurances = ["Fixed price, paid by milestone", "Your code, your accounts", "Quoted in US dollars"];
+/* ---------- About ---------- */
+
+export const about = {
+  heading: "We are builders first.",
+  statement: "The people who plan your project have designed, shipped and still run their own live products.",
+  detail:
+    "Autobytee was founded by Muhammad Asad, a full-stack engineer with a background in Node.js, NestJS, React and Azure DevOps. Our work includes the Cyrren PSX analytics platform, the Sara AI agents and a multi-campus school management system, and we build for businesses anywhere in the world.",
+  /** The two projects shown beside the text (slugs from data/projects.ts). */
+  showcase: ["ai-chatbot", "sara-ai-insurance-agent"],
+  principles: [
+    { icon: "ship", title: "Ship real things", body: "A working product in your hands beats a perfect plan in a document." },
+    { icon: "spark", title: "AI where it helps", body: "AI where conversation and speed are the product. Plain, reliable code where a result has to be explained." },
+    { icon: "chart", title: "No fake numbers", body: "We do not pad results or show sample data where real data belongs." },
+    { icon: "key", title: "You own it", body: "Your code, your accounts, your data. You are never locked in to us." },
+  ] satisfies { icon: IconName; title: string; body: string }[],
+};
 
 /* ---------- FAQ ---------- */
 
 export const faqs = [
   {
-    q: "What does Autobytee build?",
-    a: "AI tools, AI chatbots for websites and WhatsApp, AI voice call agents, AI video, websites, mobile apps, SaaS products and custom platforms such as management systems and portals.",
+    q: "How do we start?",
+    a: "Send a short description of what you need built. We reply with a clear plan, a timeline and a fixed price.",
   },
   {
     q: "How do you price a project?",
@@ -242,8 +231,12 @@ export const faqs = [
     a: "You do. The code lives in your repository and the product runs on your accounts.",
   },
   {
+    q: "What does Autobytee build?",
+    a: "Custom AI agents and automation, web and mobile applications, SaaS products and B2B platforms such as management systems and portals, and business websites.",
+  },
+  {
     q: "Do you work with clients outside Pakistan?",
-    a: "Yes. We work remotely with clients worldwide and quote in US dollars.",
+    a: "Yes. We work remotely with clients worldwide and quote in US dollars or Pakistani rupees.",
   },
   {
     q: "What technology do you use?",

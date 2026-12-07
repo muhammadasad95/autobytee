@@ -1,11 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { bookingHref, nav, site } from "@/data/site";
+import { cta, nav, site } from "@/data/site";
 import { ArrowUpRight, Close, Logo, Menu } from "./ui";
 
 /**
- * Floating header bar.
+ * Floating header bar. The main call to action is always in it.
  *  - Desktop: links with a sliding underline; the link for the section on
  *    screen stays underlined (scrollspy).
  *  - Below `lg`: a menu button opens a panel that slides in from the right
@@ -30,20 +30,22 @@ export function Navbar() {
 
   /* Scrollspy: the link whose section is crossing the middle of the screen is
      marked aria-current, which is also what the underline styles key on. The
-     hero and the closing band belong to no link, so nothing is marked there. */
+     hero, the closing band and the footer belong to no link, so nothing is
+     marked there. */
   useEffect(() => {
-    const linked = new Set(nav.map((item) => item.href));
+    const onScreen = new Set<string>();
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
           const href = `#${entry.target.id}`;
-          setActive(linked.has(href) ? href : null);
+          if (entry.isIntersecting) onScreen.add(href);
+          else onScreen.delete(href);
         }
+        setActive(nav.find((item) => onScreen.has(item.href))?.href ?? null);
       },
       { rootMargin: "-50% 0px -50% 0px", threshold: 0 },
     );
-    document.querySelectorAll("main > [id], #contact").forEach((el) => io.observe(el));
+    document.querySelectorAll("main > [id]").forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
 
@@ -157,8 +159,10 @@ export function Navbar() {
             <span className="live-dot" />
             {site.availability}
           </p>
-          <a href={bookingHref} className="btn btn-primary hidden py-3 text-sm sm:inline-flex">
-            Request a proposal
+          <a href={cta.href} className="btn btn-primary px-4 py-3 text-sm sm:px-6">
+            {/* Short label on phones so the bar never crowds. */}
+            <span className="sm:hidden">{cta.short}</span>
+            <span className="hidden sm:inline">{cta.label}</span>
           </a>
           <button
             type="button"
@@ -208,8 +212,8 @@ export function Navbar() {
                 <span className="live-dot" />
                 {site.availability}
               </p>
-              <a href={bookingHref} onClick={closeDrawer} className="btn btn-primary w-full">
-                Request a proposal
+              <a href={cta.href} onClick={closeDrawer} className="btn btn-primary w-full">
+                {cta.label}
               </a>
               <a href={`mailto:${site.email}`} className="text-center text-sm text-soft underline-offset-4 hover:underline">
                 {site.email}

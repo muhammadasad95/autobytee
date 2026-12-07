@@ -1,45 +1,43 @@
-import type { CSSProperties } from "react";
 import { projects } from "@/data/projects";
 import { about } from "@/data/site";
-import { Cover } from "./Covers";
+import { ProjectVisual } from "./ProjectVisual";
 import { Reveal } from "./Reveal";
-import { Accent, ArrowUpRight, Eyebrow, Heading, PrincipleGlyph, Section } from "./ui";
+import { ArrowUpRight, Eyebrow, Glyph, Heading, Section } from "./ui";
 
-/** The two products named in `about.showcase`, floated as an overlapping pair. */
+/** The two products named in `about.showcase`, shown as an overlapping pair. */
 const showcase = about.showcase.flatMap((slug) => projects.filter((p) => p.slug === slug));
 
 const placement = [
-  { box: "left-0 top-0 w-[74%]", from: "left", delay: "0s" },
-  { box: "bottom-0 right-0 w-[62%]", from: "right", delay: "-3.5s" },
+  { box: "left-0 top-0 w-[74%]", from: "left" },
+  { box: "bottom-0 right-0 w-[62%]", from: "right" },
 ] as const;
 
 export function About() {
   return (
     // The covers slide in from the sides; the clip keeps their starting offset inside the section.
-    <Section id="about" tone="surface" className="overflow-x-clip">
+    <Section id="about" className="overflow-x-clip">
       <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
         {/* Space is reserved by the aspect ratio, so the covers can move without shifting the page. */}
         <div className="relative mx-auto aspect-[5/4] w-full max-w-xl">
           {showcase.slice(0, 2).map((project, i) => (
             <Reveal key={project.slug} from={placement[i].from} index={i * 2} className={`absolute ${placement[i].box}`}>
-              <figure className="float relative" style={{ "--float-delay": placement[i].delay } as CSSProperties}>
-                <div className="aspect-[16/11] shadow-[0_30px_70px_-30px_rgb(0_0_0/0.8)]">
-                  <Cover slug={project.slug} />
+              <figure className="relative rounded-2xl bg-raised p-2 shadow-[var(--shadow-lift)]">
+                <div className="aspect-[16/11]">
+                  <ProjectVisual project={project} />
                 </div>
-                <figcaption className="absolute bottom-3 left-3">
-                  {project.links.live ? (
+                {/* Stacked and left-aligned so the first card's link is not hidden by the second card. */}
+                <figcaption className="flex flex-col items-start gap-0.5 px-2 pb-1 pt-3 text-sm">
+                  <span className="font-semibold">{project.title}</span>
+                  {project.links.live && (
                     <a
                       href={project.links.live}
                       target="_blank"
                       rel="noreferrer"
-                      className="pill gap-2 border-line-strong bg-ground/80 text-fg backdrop-blur transition-colors hover:border-accent"
+                      className="inline-flex items-center gap-1 font-medium text-accent underline-offset-4 hover:underline"
                     >
-                      <span className="live-dot" />
-                      {project.title}
+                      {new URL(project.links.live).hostname}
                       <ArrowUpRight className="h-3 w-3" />
                     </a>
-                  ) : (
-                    <span className="pill bg-ground/80 text-fg backdrop-blur">{project.title}</span>
                   )}
                 </figcaption>
               </figure>
@@ -50,9 +48,7 @@ export function About() {
         <div>
           <Reveal>
             <Eyebrow>About</Eyebrow>
-            <Heading className="mt-5">
-              {about.heading} <Accent>{about.headingAccent}</Accent>
-            </Heading>
+            <Heading className="mt-4">{about.heading}</Heading>
             <p className="mt-6 max-w-xl text-pretty text-xl leading-relaxed">{about.statement}</p>
             <p className="mt-4 max-w-xl leading-relaxed text-soft">{about.detail}</p>
           </Reveal>
@@ -62,7 +58,7 @@ export function About() {
               <Reveal key={item.title} index={i}>
                 <div className="group card card-lift flex h-full gap-4 p-5">
                   <span className="tile">
-                    <PrincipleGlyph name={item.icon} />
+                    <Glyph name={item.icon} />
                   </span>
                   <div>
                     <dt className="font-semibold">{item.title}</dt>

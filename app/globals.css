@@ -3,50 +3,67 @@
 /*
  * Autobytee theme
  * ----------------------------------------------------------------------------
- * Recolour the whole site from the nine variables in the first block. Pages,
- * buttons, project covers, glows and the 3D hero all read from them.
- * The pairs below are checked against WCAG AA (see README, "Theme").
+ * Every colour on the site comes from the nine variables below. The page is
+ * light (warm stone, white cards, charcoal text, deep emerald); a second set
+ * under ".tone-dark" re-points the same nine names for the dark panels: the
+ * hero panel, project covers, the closing band and the footer.
+ * Both sets are checked against WCAG AA (see README, "Theme").
  */
 :root {
   /* Surfaces */
-  --bg-primary: #060a1a;
-  --bg-surface: #0a1026;
-  --bg-elevated: #111a3a;
+  --bg-primary: #f6f4ef; /* page */
+  --bg-surface: #ece9e1; /* alternate band */
+  --bg-elevated: #ffffff; /* cards */
 
   /* Text */
-  --text-primary: #eef2ff;
-  --text-secondary: #b3bcdb;
-  --text-muted: #8f9bc1;
+  --text-primary: #15191e;
+  --text-secondary: #454c56;
+  --text-muted: #5d646e;
 
   /* Accents and lines */
-  --accent-primary: #3dffc5;
-  --accent-secondary: #2f4bff;
-  --border-subtle: rgb(238 242 255 / 0.1);
+  --accent-primary: #0a6847; /* emerald: buttons, links, marks */
+  --accent-secondary: #1d3fb8; /* cobalt: second colour in artwork and the logo */
+  --border-subtle: rgb(21 25 30 / 0.12);
 
-  /* Derived from the above. Touch only if a new palette needs it. */
-  --border-strong: rgb(238 242 255 / 0.4); /* outlines of controls: 3:1 on every surface */
-  --on-accent: #04121a; /* text on --accent-primary */
-  --on-accent-secondary: #ffffff; /* text on --accent-secondary */
-  --grad-brand: linear-gradient(
-    100deg,
-    color-mix(in oklab, var(--accent-primary), white 30%),
-    var(--accent-primary) 52%,
-    color-mix(in oklab, var(--accent-primary), black 20%)
-  );
-  --glow-primary: color-mix(in oklab, var(--accent-primary) 30%, transparent);
-  --glow-secondary: color-mix(in oklab, var(--accent-secondary) 34%, transparent);
+  --on-accent: #ffffff; /* text on --accent-primary */
+  --shadow-card: 0 1px 2px rgb(21 25 30 / 0.05), 0 18px 36px -24px rgb(21 25 30 / 0.22);
+  --shadow-lift: 0 2px 4px rgb(21 25 30 / 0.06), 0 28px 48px -24px rgb(21 25 30 / 0.3);
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
 
-  /* Layout */
-  --header-h: 5.5rem;
+.tone-dark {
+  --bg-primary: #13171c;
+  --bg-surface: #1a1f26;
+  --bg-elevated: #222831;
+
+  --text-primary: #f3f1ec;
+  --text-secondary: #c2c6cc;
+  --text-muted: #9da3ad;
+
+  --accent-primary: #4fc79a;
+  --accent-secondary: #8ea6ff;
+  --border-subtle: rgb(243 241 236 / 0.13);
+
+  --on-accent: #0b1a14;
+  --shadow-card: none;
+  --shadow-lift: 0 28px 48px -24px rgb(0 0 0 / 0.6);
+
+  color: var(--text-primary);
+}
+
+/* Derived values. Declared for both scopes so each works them out from its own nine. */
+:root,
+.tone-dark {
+  --border-strong: color-mix(in oklab, var(--text-primary) 55%, transparent); /* control outlines: 3:1 or better */
+  --accent-hover: color-mix(in oklab, var(--accent-primary), var(--text-primary) 22%);
+  --tint: color-mix(in oklab, var(--accent-primary) 10%, transparent);
 }
 
 @theme inline {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-bricolage), var(--font-geist-sans), system-ui, sans-serif;
-  --font-accent: var(--font-fraunces), ui-serif, Georgia, serif;
 
   --color-ground: var(--bg-primary);
   --color-surface: var(--bg-surface);
@@ -63,18 +80,10 @@
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Scroll position of a pinned section, 0 → number of steps. Written by CSS
-   where scroll-driven animations exist, by components/usePinProgress.ts elsewhere. */
-@property --pos {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 0;
-}
-
 html {
   scroll-padding-top: 6.5rem;
   background: var(--bg-primary);
-  color-scheme: dark;
+  color-scheme: light;
   /* With the same rule on body, nothing can widen the page sideways. */
   overflow-x: clip;
 }
@@ -88,7 +97,6 @@ html {
 body {
   background: var(--bg-primary);
   color: var(--text-primary);
-  /* clip, not hidden: hidden would make body a scroll container and break the pinned sections */
   overflow-x: clip;
 }
 
@@ -113,43 +121,28 @@ section[tabindex="-1"]:focus {
   letter-spacing: -0.03em;
 }
 
-/* The closing phrase of a heading. */
-.accent {
-  font-family: var(--font-accent);
-  font-style: italic;
-  font-weight: 400;
-  font-variation-settings: normal;
-  letter-spacing: -0.02em;
-  color: var(--accent-primary);
-  /* the serif sits a touch small next to the grotesque */
-  font-size: 1.05em;
-  padding-inline-end: 0.06em;
-}
-
 @layer components {
   /* ---------- Buttons ---------- */
 
   .btn {
-    position: relative;
-    isolation: isolate;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    overflow: hidden;
     border-radius: 999px;
+    border: 1px solid transparent;
     padding: 0.9rem 1.5rem;
     font-size: 0.95rem;
     font-weight: 600;
     line-height: 1;
     white-space: nowrap;
     transition:
-      translate 0.4s var(--ease-out),
-      scale 0.2s var(--ease-out),
-      box-shadow 0.4s var(--ease-out),
-      border-color 0.25s ease,
       background-color 0.25s ease,
-      color 0.25s ease;
+      border-color 0.25s ease,
+      color 0.25s ease,
+      box-shadow 0.35s var(--ease-out),
+      translate 0.35s var(--ease-out),
+      scale 0.2s var(--ease-out);
   }
 
   .btn:active {
@@ -157,65 +150,31 @@ section[tabindex="-1"]:focus {
   }
 
   .btn-primary {
-    background: var(--grad-brand);
+    background: var(--accent-primary);
     color: var(--on-accent);
-    box-shadow: 0 12px 32px -14px var(--glow-primary);
-  }
-
-  /* A band of light that crosses the button on hover. */
-  .btn-primary::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(100deg, transparent 25%, rgb(255 255 255 / 0.5) 50%, transparent 75%);
-    translate: -110% 0;
+    box-shadow: 0 10px 24px -14px var(--accent-primary);
   }
 
   .btn-ghost {
-    border: 1px solid var(--border-strong);
+    border-color: var(--border-strong);
     color: var(--text-primary);
-  }
-
-  /* Fill that wipes in from the left on hover. */
-  .btn-ghost::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: color-mix(in oklab, var(--text-primary) 12%, transparent);
-    scale: 0 1;
-    transform-origin: left;
   }
 
   @media (hover: hover) {
     .btn-primary:hover {
-      box-shadow: 0 18px 44px -12px var(--glow-primary);
+      background: var(--accent-hover);
+      box-shadow: 0 16px 30px -14px var(--accent-primary);
     }
 
     .btn-ghost:hover {
       border-color: var(--text-primary);
-    }
-
-    .btn-ghost:hover::before {
-      scale: 1 1;
+      background: var(--text-primary);
+      color: var(--bg-primary);
     }
 
     @media (prefers-reduced-motion: no-preference) {
       .btn:hover {
         translate: 0 -2px;
-      }
-
-      .btn-primary::before {
-        transition: translate 0.8s var(--ease-out);
-      }
-
-      .btn-primary:hover::before {
-        translate: 110% 0;
-      }
-
-      .btn-ghost::before {
-        transition: scale 0.5s var(--ease-out);
       }
     }
   }
@@ -241,12 +200,8 @@ section[tabindex="-1"]:focus {
     scale: 0.94;
   }
 
-  .icon-btn:disabled {
-    opacity: 0.4;
-  }
-
   @media (hover: hover) {
-    .icon-btn:not(:disabled):hover {
+    .icon-btn:hover {
       background: var(--text-primary);
       border-color: var(--text-primary);
       color: var(--bg-primary);
@@ -260,14 +215,10 @@ section[tabindex="-1"]:focus {
     display: inline-flex;
     align-items: center;
     gap: 0.55rem;
-    border: 1px solid var(--border-subtle);
-    border-radius: 999px;
-    padding: 0.4rem 0.9rem 0.4rem 0.7rem;
-    font-size: 0.82rem;
-    font-weight: 500;
+    font-size: 0.85rem;
+    font-weight: 600;
     line-height: 1.2;
-    color: var(--text-secondary);
-    background: color-mix(in oklab, var(--bg-elevated) 55%, transparent);
+    color: var(--accent-primary);
   }
 
   .eyebrow::before {
@@ -275,7 +226,7 @@ section[tabindex="-1"]:focus {
     width: 0.5rem;
     height: 0.5rem;
     border-radius: 0.15rem;
-    background: var(--accent-primary);
+    background: currentColor;
   }
 
   .pill {
@@ -283,68 +234,59 @@ section[tabindex="-1"]:focus {
     align-items: center;
     border: 1px solid var(--border-subtle);
     border-radius: 999px;
-    padding: 0.3rem 0.7rem;
-    font-size: 0.78rem;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.8rem;
     line-height: 1.2;
     color: var(--text-secondary);
-    background: color-mix(in oklab, var(--text-primary) 4%, transparent);
+    background: color-mix(in oklab, var(--text-primary) 5%, transparent);
   }
 
   .card {
     border: 1px solid var(--border-subtle);
-    border-radius: 1.25rem;
+    border-radius: 1rem;
     background: var(--bg-elevated);
+    box-shadow: var(--shadow-card);
   }
 
   .card-lift {
     transition:
-      translate 0.5s var(--ease-out),
+      translate 0.45s var(--ease-out),
       border-color 0.3s ease,
-      box-shadow 0.5s var(--ease-out);
+      box-shadow 0.45s var(--ease-out);
   }
 
   @media (hover: hover) {
     .card-lift:hover {
-      border-color: color-mix(in oklab, var(--accent-primary) 45%, transparent);
-      box-shadow: 0 28px 60px -34px var(--glow-secondary);
+      border-color: color-mix(in oklab, var(--accent-primary) 40%, transparent);
+      box-shadow: var(--shadow-lift);
     }
 
     @media (prefers-reduced-motion: no-preference) {
       .card-lift:hover {
-        translate: 0 -6px;
+        translate: 0 -4px;
       }
     }
   }
 
-  /* Icon tile used on service and principle cards. */
+  /* Icon tile. Fills with the accent when its .group is hovered. */
   .tile {
     display: grid;
     place-items: center;
     width: 2.75rem;
     height: 2.75rem;
     flex-shrink: 0;
-    border-radius: 0.8rem;
-    border: 1px solid color-mix(in oklab, var(--accent-primary) 30%, transparent);
-    background: color-mix(in oklab, var(--accent-primary) 10%, transparent);
+    border-radius: 0.75rem;
+    background: var(--tint);
     color: var(--accent-primary);
     transition:
       background-color 0.3s ease,
-      color 0.3s ease,
-      rotate 0.5s var(--ease-out),
-      scale 0.5s var(--ease-out);
+      color 0.3s ease;
   }
 
   @media (hover: hover) {
     .group:hover .tile {
       background: var(--accent-primary);
       color: var(--on-accent);
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      .group:hover .tile {
-        rotate: -6deg;
-        scale: 1.06;
-      }
     }
   }
 
@@ -362,7 +304,7 @@ section[tabindex="-1"]:focus {
     background: currentColor;
     scale: 0 1;
     transform-origin: left;
-    transition: scale 0.45s var(--ease-out);
+    transition: scale 0.4s var(--ease-out);
   }
 
   .link-line:hover {
@@ -371,6 +313,18 @@ section[tabindex="-1"]:focus {
 
   .link-line:hover::after {
     scale: 1 1;
+  }
+
+  /* Tick used in front of each commercial term. */
+  .tick {
+    display: grid;
+    place-items: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+    border-radius: 999px;
+    background: var(--accent-primary);
+    color: var(--on-accent);
   }
 }
 
@@ -383,53 +337,45 @@ section[tabindex="-1"]:focus {
 @media (prefers-reduced-motion: no-preference) {
   html[data-js] [data-reveal] {
     opacity: 0;
-    translate: 0 28px;
+    translate: 0 22px;
     transition:
-      opacity 0.9s var(--ease-out),
-      translate 0.9s var(--ease-out),
-      scale 0.9s var(--ease-out);
-    transition-delay: calc(var(--i, 0) * 80ms);
+      opacity 0.7s var(--ease-out),
+      translate 0.7s var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 70ms);
   }
 
   html[data-js] [data-reveal="left"] {
-    translate: -36px 0;
+    translate: -28px 0;
   }
 
   html[data-js] [data-reveal="right"] {
-    translate: 36px 0;
-  }
-
-  html[data-js] [data-reveal="scale"] {
-    translate: none;
-    scale: 0.94;
+    translate: 28px 0;
   }
 
   html[data-js] [data-reveal][data-in] {
     opacity: 1;
     translate: none;
-    scale: none;
   }
 }
 
 /* ---------- Header ---------- */
 
 .site-header-bar {
-  background: color-mix(in oklab, var(--bg-surface) 82%, transparent);
+  background: color-mix(in oklab, var(--bg-elevated) 82%, transparent);
   transition:
     background-color 0.3s ease,
-    box-shadow 0.3s ease,
-    border-color 0.3s ease;
+    box-shadow 0.3s ease;
 }
 
 .site-header[data-scrolled] .site-header-bar {
-  background: color-mix(in oklab, var(--bg-surface) 94%, transparent);
-  box-shadow: 0 18px 40px -24px rgb(0 0 0 / 0.7);
+  background: color-mix(in oklab, var(--bg-elevated) 94%, transparent);
+  box-shadow: 0 14px 30px -22px rgb(21 25 30 / 0.45);
 }
 
 .nav-link {
   position: relative;
   display: block;
-  padding: 0.55rem 0.95rem;
+  padding: 0.55rem 0.9rem;
   font-size: 0.92rem;
   color: var(--text-secondary);
   transition: color 0.25s ease;
@@ -438,13 +384,13 @@ section[tabindex="-1"]:focus {
 .nav-link::after {
   content: "";
   position: absolute;
-  inset: auto 0.95rem 0.25rem 0.95rem;
+  inset: auto 0.9rem 0.25rem 0.9rem;
   height: 2px;
   border-radius: 2px;
   background: var(--accent-primary);
   scale: 0 1;
   transform-origin: left;
-  transition: scale 0.45s var(--ease-out);
+  transition: scale 0.4s var(--ease-out);
 }
 
 /* aria-current marks the section on screen; Navbar.tsx sets it. */
@@ -458,38 +404,12 @@ section[tabindex="-1"]:focus {
   scale: 1 1;
 }
 
-
-/* Availability dot */
 .live-dot {
-  position: relative;
   width: 0.5rem;
   height: 0.5rem;
   flex-shrink: 0;
   border-radius: 999px;
   background: var(--accent-primary);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .live-dot::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: inherit;
-    animation: ping 2.4s var(--ease-out) infinite;
-  }
-
-  html[data-ambient="paused"] .live-dot::after {
-    animation-play-state: paused;
-  }
-}
-
-@keyframes ping {
-  70%,
-  100% {
-    scale: 2.6;
-    opacity: 0;
-  }
 }
 
 /* ---------- Mobile menu ----------
@@ -515,7 +435,7 @@ section[tabindex="-1"]:focus {
 
 .nav-drawer::backdrop {
   background: #000;
-  opacity: calc(var(--drawer-backdrop) * 0.6);
+  opacity: calc(var(--drawer-backdrop) * 0.5);
 }
 
 .nav-drawer-scroller {
@@ -550,7 +470,7 @@ section[tabindex="-1"]:focus {
   overflow-y: auto;
   scroll-snap-align: end;
   scrollbar-width: none;
-  background: var(--bg-surface);
+  background: var(--bg-elevated);
   border-left: 1px solid var(--border-subtle);
 }
 
@@ -567,7 +487,7 @@ section[tabindex="-1"]:focus {
 
 .nav-drawer-link:hover,
 .nav-drawer-link[aria-current="true"] {
-  background: color-mix(in oklab, var(--text-primary) 7%, transparent);
+  background: color-mix(in oklab, var(--text-primary) 6%, transparent);
 }
 
 .nav-drawer-link[aria-current="true"] {
@@ -575,7 +495,9 @@ section[tabindex="-1"]:focus {
 }
 
 /* The dim behind the panel follows the swipe. Gated so browsers without
-   scroll timelines never see the keyframes; Navbar.tsx writes the value there. */
+   scroll timelines never see the keyframes; Navbar.tsx writes the value there.
+   Longhands on purpose: the build's CSS minifier rewrites a shorthand's "auto"
+   duration to 0s. */
 @supports (animation-timeline: scroll()) {
   .nav-drawer {
     timeline-scope: --drawer-fade;
@@ -610,487 +532,44 @@ section[tabindex="-1"]:focus {
 
 .hero {
   background:
-    radial-gradient(70% 55% at 85% 0%, color-mix(in oklab, var(--accent-secondary) 24%, transparent), transparent 70%),
-    radial-gradient(40% 35% at 0% 30%, color-mix(in oklab, var(--accent-primary) 7%, transparent), transparent 70%),
+    radial-gradient(55% 45% at 92% 0%, color-mix(in oklab, var(--accent-primary) 10%, transparent), transparent 70%),
     var(--bg-primary);
 }
 
-.hero-stage {
+/* The dark panel under the headline: a quiet dot grid with one soft glow. */
+.hero-panel {
   background:
-    radial-gradient(60% 80% at 50% 110%, var(--glow-secondary), transparent 70%),
-    color-mix(in oklab, var(--bg-primary), black 35%);
+    radial-gradient(45% 70% at 0% 100%, color-mix(in oklab, var(--accent-primary) 16%, transparent), transparent 70%),
+    radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--text-primary) 9%, transparent) 1px, transparent 0) 0 0 /
+      22px 22px,
+    var(--bg-primary);
 }
 
-/* Faint rings behind the terrain. */
-.hero-rings {
-  background: repeating-radial-gradient(
-    circle at 50% 62%,
-    transparent 0 5.5rem,
-    color-mix(in oklab, var(--text-primary) 7%, transparent) 5.5rem calc(5.5rem + 1px)
-  );
-  mask-image: radial-gradient(circle at 50% 62%, #000 0, transparent 62%);
-}
-
-/* Darkens the lower edge so the clock and counts stay readable over the dots. */
-.hero-scrim {
-  --scrim: color-mix(in oklab, var(--bg-primary), black 35%);
-  background: linear-gradient(to top, var(--scrim) 10%, color-mix(in oklab, var(--scrim) 75%, transparent) 50%, transparent);
-}
-
-/* One orchestrated load: copy rises in order, then the stage settles. */
+/* One orchestrated load: copy rises in order, then the panel settles. */
 @media (prefers-reduced-motion: no-preference) {
   .rise > * {
-    animation: rise 1s var(--ease-out) both;
-    animation-delay: calc(var(--i, 0) * 110ms + 80ms);
-  }
-
-  .hero-stage {
-    animation: stage-in 1.3s var(--ease-out) 0.35s both;
+    animation: rise 0.8s var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 90ms + 60ms);
   }
 }
 
 @keyframes rise {
   from {
     opacity: 0;
-    translate: 0 30px;
+    translate: 0 24px;
   }
 }
 
-@keyframes stage-in {
-  from {
-    opacity: 0;
-    translate: 0 48px;
-    scale: 0.97;
-  }
+/* ---------- Services ---------- */
+
+.svc-row {
+  transition: background-color 0.35s ease;
 }
 
-/* ---------- Marquee ---------- */
-
-.marquee {
-  overflow: clip;
-  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-}
-
-.marquee-group {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: 3.5rem;
-  padding-inline-end: 3.5rem;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .marquee-track {
-    animation: marquee 42s linear infinite;
+@media (hover: hover) {
+  .svc-row:hover {
+    background: color-mix(in oklab, var(--bg-elevated) 70%, transparent);
   }
-
-  .marquee:hover .marquee-track,
-  html[data-ambient="paused"] .marquee-track {
-    animation-play-state: paused;
-  }
-}
-
-/* Without motion the strip becomes a centred, wrapping list. */
-@media (prefers-reduced-motion: reduce) {
-  .marquee {
-    mask-image: none;
-  }
-
-  .marquee-track {
-    width: auto;
-    justify-content: center;
-  }
-
-  .marquee-group {
-    flex-wrap: wrap;
-    flex-shrink: 1;
-    justify-content: center;
-    row-gap: 1rem;
-    padding-inline-end: 0;
-  }
-
-  .marquee-group[aria-hidden="true"] {
-    display: none;
-  }
-}
-
-@keyframes marquee {
-  to {
-    translate: -50% 0;
-  }
-}
-
-/* ---------- Ambient float (collage, CTA mark) ---------- */
-
-@media (prefers-reduced-motion: no-preference) {
-  .float {
-    animation: float 7s ease-in-out infinite;
-    animation-delay: var(--float-delay, 0s);
-  }
-
-  .spin-slow {
-    animation: spin 80s linear infinite;
-  }
-
-  html[data-ambient="paused"] :is(.float, .spin-slow) {
-    animation-play-state: paused;
-  }
-}
-
-/* Nothing ambient runs under reduced motion, so its pause button has no job. */
-@media (prefers-reduced-motion: reduce) {
-  .ambient-toggle {
-    display: none;
-  }
-}
-
-@keyframes float {
-  50% {
-    translate: 0 -12px;
-  }
-}
-
-@keyframes spin {
-  to {
-    rotate: 360deg;
-  }
-}
-
-/* ---------- Services: coverflow ----------
- * Phones:            a swipeable row with snap stops.
- * Tablets and up:    a grid.
- * Tablets and up, motion allowed, script running: the section pins and the
- *                    cards travel through a 3D coverflow as the page scrolls.
- */
-.cf-stage {
-  padding-block: 6rem;
-}
-
-.cf-list {
-  display: flex;
-  gap: 1rem;
-  overflow-x: auto;
-  padding: 0.5rem 1.25rem 1.5rem;
-  scroll-padding-inline: 1.25rem;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  overscroll-behavior-x: contain;
-}
-
-.cf-card {
-  display: flex;
-  flex: 0 0 min(84%, 22rem);
-  flex-direction: column;
-  scroll-snap-align: center;
-  border: 1px solid var(--border-subtle);
-  border-radius: 1.5rem;
-  padding: 1.5rem;
-  background:
-    radial-gradient(90% 60% at 100% 0%, var(--card-glow, var(--glow-secondary)), transparent 70%), var(--bg-elevated);
-}
-
-.cf-card:nth-child(even) {
-  --card-glow: color-mix(in oklab, var(--accent-primary) 16%, transparent);
-}
-
-.cf-controls,
-.cf-ghost {
-  display: none;
-}
-
-/* Phones: cards grow and brighten as they reach the middle of the row. */
-@media (max-width: 767.98px) and (prefers-reduced-motion: no-preference) {
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    @keyframes cf-enter {
-      from {
-        scale: 0.92;
-        opacity: 0.45;
-      }
-    }
-
-    @keyframes cf-leave {
-      to {
-        scale: 0.92;
-        opacity: 0.45;
-      }
-    }
-
-    /* Longhands on purpose: the build's CSS minifier rewrites the shorthand's
-       "auto" duration to 0s, which would collapse both animations. */
-    .cf-card {
-      animation-name: cf-enter, cf-leave;
-      animation-timing-function: linear;
-      animation-fill-mode: backwards, forwards;
-      animation-duration: auto;
-      animation-timeline: view(inline);
-      animation-range: entry, exit;
-    }
-  }
-}
-
-@media (min-width: 768px) {
-  .cf-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem;
-    max-width: 80rem;
-    margin-inline: auto;
-    padding: 0 2rem;
-    overflow: visible;
-  }
-
-  .cf-card {
-    flex: none;
-  }
-}
-
-@media (min-width: 1280px) {
-  .cf-list {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    padding-inline: 2.5rem;
-  }
-}
-
-/* Keep this condition in step with PIN_QUERY in components/Services.tsx. */
-@media (min-width: 768px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
-  html[data-js] .cf-section {
-    /* one screen to look, plus scroll distance for every card after the first */
-    height: calc(100svh + var(--steps) * 42svh);
-  }
-
-  html[data-js] .cf-stage {
-    position: sticky;
-    top: 0;
-    display: flex;
-    flex-direction: column;
-    height: 100svh;
-    padding-block: calc(var(--header-h) + 1.25rem) 6.5rem;
-    overflow: clip;
-  }
-
-  html[data-js] .cf-list {
-    position: relative;
-    display: block;
-    flex: 1;
-    min-height: 0;
-    max-width: none;
-    margin: 0;
-    padding: 0;
-    perspective: 1500px;
-    transform-style: preserve-3d;
-    /* Side cards sit behind this element's own plane; without this the list
-       itself would swallow their clicks. */
-    pointer-events: none;
-  }
-
-  html[data-js] .cf-card {
-    /* signed distance from the centre slot, its size, and a capped copy for the turn */
-    --o: calc(var(--i) - var(--pos));
-    --a: max(var(--o), calc(var(--o) * -1));
-    --turn: clamp(-1.2, var(--o), 1.2);
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: clamp(17.5rem, 29vw, 23rem);
-    height: min(100%, 29rem);
-    translate: -50% -50%;
-    transform: translateX(calc(var(--o) * 72%)) translateZ(calc(var(--a) * -240px))
-      rotateY(calc(var(--turn) * -34deg));
-    opacity: clamp(0, calc(1.95 - var(--a) * 0.65), 1);
-    pointer-events: auto;
-    cursor: pointer;
-    will-change: transform, opacity;
-    transition:
-      border-color 0.4s ease,
-      box-shadow 0.4s ease;
-  }
-
-  html[data-js] .cf-card[data-active] {
-    border-color: color-mix(in oklab, var(--accent-primary) 50%, transparent);
-    box-shadow: 0 40px 90px -40px var(--glow-secondary);
-    cursor: default;
-  }
-
-  html[data-js] .cf-controls {
-    display: flex;
-  }
-
-  /* Oversized line that drifts behind the cards. */
-  html[data-js] .cf-ghost {
-    position: absolute;
-    top: 54%;
-    left: 0;
-    display: block;
-    translate: calc(6vw - var(--pos) * 9vw) -50%;
-    white-space: nowrap;
-    font-size: clamp(6rem, 13vw, 13rem);
-    font-weight: 600;
-    line-height: 1;
-    color: color-mix(in oklab, var(--text-primary) 4%, transparent);
-    pointer-events: none;
-    user-select: none;
-  }
-
-  html[data-js] .cf-progress {
-    scale: calc(var(--pos) / var(--steps)) 1;
-  }
-
-  html[data-js] .ps-progress {
-    scale: 1 calc(var(--pos) / var(--steps));
-  }
-
-  /* Native scroll-linked driver for --pos: 0 when the section pins, --steps when it lets go. */
-  @supports ((animation-timeline: view()) and (animation-range: contain)) {
-    html[data-js] .pin {
-      animation-name: pin-pos;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-duration: auto;
-      /* 0px: measure against the real viewport edge, not the page's scroll-padding */
-      animation-timeline: view(0px);
-      animation-range: contain 0% contain 100%;
-    }
-  }
-}
-
-@keyframes pin-pos {
-  from {
-    --pos: 0;
-  }
-  to {
-    --pos: var(--steps);
-  }
-}
-
-/* ---------- Process: card stack ----------
- * Small screens: a plain list. Large screens with motion: the section pins and
- * each step slides up over the last one.
- */
-.ps-list {
-  display: grid;
-  gap: 1rem;
-}
-
-.ps-index {
-  display: none;
-}
-
-@media (min-width: 640px) {
-  .ps-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* Keep this condition in step with PIN_QUERY in components/Process.tsx. */
-@media (min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
-  html[data-js] .ps-section {
-    height: calc(100svh + var(--steps) * 64svh);
-  }
-
-  html[data-js] .ps-stage {
-    position: sticky;
-    top: 0;
-    display: flex;
-    align-items: center;
-    height: 100svh;
-    padding-block: var(--header-h) 5.5rem;
-    overflow: clip;
-  }
-
-  html[data-js] .ps-list {
-    position: relative;
-    display: block;
-    /* The card's slot, plus room above for the cards already passed (each
-       sits a little higher) and a strip below where the next one waits. */
-    height: min(32rem, 100svh - 12rem);
-    overflow: clip;
-    /* the waiting card fades into the strip instead of being cut off */
-    mask-image: linear-gradient(to bottom, #000 calc(100% - 3.5rem), transparent);
-  }
-
-  html[data-js] .ps-card {
-    --o: calc(var(--i) - var(--pos));
-    --wait: clamp(0, var(--o), 1); /* 1 = still below, 0 = in place */
-    --queue: clamp(0, calc(var(--o) - 1), 1); /* cards further down the queue hide fully */
-    --past: clamp(0, calc(var(--o) * -1), 3); /* how many steps ago it was on top */
-    position: absolute;
-    inset: 3rem 0 3.5rem 0;
-    transform-origin: 50% 0;
-    transform: translateY(calc(var(--wait) * (100% + 0.75rem) + var(--queue) * 30% - var(--past) * 15px))
-      scale(calc(1 - var(--past) * 0.045));
-    will-change: transform;
-  }
-
-  html[data-js] .ps-index {
-    display: flex;
-  }
-}
-
-/* ---------- Work cards ---------- */
-
-.work-card {
-  --rx: 0deg;
-  --ry: 0deg;
-  perspective: 1100px;
-}
-
-.work-cover {
-  transform: rotateX(var(--rx)) rotateY(var(--ry));
-  transform-style: preserve-3d;
-}
-
-.work-cover .lift {
-  transform: translateZ(38px);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .work-cover {
-    transition: transform 0.35s var(--ease-out);
-    will-change: transform;
-  }
-
-  .work-card:hover .work-cover {
-    transition-duration: 0.08s;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .work-cover {
-    transform: none;
-  }
-}
-
-.filter-pill {
-  border: 1px solid var(--border-subtle);
-  border-radius: 999px;
-  padding: 0.6rem 1.15rem;
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  background: color-mix(in oklab, var(--bg-elevated) 50%, transparent);
-  transition:
-    color 0.3s ease,
-    border-color 0.3s ease,
-    scale 0.3s var(--ease-out),
-    box-shadow 0.3s ease;
-}
-
-.filter-pill:hover {
-  color: var(--text-primary);
-  border-color: color-mix(in oklab, var(--accent-primary) 45%, transparent);
-}
-
-.filter-pill[aria-pressed="true"] {
-  border-color: transparent;
-  background: var(--grad-brand);
-  color: var(--on-accent);
-  scale: 1.04;
-  box-shadow: 0 10px 28px -14px var(--glow-primary);
 }
 
 /* ---------- Case-study drawer (native <dialog>) ---------- */
@@ -1101,7 +580,7 @@ section[tabindex="-1"]:focus {
   max-width: none;
   max-height: none;
   color: var(--text-primary);
-  background: var(--bg-surface);
+  background: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
 }
 
@@ -1110,7 +589,7 @@ section[tabindex="-1"]:focus {
   inset: auto 0 0 0;
   width: 100%;
   height: 92dvh;
-  border-radius: 1.5rem 1.5rem 0 0;
+  border-radius: 1.25rem 1.25rem 0 0;
   display: flex;
   flex-direction: column;
 }
@@ -1120,7 +599,7 @@ section[tabindex="-1"]:focus {
     inset: 0 0 0 auto;
     width: min(720px, 92vw);
     height: 100dvh;
-    border-radius: 1.5rem 0 0 1.5rem;
+    border-radius: 1.25rem 0 0 1.25rem;
   }
 }
 
@@ -1129,15 +608,15 @@ section[tabindex="-1"]:focus {
 }
 
 .drawer::backdrop {
-  background: color-mix(in oklab, var(--bg-primary) 72%, transparent);
-  backdrop-filter: blur(6px);
+  background: rgb(21 25 30 / 0.5);
+  backdrop-filter: blur(4px);
   overflow: hidden;
   overscroll-behavior: contain;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .drawer[open] {
-    animation: drawer-up 0.5s var(--ease-out);
+    animation: drawer-up 0.45s var(--ease-out);
   }
 
   @media (min-width: 768px) {
@@ -1149,14 +628,14 @@ section[tabindex="-1"]:focus {
 
 @keyframes drawer-in {
   from {
-    translate: 48px 0;
+    translate: 40px 0;
     opacity: 0;
   }
 }
 
 @keyframes drawer-up {
   from {
-    translate: 0 48px;
+    translate: 0 40px;
     opacity: 0;
   }
 }
@@ -1174,7 +653,7 @@ section[tabindex="-1"]:focus {
 
 .faq .mark {
   transition:
-    rotate 0.4s var(--ease-out),
+    rotate 0.35s var(--ease-out),
     background-color 0.3s ease,
     color 0.3s ease,
     border-color 0.3s ease;
@@ -1206,57 +685,9 @@ section[tabindex="-1"]:focus {
 @media (prefers-reduced-motion: no-preference) {
   .faq::details-content {
     transition:
-      block-size 0.45s var(--ease-out),
-      content-visibility 0.45s,
-      display 0.45s;
+      block-size 0.4s var(--ease-out),
+      content-visibility 0.4s,
+      display 0.4s;
     transition-behavior: allow-discrete;
   }
-}
-
-/* ---------- Closing call to action ---------- */
-
-/* The band only ever gets darker than --accent-secondary, and its watermark is
-   darker still, so text on it never drops below the contrast of the plain colour. */
-.cta-band {
-  background: linear-gradient(
-    135deg,
-    var(--accent-secondary),
-    color-mix(in oklab, var(--accent-secondary), var(--bg-primary) 38%)
-  );
-  color: var(--on-accent-secondary);
-}
-
-.cta-band :focus-visible {
-  outline-color: var(--on-accent-secondary);
-}
-
-.cta-band .btn-ghost {
-  border-color: rgb(255 255 255 / 0.7);
-  color: var(--on-accent-secondary);
-}
-
-/* ---------- Floating call to action ---------- */
-
-.float-cta {
-  position: fixed;
-  left: 50%;
-  bottom: max(1rem, env(safe-area-inset-bottom));
-  z-index: 40;
-  translate: -50% 0;
-  transition:
-    opacity 0.4s ease,
-    translate 0.6s var(--ease-out),
-    visibility 0.4s;
-}
-
-.float-cta[data-show="false"] {
-  opacity: 0;
-  translate: -50% 140%;
-  visibility: hidden;
-}
-
-.float-cta .btn {
-  box-shadow:
-    0 14px 40px -10px var(--glow-primary),
-    0 0 0 6px color-mix(in oklab, var(--bg-primary) 55%, transparent);
 }

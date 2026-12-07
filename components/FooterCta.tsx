@@ -1,8 +1,8 @@
 import { projects } from "@/data/projects";
-import { assurances, bookingHref, isSet, nav, services, site } from "@/data/site";
+import { assurances, cta, isSet, nav, services, site } from "@/data/site";
 import { CopyEmailButton } from "./CopyEmailButton";
 import { Reveal } from "./Reveal";
-import { ArrowUpRight, Check, Container, Logo } from "./ui";
+import { ArrowUpRight, Assurances, Container, Logo } from "./ui";
 
 /** Our own live products, one per address. */
 const products = projects.filter(
@@ -12,7 +12,7 @@ const products = projects.filter(
 const columnTitle = "text-sm font-semibold text-fg";
 const columnLink = "link-line text-soft";
 
-/** Closing call to action, then the footer. */
+/** Closing call to action, then the footer. Both sit in the dark scope. */
 export function FooterCta() {
   const socials = [
     { label: "LinkedIn", href: site.links.linkedin },
@@ -21,51 +21,32 @@ export function FooterCta() {
   ].filter((s) => isSet(s.href));
 
   return (
-    <>
-      <section id="contact" tabIndex={-1} className="cta-band relative isolate overflow-clip py-24 md:py-32">
-        {/* The logo's four bits, oversized and turning slowly behind the copy. */}
-        <svg
-          viewBox="0 0 32 32"
-          aria-hidden="true"
-          className="spin-slow pointer-events-none absolute -right-[12vw] top-1/2 -z-10 -mt-[26vw] h-[52vw] w-[52vw] text-ground opacity-20 md:-right-[6vw] md:-mt-[19vw] md:h-[38vw] md:w-[38vw]"
-        >
-          <rect x="2" y="2" width="12" height="12" rx="3.5" fill="currentColor" />
-          <rect x="18" y="2" width="12" height="12" rx="3.5" fill="currentColor" />
-          <rect x="2" y="18" width="12" height="12" rx="3.5" fill="currentColor" />
-          <rect x="18" y="18" width="12" height="12" rx="3.5" fill="currentColor" fillOpacity="0.4" />
-        </svg>
-
+    <div className="tone-dark bg-ground">
+      <section id="contact" tabIndex={-1} className="hero-panel py-20 md:py-28">
         <Container>
           <Reveal>
-            <h2 className="font-display max-w-4xl text-balance text-[clamp(2.6rem,7vw,6rem)] font-semibold leading-[0.98]">
-              Tell us what you want to build.
+            <h2 className="font-display max-w-4xl text-balance text-[clamp(2.5rem,6.4vw,5.25rem)] font-semibold leading-[1.0]">
+              Tell us what you need built.
             </h2>
           </Reveal>
           <Reveal index={1}>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed sm:text-xl">
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-soft sm:text-xl">
               We reply with a clear plan, a timeline and a fixed price.
             </p>
           </Reveal>
           <Reveal index={2} className="mt-9 flex flex-wrap items-center gap-3">
-            <a href={bookingHref} className="btn btn-primary">
-              Request a proposal
+            <a href={cta.href} className="btn btn-primary">
+              {cta.label}
             </a>
             <CopyEmailButton email={site.email} />
           </Reveal>
-          <Reveal as="ul" index={3} className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm font-medium">
-            {assurances.map((item) => (
-              <li key={item} className="flex items-center gap-2">
-                <span className="grid h-5 w-5 place-items-center rounded-full bg-[var(--on-accent-secondary)] text-accent2">
-                  <Check className="h-3 w-3" />
-                </span>
-                {item}
-              </li>
-            ))}
+          <Reveal index={3} className="mt-9">
+            <Assurances items={assurances} />
           </Reveal>
         </Container>
       </section>
 
-      <footer className="bg-ground">
+      <footer className="border-t border-line">
         <Container>
           <div className="grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr] lg:gap-10 lg:py-20">
             <div>
@@ -74,7 +55,7 @@ export function FooterCta() {
                 <span className="font-display text-xl font-semibold">autobytee</span>
               </a>
               <p className="mt-5 max-w-xs leading-relaxed text-soft">
-                A software studio building AI agents, websites, apps and SaaS products for businesses worldwide.
+                A software and AI studio. Fixed scope, billed by milestone, and you own what we build.
               </p>
               <a href={`mailto:${site.email}`} className="link-line mt-5 inline-block text-fg">
                 {site.email}
@@ -158,6 +139,6 @@ export function FooterCta() {
           </div>
         </Container>
       </footer>
-    </>
+    </div>
   );
 }

@@ -1,15 +1,13 @@
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
-import { Marquee } from "@/components/Marquee";
 import { Services } from "@/components/Services";
-import { About } from "@/components/About";
-import { Results } from "@/components/Results";
 import { Process } from "@/components/Process";
 import { Projects } from "@/components/Projects";
+import { About } from "@/components/About";
 import { Faq } from "@/components/Faq";
-import { FloatingCta } from "@/components/FloatingCta";
 import { FooterCta } from "@/components/FooterCta";
 
+/** What we fix → what we sell → how it runs → proof → who we are → objections → ask. */
 export default function Home() {
   return (
     <>
@@ -22,15 +20,12 @@ export default function Home() {
       <Navbar />
       <main id="main">
         <Hero />
-        <Marquee />
         <Services />
-        <About />
-        <Results />
         <Process />
         <Projects />
+        <About />
         <Faq />
       </main>
-      <FloatingCta />
       <FooterCta />
     </>
   );

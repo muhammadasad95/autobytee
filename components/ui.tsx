@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { ServiceIcon } from "@/data/site";
+import type { IconName } from "@/data/site";
 
 /* ---------- Layout ---------- */
 
@@ -9,7 +9,7 @@ export function Container({ children, className = "" }: { children: ReactNode; c
 
 /**
  * Page band. tone="ground" is the page background, tone="surface" the slightly
- * lighter one, so neighbouring sections read as separate bands.
+ * deeper one, so neighbouring sections read as separate bands.
  * tabIndex lets in-page links move keyboard focus here.
  */
 export function Section({
@@ -27,7 +27,7 @@ export function Section({
     <section
       id={id}
       tabIndex={-1}
-      className={`${tone === "surface" ? "bg-surface" : "bg-ground"} py-24 md:py-32 ${className}`}
+      className={`${tone === "surface" ? "bg-surface" : "bg-ground"} py-20 md:py-28 ${className}`}
     >
       <Container>{children}</Container>
     </section>
@@ -38,28 +38,30 @@ export function Eyebrow({ children }: { children: ReactNode }) {
   return <p className="eyebrow">{children}</p>;
 }
 
-export function Heading({
-  children,
-  className = "",
-  id,
-}: {
-  children: ReactNode;
-  className?: string;
-  id?: string;
-}) {
+export function Heading({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <h2
-      id={id}
-      className={`font-display text-balance text-[clamp(2.1rem,4.6vw,3.75rem)] font-semibold leading-[1.04] ${className}`}
+      className={`font-display text-balance text-[clamp(2rem,4.2vw,3.25rem)] font-semibold leading-[1.06] ${className}`}
     >
       {children}
     </h2>
   );
 }
 
-/** The closing phrase of a heading, in the accent typeface and colour. */
-export function Accent({ children }: { children: ReactNode }) {
-  return <em className="accent">{children}</em>;
+/** A commercial term with its tick, e.g. "Fixed scope, billed by milestone". */
+export function Assurances({ items, className = "" }: { items: string[]; className?: string }) {
+  return (
+    <ul className={`flex flex-wrap gap-x-7 gap-y-3 text-sm font-medium ${className}`}>
+      {items.map((item) => (
+        <li key={item} className="flex items-center gap-2">
+          <span className="tick">
+            <Check className="h-3 w-3" />
+          </span>
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 /* ---------- Icons (inline, no dependency) ---------- */
@@ -95,12 +97,6 @@ export const ArrowRight = ({ className }: IconProps) => (
   </Svg>
 );
 
-export const ArrowLeft = ({ className }: IconProps) => (
-  <Svg className={className}>
-    <path d="M19 12H5M11 6l-6 6 6 6" />
-  </Svg>
-);
-
 export const Plus = ({ className }: IconProps) => (
   <Svg className={className}>
     <path d="M12 5v14M5 12h14" />
@@ -132,36 +128,23 @@ export const Check = ({ className }: IconProps) => (
   </Svg>
 );
 
-export const Pause = ({ className }: IconProps) => (
-  <Svg className={className}>
-    <path d="M9 6v12M15 6v12" />
-  </Svg>
-);
-
-export const Play = ({ className }: IconProps) => (
-  <Svg className={className}>
-    <path d="M8 5.5v13l10-6.5Z" />
-  </Svg>
-);
-
-const serviceIcons: Record<ServiceIcon, ReactNode> = {
+const glyphs: Record<IconName, ReactNode> = {
   automation: (
     <>
       <circle cx="12" cy="12" r="3.2" />
       <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M5.6 18.4l2.2-2.2M16.2 7.8l2.2-2.2" />
     </>
   ),
-  chat: (
+  app: (
     <>
-      <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H12l-4.5 4v-4h-1A2.5 2.5 0 0 1 4 13.5Z" />
-      <path d="M8.5 10h.01M12 10h.01M15.5 10h.01" />
+      <rect x="7" y="2.5" width="10" height="19" rx="2.5" />
+      <path d="M11 18.5h2" />
     </>
   ),
-  voice: <path d="M4 10v4M8 7v10M12 3.5v17M16 8v8M20 10v4" />,
-  video: (
+  platform: (
     <>
-      <rect x="3" y="5" width="18" height="14" rx="3" />
-      <path d="m10 9 5 3-5 3Z" />
+      <path d="m12 3 9 5-9 5-9-5Z" />
+      <path d="m3 12.5 9 5 9-5M3 17l9 5 9-5" />
     </>
   ),
   web: (
@@ -170,35 +153,12 @@ const serviceIcons: Record<ServiceIcon, ReactNode> = {
       <path d="M3 9h18M6.5 6.5h.01M9.5 6.5h.01" />
     </>
   ),
-  mobile: (
+  chat: (
     <>
-      <rect x="7" y="2.5" width="10" height="19" rx="2.5" />
-      <path d="M11 18.5h2" />
+      <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H12l-4.5 4v-4h-1A2.5 2.5 0 0 1 4 13.5Z" />
+      <path d="M8.5 10h.01M12 10h.01M15.5 10h.01" />
     </>
   ),
-  saas: (
-    <>
-      <path d="m12 3 9 5-9 5-9-5Z" />
-      <path d="m3 12.5 9 5 9-5M3 17l9 5 9-5" />
-    </>
-  ),
-  platform: (
-    <>
-      <rect x="3" y="3" width="8" height="8" rx="2" />
-      <rect x="13" y="3" width="8" height="8" rx="2" />
-      <rect x="3" y="13" width="8" height="8" rx="2" />
-      <rect x="13" y="13" width="8" height="8" rx="2" />
-    </>
-  ),
-};
-
-export function ServiceGlyph({ name, className = "h-5 w-5" }: { name: ServiceIcon; className?: string }) {
-  return <Svg className={className}>{serviceIcons[name]}</Svg>;
-}
-
-export type PrincipleIcon = "ship" | "spark" | "chart" | "key";
-
-const principleIcons: Record<PrincipleIcon, ReactNode> = {
   ship: <path d="M21 3 10 14M21 3l-7 18-4-7-7-4Z" />,
   spark: (
     <>
@@ -213,16 +173,29 @@ const principleIcons: Record<PrincipleIcon, ReactNode> = {
       <path d="m11 12 9-9M17 6l3 3M14 9l2 2" />
     </>
   ),
+  price: (
+    <>
+      <path d="M3 11.5V4h7.5L21 14.5 14.5 21Z" />
+      <path d="M7.5 7.5h.01" />
+    </>
+  ),
+  milestone: <path d="M5 21V4M5 4h12l-2.5 4L17 12H5" />,
+  globe: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18" />
+    </>
+  ),
 };
 
-export function PrincipleGlyph({ name, className = "h-5 w-5" }: { name: PrincipleIcon; className?: string }) {
-  return <Svg className={className}>{principleIcons[name]}</Svg>;
+export function Glyph({ name, className = "h-5 w-5" }: { name: IconName; className?: string }) {
+  return <Svg className={className}>{glyphs[name]}</Svg>;
 }
 
 /**
  * Brand mark: a 2×2 block of bits with one switched on.
- * Colours come from the theme variables, so the mark follows a palette change.
- * (app/icon.svg is a separate file with its own colours.)
+ * Colours come from the theme variables, so the mark follows the palette and
+ * the light or dark scope it sits in. (app/icon.svg has its own colours.)
  */
 export function Logo({ className = "h-7 w-7" }: IconProps) {
   return (

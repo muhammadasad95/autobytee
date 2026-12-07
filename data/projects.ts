@@ -1,25 +1,27 @@
 /**
- * Case studies. Add, remove or reorder freely — the grid, filters and
- * drawer are all driven by this file.
+ * Case studies. Add, remove or reorder freely: the Work section and the
+ * case-study drawer are driven by this file.
+ *
+ * Images and videos live in public/work/<slug>/. The first item in `media`
+ * is the card's picture; the drawer shows them all. A project without media
+ * uses its drawn artwork from components/Covers.tsx.
  */
 
-export type Category = "AI & Agents" | "SaaS & Products" | "Websites" | "Platforms";
+export type Category =
+  "AI & Agents" | "SaaS & Products" | "Websites" | "Platforms";
+
+export type Media =
+  | { type: "image"; src: string; alt: string }
+  | { type: "video"; src: string; poster: string; alt: string };
 
 export type Project = {
   slug: string;
   title: string;
   tagline: string;
-  /** Omit until you know what to show (e.g. { label: "Live", tone: "live" }). */
   status?: { label: string; tone: "live" | "progress" };
-  /**
-   * true = details not written yet. The card shows title, tagline and stack
-   * only, with no case-study drawer. Fill in the fields and delete this flag.
-   */
-  draft?: boolean;
-  /** Gets a double-width card in the "All" view. */
-  wide?: boolean;
   categories: Category[];
   links: { live?: string; repo?: string };
+  media?: Media[];
   problem: string;
   /** Ordered data-flow / build steps shown in the drawer. */
   architecture: { step: string; detail: string }[];
@@ -29,12 +31,282 @@ export type Project = {
   note?: string;
 };
 
-export const categories: Category[] = ["AI & Agents", "SaaS & Products", "Websites", "Platforms"];
-
 export const projects: Project[] = [
   {
+    slug: "ai-chatbot",
+    title: "AI Chatbot",
+    tagline:
+      "Sara, an AI front desk on WhatsApp and the website for clinics, schools and property agencies, with a dashboard for staff.",
+    status: { label: "Live", tone: "live" },
+    categories: ["AI & Agents", "SaaS & Products"],
+    links: { live: "https://sara-frontdesk.pages.dev" },
+    media: [
+      {
+        type: "image",
+        src: "/work/ai-chatbot/chat.webp",
+        alt: "Sara answering a patient's question about treatment fees for a sample dental clinic, with the front desk register beside the chat",
+      },
+      {
+        type: "image",
+        src: "/work/ai-chatbot/real-estate.webp",
+        alt: "Sara greeting a buyer for a sample real estate agency",
+      },
+    ],
+    problem:
+      "Enquiries that arrive after hours or while staff are busy go unanswered, and some never come back. Sara answers on the business's own WhatsApp number and website, from facts the business approves, takes bookings and passes them to staff.",
+    architecture: [
+      {
+        step: "Channels",
+        detail:
+          "Sara runs on the business's own WhatsApp number and on its website through a one-line widget.",
+      },
+      {
+        step: "Answers",
+        detail:
+          "Replies come only from the business's own fact sheet, in English or Roman Urdu. Anything it cannot answer goes to a person.",
+      },
+      {
+        step: "Bookings",
+        detail:
+          "Sara collects the customer's details for an appointment or viewing, fills in the front desk register and alerts up to five staff numbers.",
+      },
+      {
+        step: "Dashboard",
+        detail:
+          "Every chat and request in one place, with search and an Excel download. Staff change fees or timings themselves and Sara uses the change within a minute.",
+      },
+    ],
+    highlights: [
+      {
+        title: "One product, many businesses",
+        body: "Each business gets its own private login and dashboard, which opens only its own chats and requests.",
+      },
+      {
+        title: "Answers it can stand behind",
+        body: "Sara never guesses a fee. If a fact is missing, she says the office will confirm and hands the question over.",
+      },
+      {
+        title: "Runs entirely on Cloudflare",
+        body: "Pages for the app, Workers AI for the replies, KV for chat memory and D1 for records, so there is no server to look after.",
+      },
+    ],
+    facts: [
+      { value: "2", label: "languages: English & Roman Urdu" },
+      { value: "5", label: "staff numbers alerted" },
+    ],
+    stack: [
+      "Cloudflare Pages",
+      "Workers AI",
+      "Cloudflare KV",
+      "Cloudflare D1",
+      "WhatsApp webhooks",
+    ],
+    note: "The clinic, school and agency in the demo are sample businesses.",
+  },
+  {
+    slug: "sara-ai-insurance-agent",
+    title: "Sara · AI Insurance Agent",
+    tagline:
+      "A real-time voice and video agent that answers coverage questions, prices quotes and checks claims, face to face in the browser.",
+    status: { label: "Working demo", tone: "progress" },
+    categories: ["AI & Agents"],
+    links: {},
+    media: [
+      {
+        type: "video",
+        src: "/work/sara-ai-insurance-agent/demo.mp4",
+        poster: "/work/sara-ai-insurance-agent/poster.webp",
+        alt: "Demo video of Sara, a video AI insurance advisor, answering a coverage question with the policy clause shown beside her",
+      },
+    ],
+    problem:
+      "Insurance customers wait on hold for answers that are already in the policy wording. Sara talks to them in the browser, answers from the policy documents with the clause cited, and prices quotes from the rate table.",
+    architecture: [
+      {
+        step: "Customer browser",
+        detail:
+          "A Next.js app: the customer's microphone in, Sara's video out, and a live panel showing the quote or claim.",
+      },
+      {
+        step: "LiveKit Cloud",
+        detail:
+          "A WebRTC room carries audio and video both ways with low latency.",
+      },
+      {
+        step: "Agent worker",
+        detail:
+          "Silero detects when the customer has finished, Deepgram turns speech into text, GPT-4.1 mini reasons and calls tools, Cartesia speaks the answer and Anam lip-syncs the video avatar.",
+      },
+      {
+        step: "Typed tools",
+        detail:
+          "Coverage answers from the policy documents, quotes from the rate table and claim status by claim number. Every tool call is validated with Zod before it runs.",
+      },
+    ],
+    highlights: [
+      {
+        title: "Every coverage answer cites its clause",
+        body: "Coverage answers come only from the policy documents, and the clause is shown on screen.",
+      },
+      {
+        title: "Prices come from the rate table",
+        body: "Numbers are computed by tools, never generated by the model.",
+      },
+      {
+        title: "Conversations stay private",
+        body: "Customer conversations are never used to train the model.",
+      },
+    ],
+    facts: [
+      { value: "~1 s", label: "from question to answer" },
+      { value: "3", label: "typed tools" },
+    ],
+    stack: [
+      "Next.js",
+      "LiveKit Agents",
+      "Node.js",
+      "TypeScript",
+      "Deepgram",
+      "GPT-4.1 mini",
+      "Cartesia",
+      "Anam",
+      "Zod",
+    ],
+  },
+  {
+    slug: "school-management-system",
+    title: "School Management System",
+    tagline:
+      "A multi-campus school ERP: admissions, fees, attendance, exams and family portals, built for schools in Pakistan.",
+    status: { label: "Live demo", tone: "progress" },
+    categories: ["Platforms", "SaaS & Products"],
+    links: { live: "https://gsms-web.vercel.app" },
+    media: [
+      {
+        type: "image",
+        src: "/work/school-management-system/dashboard.webp",
+        alt: "School admin home screen with students, fees and teaching shortcuts for a sample school",
+      },
+      {
+        type: "image",
+        src: "/work/school-management-system/fees.webp",
+        alt: "Fees screen for issuing a month's invoices and applying late fines",
+      },
+      {
+        type: "image",
+        src: "/work/school-management-system/grading.webp",
+        alt: "Grading scale editor showing grade bands from F to A1",
+      },
+    ],
+    problem:
+      "Multi-campus schools run students, fees and exams across spreadsheets and paper. This puts every campus on one system, keeps each school's data apart, and shows every person only what their role allows.",
+    architecture: [
+      {
+        step: "One database, many schools",
+        detail:
+          "PostgreSQL row-level security hides every other school's rows on every request, and a test fails if a new table ships without it.",
+      },
+      {
+        step: "Access",
+        detail:
+          "Deny-by-default roles scoped to a campus or the whole school, two-step sign-in for privileged roles, and an audit log nobody can edit.",
+      },
+      {
+        step: "School operations",
+        detail:
+          "Admissions, students and guardians, monthly billing, challans and payments matched to bank statements, attendance with QR check-in, timetable, exams, report cards and year-end promotion.",
+      },
+      {
+        step: "Families and teachers",
+        detail:
+          "Portals for parents and students, homework, school alerts, an installable phone app, and attendance teachers can take with no connection.",
+      },
+    ],
+    highlights: [
+      {
+        title: "Fees that reconcile",
+        body: "Payments are append-only with reversals, receipts and three-copy challans print as PDFs, and bank statements are matched to bills with a review queue.",
+      },
+      {
+        title: "English and Urdu",
+        body: "Every screen works in both languages, with right-to-left layout for Urdu.",
+      },
+      {
+        title: "Tested end to end",
+        body: "Automated tests run against a real PostgreSQL database, plus browser journeys for the main admin flows.",
+      },
+    ],
+    facts: [
+      { value: "756", label: "automated tests" },
+      { value: "2", label: "languages: English & Urdu" },
+    ],
+    stack: [
+      "NestJS",
+      "Fastify",
+      "Next.js",
+      "PostgreSQL",
+      "Drizzle",
+      "Zod",
+      "Cloudflare R2",
+      "Playwright",
+    ],
+    note: "The demo uses sample schools.",
+  },
+  {
+    slug: "business-websites",
+    title: "Websites for Schools, Dental Clinics & Real Estate",
+    tagline:
+      "Website design and builds for schools, dental clinics and real estate businesses.",
+    status: { label: "Concept redesigns", tone: "progress" },
+    categories: ["Websites"],
+    links: {},
+    media: [
+      {
+        type: "image",
+        src: "/work/business-websites/school-1.webp",
+        alt: "Concept homepage for a school, with an illustrated lamp and book",
+      },
+      {
+        type: "image",
+        src: "/work/business-websites/school-2.webp",
+        alt: "Concept homepage for a school, with a 3D crystal and admission dates",
+      },
+      {
+        type: "image",
+        src: "/work/business-websites/school-3.webp",
+        alt: "Concept homepage for a school, with an illustrated seedling",
+      },
+    ],
+    problem:
+      "A school's website is the first thing parents see, and many look years old. Each redesign is built around what parents look for first: admissions, fees, campuses and a quick way to ask.",
+    architecture: [
+      {
+        step: "Content",
+        detail:
+          "Built from the school's own published information: programmes, admissions, campuses and fees.",
+      },
+      {
+        step: "Design",
+        detail:
+          "A look of its own for each school, with illustrated artwork and an optional 3D mode.",
+      },
+      {
+        step: "Enquiries",
+        detail:
+          "Admission enquiries go straight to WhatsApp or to the Sara chat assistant.",
+      },
+      {
+        step: "Hosting",
+        detail: "Fast static sites served from Cloudflare Pages.",
+      },
+    ],
+    highlights: [],
+    facts: [{ value: "7", label: "school concepts" }],
+    stack: ["Static sites", "Cloudflare Pages", "WhatsApp"],
+    note: "Concept redesigns prepared for schools in Pakistan. School names are blurred.",
+  },
+  {
     slug: "cyrren-psx",
-    wide: true,
     title: "Cyrren PSX",
     tagline:
       "Automated technical analysis for the Pakistan Stock Exchange, with every past call on a public ledger.",
@@ -43,6 +315,23 @@ export const projects: Project[] = [
     links: {
       live: "https://psx.cyrren.io",
     },
+    media: [
+      {
+        type: "image",
+        src: "/work/cyrren-psx/home.webp",
+        alt: "Cyrren PSX home page: automated technical intelligence for the Pakistan Stock Exchange",
+      },
+      {
+        type: "image",
+        src: "/work/cyrren-psx/stocks.webp",
+        alt: "All KSE-100 stocks, each with a score, confidence, trend and stop-loss, entry and target levels",
+      },
+      {
+        type: "image",
+        src: "/work/cyrren-psx/ledger.webp",
+        alt: "Track record and trade ledger listing every published signal and how it turned out",
+      },
+    ],
     problem:
       "Retail traders get tips, not traceable math. Cyrren PSX recalculates entry, stop-loss and target levels for all 94 KSE-100 stocks after each market close, then keeps the record of how each call turned out, wins and misses alike.",
     architecture: [
@@ -95,260 +384,13 @@ export const projects: Project[] = [
       { value: "6", label: "score components" },
       { value: "17:00", label: "PKT daily publish" },
     ],
-    stack: ["Cloudflare Workers", "Cloudflare D1", "JavaScript", "EOD market data", "Deterministic scoring"],
+    stack: [
+      "Cloudflare Workers",
+      "Cloudflare D1",
+      "JavaScript",
+      "EOD market data",
+      "Deterministic scoring",
+    ],
     note: "Cyrren PSX is an analytical tool, not investment advice.",
-  },
-  {
-    slug: "sara-ai-insurance-agent",
-    title: "Sara · AI Insurance Agent",
-    tagline: "An AI agent that handles insurance conversations.",
-    draft: true,
-    categories: ["AI & Agents"],
-    links: {}, // live: "[PLACEHOLDER_SARA_URL]"
-    problem: "[PLACEHOLDER_SARA_PROBLEM]",
-    architecture: [],
-    highlights: [],
-    facts: [],
-    stack: [], // e.g. ["Node.js", "LLM", "Voice"]
-  },
-  {
-    slug: "whatsapp-chatbot",
-    title: "WhatsApp Chatbot",
-    tagline: "A chatbot that answers customers inside WhatsApp.",
-    draft: true,
-    categories: ["AI & Agents"],
-    links: {},
-    problem: "[PLACEHOLDER_WHATSAPP_PROBLEM]",
-    architecture: [],
-    highlights: [],
-    facts: [],
-    stack: ["WhatsApp"],
-  },
-  {
-    slug: "school-management-system",
-    title: "School Management System",
-    tagline: "One system for running a school's day-to-day operations.",
-    draft: true,
-    categories: ["Platforms"],
-    links: {},
-    problem: "[PLACEHOLDER_SCHOOL_PROBLEM]",
-    architecture: [],
-    highlights: [],
-    facts: [],
-    stack: [],
-  },
-  {
-    slug: "cyrren-identity",
-    title: "Cyrren Identity",
-    tagline:
-      "Edge-native sign-in and access control: one account for every Cyrren instrument.",
-    status: { label: "Live", tone: "live" },
-    categories: ["SaaS & Products"],
-    links: { live: "https://psx.cyrren.io" },
-    problem:
-      "Cyrren is a suite, with PSX live and FX in development, so one account has to unlock every instrument. And the terminal must never open for a visitor who has not signed in.",
-    architecture: [
-      {
-        step: "Single auth surface",
-        detail:
-          "Sign-in lives only on the product domain. The company site at cyrren.io is brand-only and carries no auth, which keeps the attack surface in one place.",
-      },
-      {
-        step: "OAuth at the edge",
-        detail:
-          "Google sign-in is handled by Cloudflare Workers, with account data in Cloudflare D1.",
-      },
-      {
-        step: "Gated terminal",
-        detail:
-          "Terminal routes are checked before anything renders. Signed-out visitors get the landing page, not a half-loaded product.",
-      },
-      {
-        step: "Account menu",
-        detail:
-          "The signed-in name button opens Profile and Portfolio as separate pages rather than sections bolted onto one account screen.",
-      },
-    ],
-    highlights: [
-      {
-        title: "Workers + D1 over a hosted auth service",
-        body: "We built the auth layer directly on Cloudflare instead of adopting Supabase, so the whole product runs on one platform with no extra vendor in the sign-in path.",
-      },
-      {
-        title: "Identity provider as source of truth",
-        body: "Name, email and photo come from Google and are read-only in the app. There is no second copy to drift or to attack.",
-      },
-      {
-        title: "Providers behind a switch",
-        body: "Facebook sign-in is built and held off until the Meta app clears review, so a new provider is a configuration change, not a release.",
-      },
-    ],
-    facts: [
-      { value: "1", label: "account, all instruments" },
-      { value: "0", label: "auth on the brand site" },
-    ],
-    stack: ["Cloudflare Workers", "Cloudflare D1", "Google OAuth", "Edge route gating"],
-  },
-  {
-    slug: "filehush",
-    title: "FileHush",
-    tagline:
-      "Convert and compress PDFs and images without uploading them. Free, no sign-up.",
-    status: { label: "Live", tone: "live" },
-    categories: ["SaaS & Products"],
-    links: { live: "https://filehush.org" },
-    problem:
-      "Most online converters send your documents to a server for processing. For a contract, an ID scan or a payslip that is the wrong trade. FileHush does the work inside the browser tab, so files never leave the device.",
-    architecture: [
-      {
-        step: "Select",
-        detail: "Files are read locally by the browser. Nothing is uploaded or stored by FileHush.",
-      },
-      {
-        step: "Process",
-        detail:
-          "Conversion and compression run on the visitor's own machine, in the page.",
-      },
-      {
-        step: "Download",
-        detail:
-          "The result is handed straight back as a download. No account stands between the user and the output.",
-      },
-    ],
-    highlights: [
-      {
-        title: "Ten tools, three families",
-        body: "PDF to JPG, PNG or WebP; JPG, PNG or WebP to PDF; and compression for PDF, JPG, PNG and WebP.",
-      },
-      {
-        title: "Two PDF compression modes",
-        body: "Keep the document's structure, or flatten it when the smallest possible file matters more.",
-      },
-      {
-        title: "Format-aware quality",
-        body: "PNG is optimised losslessly with transparency intact, while JPG and WebP expose a quality control.",
-      },
-      {
-        title: "Privacy as the architecture",
-        body: "The privacy claim is not a policy promise. With processing on the device, there is no upload to secure in the first place.",
-      },
-    ],
-    facts: [
-      { value: "10", label: "tools" },
-      { value: "0", label: "uploads" },
-      { value: "0", label: "sign-ups required" },
-    ],
-    stack: ["Client-side JavaScript", "Browser file APIs", "PDF rendering", "Image codecs"],
-  },
-  {
-    slug: "business-websites",
-    wide: true,
-    title: "Websites for Schools, Dental Clinics & Real Estate",
-    tagline: "Website design and builds for schools, dental practices and real estate businesses.",
-    draft: true,
-    categories: ["Websites"],
-    // Tip: split this into one entry per site once you add live URLs.
-    links: {}, // live: "[PLACEHOLDER_WEBSITE_URL]"
-    problem: "[PLACEHOLDER_WEBSITES_PROBLEM]",
-    architecture: [],
-    highlights: [],
-    facts: [],
-    stack: ["Schools", "Dental", "Real estate"],
-  },
-  {
-    slug: "b2b-hotel-portal",
-    wide: true,
-    title: "B2B Hotel & Transport Portal",
-    tagline:
-      "Agent-facing booking portal for a travel company serving Umrah pilgrims, with card and wallet payments.",
-    status: { label: "Client build · Scoped", tone: "progress" },
-    categories: ["Platforms"],
-    links: {},
-    problem:
-      "The client buys hotel inventory directly from owners and resells it to travel agents, a process run by phone. The portal lets agents sign in and buy from that inventory themselves, with transport sold alongside.",
-    architecture: [
-      {
-        step: "Inventory",
-        detail:
-          "Company-owned hotel inventory is loaded by staff and sold to signed-in agents. Single-tenant by design, built for this client's requirements.",
-      },
-      {
-        step: "Transport",
-        detail:
-          "Third-party transport is sold both per seat and per vehicle across routes such as Jeddah–Makkah, Makkah–Madinah and Ziyarat.",
-      },
-      {
-        step: "Payments",
-        detail:
-          "Agents pay in USD by card through Stripe or from a prepaid wallet balance.",
-      },
-      {
-        step: "Delivery plan",
-        detail:
-          "Scoped as 12 modules across 5 milestones over roughly 16 weeks, fixed price and paid by milestone.",
-      },
-    ],
-    highlights: [
-      {
-        title: "Two ways to pay, one ledger",
-        body: "Card payments and prepaid wallet spend have to reconcile to the same booking record, so the wallet is modelled as a ledger rather than a balance field.",
-      },
-      {
-        title: "Seat and vehicle pricing",
-        body: "The same route can be sold as a single seat or a whole vehicle, which shapes the inventory model from day one.",
-      },
-      {
-        title: "Scope before code",
-        body: "The full module and milestone breakdown was agreed up front so the client knows the total and the order of delivery.",
-      },
-    ],
-    facts: [
-      { value: "12", label: "modules" },
-      { value: "5", label: "milestones" },
-      { value: "~16", label: "weeks planned" },
-    ],
-    stack: ["Stripe", "Prepaid wallet ledger", "Agent accounts", "Inventory management"],
-    note: "Proposal stage. Client details withheld.",
-  },
-  {
-    slug: "ai-pr-reviewer",
-    title: "AI Pull Request Reviewer",
-    tagline:
-      "An AI reviewer that plugs into Azure DevOps repositories and CI/CD pipelines.",
-    status: { label: "In design", tone: "progress" },
-    categories: ["AI & Agents"],
-    links: {},
-    problem:
-      "Review queues slow teams down, and the first pass on most pull requests is mechanical. This build puts an AI reviewer inside the Azure DevOps flow a team already uses, instead of asking them to adopt another tool.",
-    architecture: [
-      {
-        step: "Integrate",
-        detail:
-          "Hooks into existing Azure DevOps repositories and pipelines, so a review is part of the pull request rather than a separate step.",
-      },
-      {
-        step: "Review",
-        detail:
-          "A Node.js and TypeScript service reads the change and returns review feedback on the pull request.",
-      },
-      {
-        step: "Harden",
-        detail:
-          "Starts as an MVP and evolves toward a production-grade service.",
-      },
-    ],
-    highlights: [
-      {
-        title: "Meets the team where it works",
-        body: "Built around Azure DevOps because that is the environment our team knows from day-to-day engineering.",
-      },
-      {
-        title: "MVP first",
-        body: "The first version proves the review loop end to end before any investment in scale.",
-      },
-    ],
-    facts: [],
-    stack: ["Node.js", "TypeScript", "Azure DevOps", "LLM review"],
-    note: "In design. Not yet shipped.",
   },
 ];

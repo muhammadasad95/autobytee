@@ -45,7 +45,7 @@ export function Reveal({
   children,
 }: {
   as?: ElementType;
-  from?: "up" | "left" | "right" | "scale";
+  from?: "up" | "left" | "right";
   index?: number;
   className?: string;
   style?: CSSProperties;
