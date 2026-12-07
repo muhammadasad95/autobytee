@@ -28,7 +28,7 @@ export default function Privacy() {
           <strong>What you send us.</strong> When you use the scope request form we receive your name, email address, company (if you give it), the kind of work you need, your budget range and timeline (if you choose them) and the description you write.
         </li>
         <li>
-          <strong>Messages.</strong> If you contact us on WhatsApp or by email, we receive your number or address and whatever you write.
+          <strong>Messages.</strong> If you email us or book a call, we receive your name, email address and whatever you write.
         </li>
         <li>
           <strong>Technical data.</strong> Our hosting provider processes basic request data, such as your IP address and browser type, to deliver the site and protect it from abuse.
@@ -54,7 +54,7 @@ export default function Privacy() {
       <ul>
         <li>Cloudflare, which hosts the website and runs the form handler.</li>
         <li>Resend, which delivers scope requests to our inbox.</li>
-        <li>Our email provider, and WhatsApp if you choose to message us there.</li>
+        <li>Our email provider, and Calendly if you book a call.</li>
       </ul>
       <p>These providers may process information in countries other than your own.</p>
 
@@ -81,7 +81,7 @@ export default function Privacy() {
 
       <h2>Contact</h2>
       <p>
-        Questions about this policy: <a href={`mailto:${site.email}`}>{site.email}</a> or WhatsApp {site.whatsapp.display}.
+        Questions about this policy: <a href={`mailto:${site.email}`}>{site.email}</a>.
       </p>
     </LegalPage>
   );

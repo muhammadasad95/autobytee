@@ -101,7 +101,7 @@ export async function onRequestPost({ request, env }) {
   }
 
   if (!env.RESEND_API_KEY) {
-    return reply(503, { ok: false, error: "not_configured" }, "The form is not switched on yet. Please message us on WhatsApp.");
+    return reply(503, { ok: false, error: "not_configured" }, "The form is not switched on yet. Please email us or book a call.");
   }
 
   const rows = [
@@ -138,7 +138,7 @@ export async function onRequestPost({ request, env }) {
 
   if (!sent || !sent.ok) {
     console.error("scope: email provider refused the message", sent ? sent.status : "network error");
-    return reply(502, { ok: false, error: "send_failed" }, "We could not send your request. Please message us on WhatsApp.");
+    return reply(502, { ok: false, error: "send_failed" }, "We could not send your request. Please email us or book a call.");
   }
 
   return reply(200, { ok: true }, "We will reply by email with a plan, a timeline and a fixed price.");

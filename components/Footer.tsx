@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { cta, iam, isSet, nav, services, site, whatsappUrl } from "@/data/site";
+import { booking, cta, iam, isSet, nav, services, site } from "@/data/site";
 import { ArrowUpRight, Container, Wordmark } from "./ui";
 
 export function Footer() {
@@ -78,8 +78,8 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a href={whatsappUrl()} target="_blank" rel="noreferrer" className={`inline-flex items-center gap-1.5 ${link}`}>
-                  WhatsApp {site.whatsapp.display}
+                <a href={booking.url} target="_blank" rel="noreferrer" className={`inline-flex items-center gap-1.5 ${link}`}>
+                  {booking.label}
                   <ArrowUpRight className="h-3 w-3" />
                 </a>
               </li>

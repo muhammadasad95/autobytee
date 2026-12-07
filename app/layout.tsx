@@ -4,7 +4,6 @@ import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { ReturnScroll } from "@/components/ReturnScroll";
 import { SmoothScroll } from "@/components/SmoothScroll";
-import { WhatsAppFab } from "@/components/WhatsAppFab";
 import { site } from "@/data/site";
 import "./globals.css";
 
@@ -96,7 +95,6 @@ const jsonLd = {
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "sales",
-        telephone: `+${site.whatsapp.number}`,
         email: site.email,
       },
       knowsAbout: [
@@ -144,7 +142,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Navbar />
         <main id="main">{children}</main>
         <Footer />
-        <WhatsAppFab />
         <SmoothScroll />
         <ReturnScroll />
       </body>

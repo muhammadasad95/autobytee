@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { scopeForm, site, whatsappUrl, type IconName } from "@/data/site";
-import { Alert, ArrowRight, Chat, Check, Glyph } from "./ui";
+import { booking, scopeForm, site, type IconName } from "@/data/site";
+import { Alert, ArrowRight, Calendar, Check, Glyph } from "./ui";
 
 /**
  * The scope request form. It posts JSON to /api/scope (functions/api/scope.js,
@@ -10,7 +10,7 @@ import { Alert, ArrowRight, Chat, Check, Glyph } from "./ui";
  *
  *  - Errors appear when a field is left, or on submit, never while typing.
  *    On a failed submit, focus moves to the first field that needs fixing.
- *  - If sending fails, the same details can be sent on WhatsApp in one tap,
+ *  - If sending fails, the same details can be emailed in one tap,
  *    so a request is never lost.
  *  - Without JavaScript the form still posts to the same address.
  */
@@ -106,7 +106,7 @@ export function ScopeForm() {
       elapsed: Date.now() - opened.current,
     };
 
-    // Kept ready in case sending fails: the same request as a WhatsApp message.
+    // Kept ready in case sending fails: the same request as an email.
     setFallback(
       [
         `Scope request from ${payload.name}${payload.company ? ` (${payload.company})` : ""}`,
@@ -165,9 +165,9 @@ export function ScopeForm() {
         </ol>
 
         <div className="mt-9 flex flex-wrap gap-3">
-          <a href={whatsappUrl()} target="_blank" rel="noreferrer" className="btn btn-wa">
-            <Chat />
-            Talk sooner on WhatsApp
+          <a href={booking.url} target="_blank" rel="noreferrer" className="btn btn-ghost">
+            <Calendar />
+            {booking.label}
           </a>
           <button
             type="button"
@@ -331,12 +331,17 @@ export function ScopeForm() {
             We could not send your request just now.
           </p>
           <p className="mt-2 text-soft">
-            Nothing you typed is lost. Send the same details on WhatsApp, or try again. You can also write to {site.email}.
+            Nothing you typed is lost. Email the same details to {site.email}, try again, or book a call.
           </p>
-          <a href={whatsappUrl(fallback)} target="_blank" rel="noreferrer" className="btn btn-sm btn-wa mt-4">
-            <Chat />
-            Send it on WhatsApp
-          </a>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <a href={`mailto:${site.email}?subject=${encodeURIComponent("Scope request")}&body=${encodeURIComponent(fallback)}`} className="btn btn-sm btn-ghost">
+              Email it to us
+            </a>
+            <a href={booking.url} target="_blank" rel="noreferrer" className="btn btn-sm btn-ghost">
+              <Calendar />
+              {booking.short}
+            </a>
+          </div>
         </div>
       )}
 

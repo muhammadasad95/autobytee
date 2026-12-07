@@ -1,6 +1,6 @@
-import { cta, faqs, whatsappUrl } from "@/data/site";
+import { booking, cta, faqs } from "@/data/site";
 import { Reveal } from "./Reveal";
-import { Chat, Heading, Plus, Section } from "./ui";
+import { Calendar, Heading, Plus, Section } from "./ui";
 
 export function Faq() {
   return (
@@ -18,9 +18,9 @@ export function Faq() {
             <a href={cta.href} className="btn btn-primary">
               {cta.label}
             </a>
-            <a href={whatsappUrl()} target="_blank" rel="noreferrer" className="btn btn-wa">
-              <Chat />
-              WhatsApp
+            <a href={booking.url} target="_blank" rel="noreferrer" className="btn btn-ghost">
+              <Calendar />
+              {booking.label}
             </a>
           </div>
         </Reveal>

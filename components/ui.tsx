@@ -175,7 +175,15 @@ export const Alert = ({ className }: IconProps) => (
   </Svg>
 );
 
-/** A plain speech bubble, used for the WhatsApp buttons. */
+/** A calendar, used for the booking buttons. */
+export const Calendar = ({ className }: IconProps) => (
+  <Svg className={className ?? "h-[1.05rem] w-[1.05rem]"}>
+    <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
+    <path d="M3.5 10h17M8 3v4M16 3v4" />
+  </Svg>
+);
+
+/** A plain speech bubble. */
 export const Chat = ({ className }: IconProps) => (
   <Svg className={className ?? "h-[1.1rem] w-[1.1rem]"}>
     <path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5Z" />

@@ -8,28 +8,23 @@ export const site = {
   email: "contact@autobytee.com",
   url: "https://autobytee.com",
   country: "Pakistan",
-  whatsapp: {
-    /** Digits only, with country code, for wa.me links. */
-    number: "923122121257",
-    display: "+92 312 2121257",
-    greeting: "Hi Autobytee, I'd like to talk about a project.",
-  },
   links: {
     linkedin: "[PLACEHOLDER_LINKEDIN_URL]",
     instagram: "[PLACEHOLDER_INSTAGRAM_URL]",
     github: "[PLACEHOLDER_GITHUB_URL]",
   },
-  /** Calendly page (e.g. https://calendly.com/autobytee/30min). Booking buttons stay hidden until it is set. */
-  calendly: "[PLACEHOLDER_CALENDLY_URL]",
   copyrightYear: 2026,
   availability: "Taking on new projects",
 };
 
 export const isSet = (value?: string): value is string => !!value && !value.startsWith("[PLACEHOLDER");
 
-/** Opens a WhatsApp chat with us, with `text` already typed. */
-export const whatsappUrl = (text: string = site.whatsapp.greeting) =>
-  `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(text)}`;
+/** The second button everywhere: a 30-minute call booked on Calendly. */
+export const booking = {
+  url: "https://calendly.com/mohammadasad455/30min",
+  label: "Book a discovery call",
+  short: "Book a call",
+};
 
 /** The main button, used everywhere. It always leads to the scope request form. */
 export const cta = { label: "Request a scope & quote", short: "Get a quote", href: "/#contact" };
@@ -350,7 +345,7 @@ export const faqs = [
   },
   {
     q: "How do we start?",
-    a: "Fill in the scope request form or message us on WhatsApp with a short description of what you need. We reply with a clear plan, a timeline and a fixed price.",
+    a: "Fill in the scope request form or book a 30-minute discovery call. We reply with a clear plan, a timeline and a fixed price.",
   },
   {
     q: "What identity and access work do you take on?",
@@ -380,7 +375,7 @@ export const faqs = [
 
 /** What happens after someone gets in touch, shown beside the form. */
 export const nextSteps = [
-  "Send the form, or message us on WhatsApp.",
+  "Send the form, or book a 30-minute discovery call.",
   "We reply with a plan, a timeline and a fixed price.",
   "You decide. Nothing is owed until you approve a scope.",
 ];

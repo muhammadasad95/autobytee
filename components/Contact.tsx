@@ -1,8 +1,8 @@
-import { assurances, isSet, nextSteps, site, whatsappUrl } from "@/data/site";
+import { assurances, booking, nextSteps, site } from "@/data/site";
 import { CopyEmailButton } from "./CopyEmailButton";
 import { Reveal } from "./Reveal";
 import { ScopeForm } from "./ScopeForm";
-import { Assurances, Chat, Container } from "./ui";
+import { Assurances, Calendar, Container } from "./ui";
 
 export function Contact() {
   return (
@@ -31,15 +31,9 @@ export function Contact() {
             </ol>
 
             <div className="mt-9 flex flex-wrap gap-3">
-              {isSet(site.calendly) && (
-                <a href={site.calendly} target="_blank" rel="noreferrer" className="btn btn-primary">
-                  Book a 30-minute call
-                  <span className="sr-only">(opens Calendly in a new tab)</span>
-                </a>
-              )}
-              <a href={whatsappUrl()} target="_blank" rel="noreferrer" className="btn btn-wa">
-                <Chat />
-                WhatsApp {site.whatsapp.display}
+              <a href={booking.url} target="_blank" rel="noreferrer" className="btn btn-ghost">
+                <Calendar />
+                {booking.label}
               </a>
               <CopyEmailButton email={site.email} />
             </div>

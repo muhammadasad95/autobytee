@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { cta, nav, site, whatsappUrl } from "@/data/site";
-import { Chat, Close, Menu, Wordmark } from "./ui";
+import { booking, cta, nav, site } from "@/data/site";
+import { Calendar, Close, Menu, Wordmark } from "./ui";
 
 /**
  * Floating header. The bar tightens once the page has scrolled, the link of
@@ -60,9 +60,9 @@ export function Navbar() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
-          <a href={whatsappUrl()} target="_blank" rel="noreferrer" className="btn btn-sm btn-wa hidden md:inline-flex">
-            <Chat />
-            WhatsApp
+          <a href={booking.url} target="_blank" rel="noreferrer" className="btn btn-sm btn-ghost hidden md:inline-flex">
+            <Calendar />
+            {booking.short}
           </a>
           <a href={cta.href} className="btn btn-sm btn-primary">
             <span className="hidden sm:inline">{cta.label}</span>
@@ -103,9 +103,9 @@ export function Navbar() {
           <a href={cta.href} onClick={close} className="btn btn-primary">
             {cta.label}
           </a>
-          <a href={whatsappUrl()} target="_blank" rel="noreferrer" className="btn btn-wa">
-            <Chat />
-            Chat on WhatsApp
+          <a href={booking.url} target="_blank" rel="noreferrer" className="btn btn-ghost">
+            <Calendar />
+            {booking.label}
           </a>
         </div>
       </dialog>

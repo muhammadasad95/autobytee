@@ -3,9 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProjectGallery } from "@/components/ProjectVisual";
 import { BackToWork } from "@/components/ReturnScroll";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Chat, Container } from "@/components/ui";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Calendar, Container } from "@/components/ui";
 import { projects } from "@/data/projects";
-import { cta, iam, whatsappUrl } from "@/data/site";
+import { booking, cta, iam } from "@/data/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -170,9 +170,9 @@ export default async function CaseStudy({ params }: Props) {
                 <a href={cta.href} className="btn btn-primary">
                   {cta.label}
                 </a>
-                <a href={whatsappUrl()} target="_blank" rel="noreferrer" className="btn btn-wa">
-                  <Chat />
-                  Chat on WhatsApp
+                <a href={booking.url} target="_blank" rel="noreferrer" className="btn btn-ghost">
+                  <Calendar />
+                  {booking.label}
                 </a>
               </div>
             </div>

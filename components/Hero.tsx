@@ -1,7 +1,7 @@
-import { assurances, cta, hero, site, whatsappUrl } from "@/data/site";
+import { assurances, booking, cta, hero, site } from "@/data/site";
 import { FingerprintField } from "./FingerprintField";
 import { HeroStage } from "./HeroStage";
-import { Assurances, Chat, Container } from "./ui";
+import { Assurances, Calendar, Container } from "./ui";
 
 export function Hero() {
   return (
@@ -36,9 +36,9 @@ export function Hero() {
               <a href={cta.href} className="btn btn-primary">
                 {cta.label}
               </a>
-              <a href={whatsappUrl()} target="_blank" rel="noreferrer" className="btn btn-wa">
-                <Chat />
-                Chat on WhatsApp
+<a href={booking.url} target="_blank" rel="noreferrer" className="btn btn-ghost">
+                <Calendar />
+                {booking.label}
               </a>
             </div>
 
