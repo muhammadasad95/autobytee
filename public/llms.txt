@@ -1,0 +1,30 @@
+# Autobytee
+
+> Autobytee is a three-partner software and AI studio with identity and access management (IAM) at its core: Keycloak, single sign-on, AI agents, workflow automation, web and mobile apps, SaaS and B2B portals, business websites and enterprise systems. Remote team, working with clients worldwide. Fixed scope, billed by milestone, and the client owns the code.
+
+Key facts: the partners run an identity platform with millions of users and more than 1 million logins a day, serving a company in 150 countries. Around 300 websites built. Own products: Cyrren PSX, Sara (AI agents) and Smart School. Contact: contact@autobytee.com. Book a call: https://calendly.com/mohammadasad455/30min
+
+## Services
+
+- [All services](https://autobytee.com/services): overview of everything Autobytee builds
+- [Identity and access management](https://autobytee.com/services/identity-access-management)
+- [Keycloak consulting](https://autobytee.com/services/keycloak-consulting)
+- [AI agents](https://autobytee.com/services/ai-agents)
+- [Workflow automation](https://autobytee.com/services/workflow-automation)
+- [Web and mobile apps](https://autobytee.com/services/web-mobile-apps)
+- [SaaS and B2B portals](https://autobytee.com/services/saas-b2b-portals)
+- [Business websites](https://autobytee.com/services/business-websites)
+- [Enterprise systems](https://autobytee.com/services/enterprise-systems)
+
+## Guides
+
+- [Keycloak Organizations vs realms for multi-tenant B2B SaaS](https://autobytee.com/blog/keycloak-organizations-vs-realms)
+- [How to migrate from Auth0 to Keycloak without password resets](https://autobytee.com/blog/migrate-auth0-to-keycloak)
+- [SSO for B2B SaaS: SAML, OIDC and SCIM](https://autobytee.com/blog/sso-for-b2b-saas)
+- [Keycloak performance at scale: sizing, caches and the database](https://autobytee.com/blog/keycloak-performance-at-scale)
+- [AI agent vs chatbot: what is the difference](https://autobytee.com/blog/ai-agent-vs-chatbot)
+
+## Company
+
+- [About Autobytee](https://autobytee.com/about)
+- [Case studies](https://autobytee.com/work/enterprise-iam)

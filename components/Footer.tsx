@@ -58,6 +58,16 @@ export function Footer() {
                 </li>
               ))}
               <li>
+                <Link href="/about" className={link}>
+                  About Autobytee
+                </Link>
+              </li>
+              <li>
+                <Link href="/blog" className={link}>
+                  Guides
+                </Link>
+              </li>
+              <li>
                 <Link href="/privacy" className={link}>
                   Privacy Policy
                 </Link>
