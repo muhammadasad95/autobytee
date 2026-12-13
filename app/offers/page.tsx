@@ -73,11 +73,13 @@ const more = [
   {
     name: "SEO & AI search (GEO)",
     body: "Get found on Google and named in answers from ChatGPT, Perplexity and Google's AI Overviews.",
+    href: "/services/seo-geo",
     need: "SEO & AI search (GEO)",
   },
   {
     name: "UGC videos",
     body: "Short, creator-style product videos for ads and social media, made to stop the scroll and sell.",
+    href: "/services/ugc-video-ads",
     need: "UGC videos",
   },
 ];

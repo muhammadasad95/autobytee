@@ -1,6 +1,6 @@
 # Autobytee
 
-> Autobytee is a three-partner, AI-first software studio. It builds custom AI agents for chat and voice, workflow automation, web and mobile apps, SaaS and B2B portals, business websites and enterprise systems, with identity and access management (Keycloak, single sign-on) as its security practice. Remote team, working with clients worldwide. Fixed scope, billed by milestone, and the client owns the code.
+> Autobytee is a three-partner, AI-first software studio. It builds custom AI agents for chat and voice, workflow automation, web and mobile apps, SaaS and B2B portals, business websites and online stores, SEO and AI search (GEO), UGC video ads and enterprise systems, with identity and access management (Keycloak, single sign-on) as its security practice. Remote team, working with clients worldwide. Fixed scope, billed by milestone, and the client owns the code.
 
 Key facts: the partners run an identity platform with millions of users and more than 1 million logins a day, serving a company in 150 countries. Around 300 websites built. Own products: Cyrren PSX, Sara (AI agents) and Smart School. Contact: contact@autobytee.com. Book a call: https://calendly.com/autobytee/30min
 
@@ -15,6 +15,8 @@ Key facts: the partners run an identity platform with millions of users and more
 - [SaaS and B2B portals](https://autobytee.com/services/saas-b2b-portals)
 - [Business websites](https://autobytee.com/services/business-websites)
 - [Enterprise systems](https://autobytee.com/services/enterprise-systems)
+- [UGC video ads](https://autobytee.com/services/ugc-video-ads)
+- [SEO and AI search (GEO)](https://autobytee.com/services/seo-geo)
 
 ## Guides
 

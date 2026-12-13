@@ -170,6 +170,39 @@ export default async function ServicePageView({ params }: Props) {
         </Container>
       </section>
 
+      {page.samples && page.samples.length > 0 && (
+        <section className="border-t border-line py-14 md:py-20">
+          <Container>
+            <h2 className="display text-[clamp(1.8rem,3.4vw,2.6rem)]">
+              Sample <em>videos</em>
+            </h2>
+            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-soft">
+              Ads we made for our own products. Tap to play.
+            </p>
+            <ul className="mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {page.samples.map((v) => (
+                <li key={v.src} className="card overflow-hidden">
+                  <video
+                    src={v.src}
+                    poster={v.poster}
+                    controls
+                    muted
+                    playsInline
+                    preload="none"
+                    className="block aspect-[9/16] w-full bg-black object-cover"
+                    aria-label={`${v.title}: ${v.caption}`}
+                  />
+                  <div className="p-6">
+                    <h3 className="display text-xl">{v.title}</h3>
+                    <p className="mt-2 leading-relaxed text-soft">{v.caption}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </section>
+      )}
+
       <section className="border-t border-line py-14 md:py-20">
         <Container>
           <h2 className="display text-[clamp(1.8rem,3.4vw,2.6rem)]">

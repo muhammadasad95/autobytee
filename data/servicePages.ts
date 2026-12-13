@@ -35,6 +35,8 @@ export type ServicePage = {
   stack: string[];
   /** Case-study slugs from data/projects.ts. */
   work: string[];
+  /** Optional sample videos shown on the page (vertical 9:16). */
+  samples?: { src: string; poster: string; title: string; caption: string }[];
   faqs: { q: string; a: string }[];
 };
 
@@ -432,6 +434,109 @@ export const servicePages: ServicePage[] = [
       {
         q: "Where will the system run?",
         a: "On your cloud or servers. The code lives in your repository and there is no licence fee to us.",
+      },
+    ],
+  },
+  {
+    slug: "ugc-video-ads",
+    name: "UGC Video Ads",
+    icon: "spark",
+    metaTitle: "UGC Video Ads for TikTok, Reels & Shorts",
+    metaDescription:
+      "Short UGC-style video ads for TikTok, Instagram Reels and YouTube Shorts: hooks, scripts, captions and edits built to stop the scroll and sell.",
+    h1: "UGC video ads,",
+    accent: "made to stop the scroll.",
+    intro:
+      "We script, produce and edit short vertical video ads in the style people actually watch on TikTok, Instagram Reels and YouTube Shorts: a strong hook in the first two seconds, a clear demo, and one call to action.",
+    detail:
+      "Every video is captioned for sound-off viewing and delivered in the sizes each platform needs, with hook variations so you can test what works. The samples below are ads we made for our own products.",
+    need: "UGC videos",
+    ctaLabel: "Request a video quote",
+    deliverables: [
+      { title: "Hooks and scripts", body: "Opening lines written for the first two seconds, then a script built around one problem and one result." },
+      { title: "Creator-led or faceless", body: "Videos with a person on camera, or screen-led product demos when your product is the star." },
+      { title: "Product demo footage", body: "Your app, site or product shown doing the job, with the key moment highlighted." },
+      { title: "Captions for sound-off", body: "Burnt-in captions sized for phones, because most feeds play muted." },
+      { title: "Every format", body: "9:16 for Reels, TikTok and Shorts, plus 4:5 and 1:1 cuts for feeds and ads." },
+      { title: "Variations to test", body: "Several hooks and endings per video, so your ads can find the version that converts." },
+    ],
+    fits: [
+      { title: "SaaS and apps", body: "Show the product solving a real problem in fifteen seconds, without a long demo." },
+      { title: "Online stores", body: "Product videos for ads and product pages that show the item in use." },
+      { title: "Local businesses", body: "Clinics, schools and agencies that want to explain what they do in one short video." },
+    ],
+    stack: ["9:16 vertical video", "TikTok", "Instagram Reels", "YouTube Shorts", "Meta ads", "Burnt-in captions"],
+    work: ["ai-chatbot", "school-management-system", "cyrren-psx"],
+    samples: [
+      { src: "/work/ugc/sara.mp4", poster: "/work/ugc/sara.webp", title: "Sara, AI front desk", caption: "A late-night patient message answered and booked." },
+      { src: "/work/ugc/school.mp4", poster: "/work/ugc/school.webp", title: "Smart School fees", caption: "Billing a whole campus in one click." },
+      { src: "/work/ugc/cyrren.mp4", poster: "/work/ugc/cyrren.webp", title: "Cyrren PSX", caption: "Every chart checked after the close." },
+    ],
+    faqs: [
+      {
+        q: "What is a UGC video ad?",
+        a: "A short, vertical video in the style of content people post themselves, rather than a polished commercial. It usually starts with a hook, shows the product in use and ends with one clear action.",
+      },
+      {
+        q: "Are UGC ads presented as real customer reviews?",
+        a: "No. Our ads are scripted and paid for, and we never present them as unpaid reviews. Creators speak as themselves, and platform rules on paid partnerships are followed.",
+      },
+      {
+        q: "What do you need from us?",
+        a: "Access to your product or a sample, your offer, and who you sell to. We write the hooks and scripts and send them to you for approval before production.",
+      },
+      {
+        q: "Do you run the ad campaigns too?",
+        a: "We deliver finished files ready to upload. Running and optimising campaigns can be scoped separately.",
+      },
+    ],
+  },
+  {
+    slug: "seo-geo",
+    name: "SEO & AI Search (GEO)",
+    icon: "globe",
+    metaTitle: "SEO & GEO: Rank on Google and in AI Answers",
+    metaDescription:
+      "Technical SEO and generative engine optimisation (GEO), so your business is found on Google and named in answers from ChatGPT, Perplexity and AI Overviews.",
+    h1: "SEO and AI search optimisation,",
+    accent: "so buyers find you first.",
+    intro:
+      "Buyers now search in two places: Google, and AI assistants such as ChatGPT, Perplexity and Google's AI Overviews. We make your site easy for both to read, trust and recommend.",
+    detail:
+      "SEO covers the technical health, structure and content that search engines rank. GEO (generative engine optimisation) covers what AI assistants need to quote you: clear facts, answer-ready pages and access for their crawlers. We use the same methods on our own site.",
+    need: "SEO & AI search (GEO)",
+    ctaLabel: "Request an SEO & GEO review",
+    deliverables: [
+      { title: "Technical SEO audit and fixes", body: "Crawling, indexing, speed, mobile, redirects and broken pages found and fixed." },
+      { title: "Page structure and metadata", body: "Titles, descriptions and headings written around what your buyers search for." },
+      { title: "Structured data", body: "Schema.org markup for your business, services, products and FAQs, so search engines understand each page." },
+      { title: "Content around buyer questions", body: "Service pages and guides that answer the questions people ask before they buy." },
+      { title: "AI search readiness (GEO)", body: "An llms.txt file, crawler rules for AI assistants, and clear facts about your business they can quote." },
+      { title: "Search Console and reporting", body: "Google Search Console set up and a plain monthly report on rankings, clicks and enquiries." },
+    ],
+    fits: [
+      { title: "B2B and SaaS companies", body: "Rank for the problems your product solves and get named when buyers ask an AI assistant for options." },
+      { title: "Clinics, schools and local businesses", body: "Show up for searches in your area, with the details people check before they call." },
+      { title: "Online stores", body: "Product and category pages that search engines can read, rank and show with prices and reviews." },
+    ],
+    stack: ["Google Search Console", "Schema.org structured data", "llms.txt", "Core Web Vitals", "Sitemaps", "Next.js"],
+    work: ["business-websites"],
+    faqs: [
+      {
+        q: "What is GEO?",
+        a: "Generative engine optimisation: making your business easy for AI assistants such as ChatGPT, Perplexity and Google's AI Overviews to find, understand and recommend in their answers.",
+      },
+      {
+        q: "Can you guarantee first place on Google?",
+        a: "No one can honestly guarantee a ranking. We fix what holds your site back, build pages around what buyers search for, and report on the results every month.",
+      },
+      {
+        q: "How long does SEO take to show results?",
+        a: "Technical fixes can show within weeks. Rankings for competitive searches usually take several months of steady work.",
+      },
+      {
+        q: "Do you work on sites you did not build?",
+        a: "Yes. We start with an audit of your existing site and fix it in place, without a rebuild unless it is needed.",
       },
     ],
   },
