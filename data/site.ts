@@ -21,7 +21,7 @@ export const isSet = (value?: string): value is string => !!value && !value.star
 
 /** The second button everywhere: a 30-minute call booked on Calendly. */
 export const booking = {
-  url: "https://calendly.com/mohammadasad455/30min",
+  url: "https://calendly.com/autobytee/30min",
   label: "Book a discovery call",
   short: "Book a call",
 };
