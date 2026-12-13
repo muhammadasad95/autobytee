@@ -48,7 +48,7 @@ const mono = localFont({
 
 const title = `${site.name} | IAM, AI Agents & Custom Software Studio`;
 const description =
-  "Autobytee is a software and AI studio with identity and access management at its core. We build Keycloak and SSO platforms, AI agents, portals, apps and SaaS on a fixed scope, billed by milestone. You own the code.";
+  "Software and AI studio with identity at its core: Keycloak and SSO, AI agents, portals, apps and SaaS. Fixed scope, billed by milestone, and you own the code.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

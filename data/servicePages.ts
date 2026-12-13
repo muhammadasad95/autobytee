@@ -1,0 +1,443 @@
+/**
+ * One page per service, at /services/<slug>. Each page targets the words a
+ * buyer types into Google for that service: `metaTitle` and `metaDescription`
+ * are what shows in the search result, `h1` and `intro` are the first thing on
+ * the page. Keep every claim backed by a case study or by data/site.ts.
+ *
+ * The pages, the /services index, the sitemap, the footer and the service
+ * cards on the home page are all generated from this list.
+ */
+import type { IconName } from "./site";
+
+export type ServicePage = {
+  slug: string;
+  /** Short name, used in links, the footer and breadcrumbs. */
+  name: string;
+  icon: IconName;
+  /** Search result title. Under 60 characters; " | Autobytee" is added after it. */
+  metaTitle: string;
+  /** Search result description. Under 160 characters. */
+  metaDescription: string;
+  h1: string;
+  /** The italic close of the heading. */
+  accent: string;
+  intro: string;
+  /** Second paragraph under the heading. */
+  detail: string;
+  /** Ticked in the scope form when someone arrives from this page. */
+  need: string;
+  ctaLabel: string;
+  deliverables: { title: string; body: string }[];
+  /** Who usually asks for this and why. */
+  fits: { title: string; body: string }[];
+  /** Optional proof line with a figure. */
+  proof?: { figure: string; label: string; line: string };
+  stack: string[];
+  /** Case-study slugs from data/projects.ts. */
+  work: string[];
+  faqs: { q: string; a: string }[];
+};
+
+export const servicePages: ServicePage[] = [
+  {
+    slug: "identity-access-management",
+    name: "Identity & Access Management",
+    icon: "shield",
+    metaTitle: "Identity & Access Management (IAM) Services",
+    metaDescription:
+      "IAM consulting and engineering: single sign-on, multi-tenant SaaS identity, RBAC and ABAC, MFA and passkeys, from a team that runs 1M+ logins a day.",
+    h1: "Identity and access management services,",
+    accent: "from a team that runs it in production.",
+    intro:
+      "We design, build and integrate identity platforms for SaaS products and enterprises: single sign-on, multi-tenant isolation, fine-grained permissions and the audit trail behind them.",
+    detail:
+      "Identity is the part of a product that is hardest to change later and most expensive to get wrong. We decide who can sign in, what each role can see and do, and how every change is recorded at the start, then build it so it holds up under real load. You can bring us in for a new identity layer, or to fix and extend the one you already have.",
+    need: "Identity & access",
+    ctaLabel: "Book an IAM review",
+    deliverables: [
+      { title: "Single sign-on and federation", body: "OAuth2, OpenID Connect (including PKCE), SAML 2.0 and social logins such as Google, Microsoft and GitHub." },
+      { title: "Multi-tenant SaaS identity", body: "Tenant isolation, self-service organisation onboarding, domain verification, bring-your-own identity provider and secure cross-tenant access." },
+      { title: "Authorization", body: "Role-based (RBAC), attribute-based (ABAC), relationship-based (ReBAC) and policy-based access, with approval workflows." },
+      { title: "Enterprise directory integration", body: "Microsoft Entra ID, Okta, Auth0, LDAP and Active Directory federation, plus SCIM provisioning and deprovisioning." },
+      { title: "Strong authentication", body: "MFA and one-time codes, passkeys (WebAuthn) and conditional access." },
+      { title: "Machine-to-machine identity", body: "Client-credentials access for partner and internal systems that call your APIs." },
+      { title: "Governance and audit", body: "Access reviews, segregation of duties, audit logging and just-in-time admin access." },
+      { title: "Auth security", body: "Rate limiting, abuse and account-takeover protection, threat modelling and security design reviews." },
+    ],
+    fits: [
+      { title: "B2B SaaS selling to larger customers", body: "Enterprise buyers ask for SSO with their own identity provider, SCIM and audit logs before they sign. We add them without rebuilding your product." },
+      { title: "Companies with many applications", body: "One account and one sign-in across every internal, customer and partner application, instead of a separate login in each." },
+      { title: "Teams that have outgrown their first auth setup", body: "Roles hard-coded in the app, no tenant isolation or a login that breaks under load. We plan the move and migrate users without forcing password resets where the old system allows it." },
+    ],
+    proof: {
+      figure: "1M+",
+      label: "logins a day on one identity platform",
+      line: "Our team designed and runs an enterprise multi-tenant IAM platform with millions of users across 15 applications, for a company that operates in 150 countries.",
+    },
+    stack: ["Keycloak", "OpenID Connect", "SAML 2.0", "OAuth2", "Microsoft Entra ID", "Okta", "Auth0", "LDAP", "SCIM", "WebAuthn"],
+    work: ["enterprise-iam", "school-management-system"],
+    faqs: [
+      {
+        q: "What does an IAM review include?",
+        a: "We look at how users sign in, how roles and permissions are modelled, how tenants are kept apart and how access is logged. You get a written list of risks and fixes, in order of impact, and a fixed price for any work you want us to do.",
+      },
+      {
+        q: "Can you add SSO to an existing SaaS product?",
+        a: "Yes. We add OpenID Connect and SAML 2.0 sign-in so each customer organisation can use its own identity provider, such as Microsoft Entra ID or Okta, usually alongside the login your users already have.",
+      },
+      {
+        q: "Do you build on Keycloak or on a hosted service?",
+        a: "Keycloak is where we go deepest, and it suits teams that want to own their identity platform. We also integrate hosted providers such as Auth0, Okta and Microsoft Entra ID when they fit better.",
+      },
+      {
+        q: "How is an IAM project priced?",
+        a: "Fixed price, billed by milestone. Scope, milestones and price are written down before work starts, and you pay as working pieces are delivered.",
+      },
+    ],
+  },
+  {
+    slug: "keycloak-consulting",
+    name: "Keycloak Consulting",
+    icon: "key",
+    metaTitle: "Keycloak Consulting & Development Services",
+    metaDescription:
+      "Keycloak consultants for multi-tenant setup, custom SPIs, login themes, migrations, upgrades and high-volume tuning. 1M+ logins a day in production.",
+    h1: "Keycloak consulting and development,",
+    accent: "for platforms that cannot go down.",
+    intro:
+      "We design, build, extend and run Keycloak: multi-tenant realms and organisations, custom authentication flows and SPIs, branded login themes, upgrades and disaster recovery.",
+    detail:
+      "Our team designed and runs a multi-tenant Keycloak platform that handles more than a million logins a day for millions of users across 15 applications. We bring that experience to your setup, whether you are starting fresh, moving from another provider or trying to make an existing Keycloak faster, safer and easier to operate.",
+    need: "Identity & access",
+    ctaLabel: "Book a Keycloak review",
+    deliverables: [
+      { title: "Architecture and multi-tenancy", body: "Realm and organisation design for many customers and partners, tenant isolation, and bring-your-own identity provider per organisation." },
+      { title: "Custom authentication flows and SPIs", body: "Extensions in Java for steps Keycloak does not offer out of the box, such as custom checks, user lookups and token mappers." },
+      { title: "Branded login themes", body: "Sign-in, registration and account pages that match your product, in every language you support." },
+      { title: "Token customisation", body: "Claims, scopes and audiences shaped to what your applications and APIs actually need." },
+      { title: "Admin API automation", body: "Organisation onboarding, client setup and role changes done by code instead of by hand in the console." },
+      { title: "Migrations", body: "Moving users and applications to Keycloak from Auth0, Okta or a custom login, planned so sign-in keeps working during the move." },
+      { title: "Upgrades, backups and disaster recovery", body: "Version upgrades, clustering, database backups and a tested plan for getting sign-in back when something fails." },
+      { title: "Performance and security tuning", body: "Session and cache settings for high login volume, rate limiting and protection against brute-force and account-takeover attempts." },
+    ],
+    fits: [
+      { title: "Teams adopting Keycloak", body: "Get the realm, client and role design right before thousands of users depend on it." },
+      { title: "Teams already running Keycloak", body: "Fix slow logins, a painful upgrade, a missing feature that needs an SPI, or an admin process that is still manual." },
+      { title: "Teams leaving a hosted provider", body: "Cut per-user licence costs and own your identity platform, with a migration plan that does not lock users out." },
+    ],
+    proof: {
+      figure: "1M+",
+      label: "Keycloak logins a day on a platform we run",
+      line: "One sign-in for millions of users across 15 applications, for an enterprise IT company that operates in 150 countries.",
+    },
+    stack: ["Keycloak", "Custom SPIs", "OpenID Connect", "SAML 2.0", "OAuth2 client credentials", "RBAC", "SCIM", "PostgreSQL"],
+    work: ["enterprise-iam"],
+    faqs: [
+      {
+        q: "Can you help with an existing Keycloak setup?",
+        a: "Yes. We review the current realms, clients, flows and infrastructure, then fix what is causing problems, whether that is performance, an upgrade, missing features or manual admin work.",
+      },
+      {
+        q: "Can you migrate us from Auth0 or Okta to Keycloak?",
+        a: "Yes. We map your users, applications, roles and login rules to Keycloak, move them in stages and keep sign-in working during the move. Where the old provider allows it, users keep their passwords.",
+      },
+      {
+        q: "Do you write custom Keycloak extensions?",
+        a: "Yes. We build custom authenticators, user storage providers, event listeners and token mappers as SPIs, with tests, so they survive Keycloak upgrades.",
+      },
+      {
+        q: "Can Keycloak handle a large number of logins?",
+        a: "Yes, when it is set up for it. The platform we run handles more than a million logins a day. Caching, sessions, database and cluster settings all matter, and we tune them to your load.",
+      },
+    ],
+  },
+  {
+    slug: "ai-agents",
+    name: "Custom AI Agents",
+    icon: "chat",
+    metaTitle: "Custom AI Agent Development: Chat & Voice",
+    metaDescription:
+      "Custom multilingual AI agents for WhatsApp, websites and phone calls. They answer from approved facts, qualify leads, take bookings and hand over to your staff.",
+    h1: "Custom AI agents for chat and voice,",
+    accent: "on the channels your customers use.",
+    intro:
+      "We build multilingual chat and voice agents for WhatsApp, your website and the phone. They answer from facts you approve, in your customer's language, qualify leads, take bookings and hand over to a person when it matters.",
+    detail:
+      "An agent is only useful if customers can trust its answers. Ours answer from your own documents, price lists and rules, cite where an answer came from, and say so when they do not know. Staff get a dashboard to see conversations, take over and improve the answers over time.",
+    need: "AI agent",
+    ctaLabel: "Request an AI agent demo",
+    deliverables: [
+      { title: "WhatsApp agents", body: "An assistant on your business WhatsApp number that answers questions, books appointments and passes the conversation to staff." },
+      { title: "Website chat", body: "A chat assistant on your site that answers from your content and turns visitors into enquiries." },
+      { title: "Voice and video agents", body: "Real-time agents that talk with customers in the browser or on the phone, with natural turn-taking." },
+      { title: "Answers from approved facts", body: "Retrieval from your documents and data, with citations, so the agent does not make up prices, policies or promises." },
+      { title: "Multilingual by default", body: "The agent replies in the customer's language, without a separate build for each one." },
+      { title: "Staff dashboard and handover", body: "See every conversation, step in at any time and turn common questions into better answers." },
+    ],
+    fits: [
+      { title: "Clinics, schools and property agencies", body: "Answer fees, timings and availability questions day and night, and book visits without a receptionist on every message." },
+      { title: "Insurance and financial services", body: "Explain coverage, prepare quotes from your rate tables and check claim status, with every answer traceable to its source." },
+      { title: "Any team buried in repeat questions", body: "Let the agent handle the routine questions so staff spend their time on the ones that need a person." },
+    ],
+    stack: ["Workers AI", "GPT-4.1 mini", "LiveKit Agents", "Deepgram", "Cartesia", "WhatsApp webhooks", "Cloudflare D1", "Node.js", "TypeScript"],
+    work: ["ai-chatbot", "sara-ai-insurance-agent"],
+    faqs: [
+      {
+        q: "Will the AI agent make up answers?",
+        a: "It is built not to. It answers from the facts you approve, cites where each answer came from, and hands over to a person when it does not have an answer.",
+      },
+      {
+        q: "Which languages does the agent speak?",
+        a: "Our agents are multilingual and reply in the language the customer writes or speaks in.",
+      },
+      {
+        q: "Can the agent work on WhatsApp?",
+        a: "Yes. We connect it to your WhatsApp Business number, and it can also run on your website and handle voice calls.",
+      },
+      {
+        q: "Who owns the agent and the data?",
+        a: "You do. The code lives in your repository and it runs on your accounts, with conversations stored where you choose.",
+      },
+    ],
+  },
+  {
+    slug: "workflow-automation",
+    name: "Workflow Automation & Internal Tools",
+    icon: "automation",
+    metaTitle: "Workflow Automation & Internal Tools Development",
+    metaDescription:
+      "Business workflow automation and custom internal tools: approvals, reports, admin panels and LLM integrations wired into the systems you already use.",
+    h1: "Workflow automation and internal tools,",
+    accent: "so work runs without someone pushing it.",
+    intro:
+      "We build automations and internal tools wired into the systems you already use, so repetitive tasks, approvals and reports stop depending on one person's inbox.",
+    detail:
+      "Most teams lose hours a week copying data between tools, chasing approvals and building the same report by hand. We map how the work actually flows, automate the steps that do not need judgement, and give people a simple tool for the ones that do, with access rules and an audit trail from the start.",
+    need: "Automation or internal tool",
+    ctaLabel: "Request a scope & quote",
+    deliverables: [
+      { title: "Workflow automation", body: "Hand-offs, reminders and data entry between your tools, run automatically and logged." },
+      { title: "Approval flows", body: "Requests routed to the right person, with clear status and a record of who approved what." },
+      { title: "Admin panels and internal tools", body: "Simple screens for your team to manage records, customers and operations, with role-based access." },
+      { title: "LLM integrations", body: "AI steps inside a workflow, such as reading documents, sorting requests or drafting replies, with a person checking where it matters." },
+      { title: "Reporting", body: "Reports and dashboards built from your live data instead of spreadsheets assembled by hand." },
+      { title: "Integrations", body: "Connections between your CRM, accounting, email, forms and databases through their APIs." },
+    ],
+    fits: [
+      { title: "Operations teams", body: "Replace spreadsheets and email chains with one tool everyone works from." },
+      { title: "Growing businesses", body: "Keep processes working as headcount grows, without hiring for repetitive work." },
+      { title: "Teams with sensitive data", body: "Automate with access control and audit logs designed in, not added later." },
+    ],
+    stack: ["Node.js", "NestJS", "TypeScript", "React", "PostgreSQL", "Workers AI", "Cloudflare Workers"],
+    work: ["school-management-system", "ai-chatbot"],
+    faqs: [
+      {
+        q: "Which tools can you connect?",
+        a: "Any tool with an API or a reliable export, including CRMs, accounting software, email, forms and databases. We confirm each connection during scoping.",
+      },
+      {
+        q: "Do you use no-code tools or custom code?",
+        a: "Whichever fits. Simple flows can run on a workflow tool; anything with business rules, sensitive data or high volume is built as custom code you own.",
+      },
+      {
+        q: "How long does an automation project take?",
+        a: "Small automations take days, a full internal tool a few weeks. You get a dated plan and a fixed price before we start.",
+      },
+    ],
+  },
+  {
+    slug: "web-mobile-apps",
+    name: "Web & Mobile Applications",
+    icon: "app",
+    metaTitle: "Custom Web & Mobile App Development",
+    metaDescription:
+      "Custom web, iOS and Android app development on a fixed scope, billed by milestone. One backend shared with your website or SaaS, and you own the code.",
+    h1: "Custom web and mobile app development,",
+    accent: "built around real tasks.",
+    intro:
+      "We build iOS, Android and web applications designed around what your customers and staff need to do. They share one backend with your website or SaaS product, so nothing is built twice.",
+    detail:
+      "We start with the riskiest part of the app, whether that is sign-in, payments or the core screen, so you see something working early. Every app is built with access control, testing and deployment in place from the first milestone, and handed over with the code in your repository and the app on your accounts.",
+    need: "Web or mobile app",
+    ctaLabel: "Request a scope & quote",
+    deliverables: [
+      { title: "iOS and Android apps", body: "Mobile apps for your customers or staff, published under your own store accounts." },
+      { title: "Web applications", body: "Fast, accessible web apps that work on any device." },
+      { title: "App UI and UX", body: "Screens designed around the tasks people actually do, tested with real data." },
+      { title: "API and backend", body: "One secure backend for your web app, mobile app and integrations." },
+      { title: "Sign-in and roles", body: "Accounts, permissions and single sign-on designed by an identity team." },
+      { title: "Testing and release", body: "Automated tests and a release process, so the live app is the tested app." },
+    ],
+    fits: [
+      { title: "Businesses digitising a service", body: "Give customers an app for bookings, orders, payments or records." },
+      { title: "Organisations with field or campus staff", body: "Apps for teams who work away from a desk, with the right access for each role." },
+      { title: "Founders with a product idea", body: "A first version that works, built so it can grow." },
+    ],
+    stack: ["React", "Next.js", "TypeScript", "Node.js", "NestJS", "Fastify", "PostgreSQL", "Playwright"],
+    work: ["school-management-system", "cyrren-psx"],
+    faqs: [
+      {
+        q: "Do you build native or cross-platform apps?",
+        a: "We choose per project. Cross-platform suits most business apps and means one codebase for iOS and Android; native fits apps that need specific device features.",
+      },
+      {
+        q: "Who publishes the app to the App Store and Google Play?",
+        a: "We do the release work, under your own developer accounts, so the app and its listing belong to you.",
+      },
+      {
+        q: "How much does an app cost?",
+        a: "It depends on scope, so we scope first and quote a fixed price in US dollars, billed by milestone.",
+      },
+    ],
+  },
+  {
+    slug: "saas-b2b-portals",
+    name: "SaaS Products & B2B Portals",
+    icon: "platform",
+    metaTitle: "SaaS & B2B Portal Development Services",
+    metaDescription:
+      "SaaS product and B2B portal development from MVP to launch: multi-tenant sign-in, payments, dashboards and portals shaped around how your organisation works.",
+    h1: "SaaS product and B2B portal development,",
+    accent: "from first version to launch.",
+    intro:
+      "We take SaaS ideas from zero to live with sign-in, payments and dashboards, and build B2B portals shaped around how your organisation works. We run our own products, so we know what launch takes.",
+    detail:
+      "Multi-tenant products live or die on identity: each customer's data kept apart, each user seeing only what their role allows, and enterprise customers able to sign in with their own provider. That is our core practice, so it is designed in from the first milestone rather than retrofitted when a big customer asks for it.",
+    need: "SaaS or portal",
+    ctaLabel: "Request a scope & quote",
+    deliverables: [
+      { title: "MVP to launch", body: "A first version scoped to what your first customers need, then built and launched in milestones." },
+      { title: "Multi-tenant architecture", body: "Each customer organisation isolated, with its own users, roles and settings." },
+      { title: "Sign-in and payments", body: "Accounts, SSO, subscriptions, card payments and wallets." },
+      { title: "Dashboards and reporting", body: "Clear views of the numbers your users care about, from live data." },
+      { title: "B2B portals", body: "Portals for customers, partners or agents, built around your own process and rules." },
+      { title: "Admin and support tools", body: "Back-office screens to onboard customers, manage plans and help users." },
+    ],
+    fits: [
+      { title: "Founders launching a SaaS product", body: "Get to paying customers with a product built to scale, not a demo to throw away." },
+      { title: "Companies with a manual process", body: "Move ordering, booking or onboarding from email and spreadsheets into a portal." },
+      { title: "SaaS teams moving upmarket", body: "Add the SSO, roles and audit logs enterprise buyers expect." },
+    ],
+    stack: ["Next.js", "React", "Node.js", "NestJS", "PostgreSQL", "Stripe", "Keycloak", "Cloudflare Workers"],
+    work: ["cyrren-psx", "ai-chatbot", "school-management-system"],
+    faqs: [
+      {
+        q: "Can you build a SaaS MVP?",
+        a: "Yes. We scope the smallest version that early customers will pay for, build it in milestones and launch it, with sign-in and payments in place.",
+      },
+      {
+        q: "How do you keep each customer's data separate?",
+        a: "Tenant isolation is designed in from the start: every record belongs to an organisation, access is denied by default, and each user sees only what their role allows.",
+      },
+      {
+        q: "How long does a B2B portal take?",
+        a: "As a reference point, a 12-module B2B booking portal with card and wallet payments was planned as 5 milestones over roughly 16 weeks.",
+      },
+    ],
+  },
+  {
+    slug: "business-websites",
+    name: "Business Websites",
+    icon: "web",
+    metaTitle: "Business Website Design & Development",
+    metaDescription:
+      "Fast, SEO-ready business websites and landing pages that turn visitors into enquiries. Around 300 built for schools, dental clinics, real estate and more.",
+    h1: "Business website design and development,",
+    accent: "built to bring in enquiries.",
+    intro:
+      "We design and build fast, modern business websites and landing pages, SEO-ready from day one, with enquiries routed to a form, a booking calendar or an AI assistant.",
+    detail:
+      "Our team has built around 300 websites for schools, dental clinics, real estate agencies and other businesses. Every site is built for speed on mobile, clear calls to action and search engines, and handed over on your own domain and hosting accounts.",
+    need: "Website",
+    ctaLabel: "Request a scope & quote",
+    deliverables: [
+      { title: "Business websites", body: "Multi-page sites that explain what you do and why customers should choose you." },
+      { title: "Landing pages", body: "Focused pages for a campaign, a service or a launch, built to convert." },
+      { title: "SEO-ready builds", body: "Clean page structure, titles, descriptions, structured data, sitemaps and fast load times." },
+      { title: "Enquiry handling", body: "Forms, booking calendars or an AI assistant, so no enquiry goes unanswered." },
+      { title: "Mobile-first design", body: "Designed for the phone first, where most of your visitors arrive." },
+      { title: "Hosting and handover", body: "Deployed on your domain and accounts, with no licence fee to us." },
+    ],
+    fits: [
+      { title: "Schools", body: "Admissions information, events and enquiries in one place for parents." },
+      { title: "Dental and medical clinics", body: "Treatments, fees and appointment requests that work on any phone." },
+      { title: "Real estate agencies", body: "Listings and lead capture that send serious buyers straight to your team." },
+    ],
+    proof: {
+      figure: "300",
+      label: "websites built, give or take",
+      line: "For schools, dental clinics, real estate agencies and other businesses.",
+    },
+    stack: ["Next.js", "React", "Static sites", "Cloudflare Pages", "Structured data"],
+    work: ["business-websites"],
+    faqs: [
+      {
+        q: "Are your websites SEO-friendly?",
+        a: "Yes. Each page gets its own title and description, a clean heading structure, structured data and a sitemap, and is built to load fast on mobile.",
+      },
+      {
+        q: "Can you redesign our existing website?",
+        a: "Yes. We keep what already ranks and works, and redirect old addresses to new ones so you do not lose search traffic.",
+      },
+      {
+        q: "Who owns the website?",
+        a: "You do. It runs on your domain and hosting accounts and the code is yours.",
+      },
+    ],
+  },
+  {
+    slug: "enterprise-systems",
+    name: "Enterprise Systems & Custom Platforms",
+    icon: "enterprise",
+    metaTitle: "Enterprise Software & Custom Platform Development",
+    metaDescription:
+      "Custom enterprise software: multi-tenant platforms, management systems and integrations for organisations with many roles and sites, delivered in milestones.",
+    h1: "Enterprise software and custom platforms,",
+    accent: "planned in modules, delivered in milestones.",
+    intro:
+      "We build multi-tenant platforms, management systems and integrations for organisations with many roles, sites and rules. Access control and audit are designed in from the first milestone.",
+    detail:
+      "Large systems fail when they are built all at once. We break yours into modules and milestones with a fixed price for each, start with the riskiest part, and deliver working pieces you can use and test. Each one runs on your infrastructure, with the code in your repository.",
+    need: "Something else",
+    ctaLabel: "Request a scope & quote",
+    deliverables: [
+      { title: "Multi-tenant platforms", body: "One platform serving many organisations, campuses or branches, each kept apart." },
+      { title: "Management systems", body: "Systems for schools, clinics, operations or finance that keep one record and one source of truth." },
+      { title: "Integrations", body: "Connections to your directory, ERP, payment and messaging systems." },
+      { title: "Role-based access and audit", body: "Fine-grained permissions for every role and an audit log nobody can edit." },
+      { title: "Data migration", body: "Moving records from old systems and spreadsheets without losing history." },
+      { title: "Testing at scale", body: "Automated tests across the system, so changes do not break what already works." },
+    ],
+    fits: [
+      { title: "Multi-site organisations", body: "School groups, clinic chains and businesses with many branches and roles." },
+      { title: "Teams replacing legacy software", body: "Move off an old system in stages, without stopping daily work." },
+      { title: "Regulated or audited work", body: "Access, approvals and records that stand up to review." },
+    ],
+    proof: {
+      figure: "756",
+      label: "automated tests behind one school platform",
+      line: "Smart School keeps every school's data apart, denies access by default and has an audit log nobody can edit.",
+    },
+    stack: ["NestJS", "Fastify", "Next.js", "PostgreSQL", "Drizzle", "Keycloak", "Cloudflare R2", "Playwright"],
+    work: ["school-management-system", "enterprise-iam"],
+    faqs: [
+      {
+        q: "How do you price a large system?",
+        a: "We break it into modules and milestones and agree a fixed price for each before work starts. You pay as working pieces are delivered.",
+      },
+      {
+        q: "Can you work with our in-house team?",
+        a: "Yes. We can own a module, the identity layer or the whole build, and hand everything over with documentation.",
+      },
+      {
+        q: "Where will the system run?",
+        a: "On your cloud or servers. The code lives in your repository and there is no licence fee to us.",
+      },
+    ],
+  },
+];
+
+export const servicePage = (slug: string) => servicePages.find((page) => page.slug === slug);
+
+/** Address of a service page, for links. */
+export const servicePath = (slug: string) => `/services/${slug}`;

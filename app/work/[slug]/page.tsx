@@ -5,6 +5,7 @@ import { ProjectGallery } from "@/components/ProjectVisual";
 import { BackToWork } from "@/components/ReturnScroll";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Calendar, Container } from "@/components/ui";
 import { projects } from "@/data/projects";
+import { servicePages, servicePath } from "@/data/servicePages";
 import { booking, cta, iam } from "@/data/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -22,7 +23,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const first = project.media?.[0];
   const image = first ? (first.type === "video" ? first.poster : first.src) : "/og.jpg";
   return {
-    title: `${project.title} case study`,
+    // Search results cut titles near 60 characters, so long names drop the suffix.
+    title: project.title.length > 40 ? project.title : `${project.title} case study`,
     description: project.tagline,
     alternates: { canonical: `/work/${project.slug}` },
     openGraph: { title: project.title, description: project.tagline, type: "article", images: [image] },
@@ -37,6 +39,7 @@ export default async function CaseStudy({ params }: Props) {
   const next = projects[(index + 1) % projects.length];
   const live = project.links.live;
   const isIam = project.categories.includes("Identity & Access");
+  const related = servicePages.filter((page) => page.work.includes(project.slug));
 
   return (
     <article>
@@ -115,6 +118,22 @@ export default async function CaseStudy({ params }: Props) {
                   </li>
                 ))}
               </ul>
+
+              {related.length > 0 && (
+                <>
+                  <h2 className="display mt-14 text-2xl">Related services</h2>
+                  <ul className="mt-5 space-y-3">
+                    {related.map((page) => (
+                      <li key={page.slug}>
+                        <Link href={servicePath(page.slug)} className="link-line inline-flex items-center gap-2">
+                          {page.name}
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
             </div>
 
             <div>

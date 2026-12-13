@@ -156,6 +156,8 @@ export const iam = {
 
 export const services: {
   title: string;
+  /** Its page at /services/<slug> (data/servicePages.ts). */
+  slug: string;
   icon: IconName;
   /** The business result, in one line. */
   outcome: string;
@@ -164,6 +166,7 @@ export const services: {
 }[] = [
   {
     title: "Custom AI Agents",
+    slug: "ai-agents",
     icon: "chat",
     outcome: "Customers answered day and night, on the channels they already use.",
     body: "Multilingual chat and voice agents for WhatsApp, your website and the phone. They answer from facts you approve, in your customer's language, qualify leads, take bookings and hand over to a person when it matters.",
@@ -171,6 +174,7 @@ export const services: {
   },
   {
     title: "Workflow Automation & Internal Tools",
+    slug: "workflow-automation",
     icon: "automation",
     outcome: "Work that runs without someone pushing it.",
     body: "Automations and internal tools wired into the systems you already use, so repetitive tasks, approvals and reports stop depending on one person's inbox.",
@@ -178,6 +182,7 @@ export const services: {
   },
   {
     title: "Web & Mobile Applications",
+    slug: "web-mobile-apps",
     icon: "app",
     outcome: "An app built around what your customers and staff need to do.",
     body: "iOS, Android and web applications designed around real tasks. They share one backend with your website or SaaS product, so nothing is built twice.",
@@ -185,6 +190,7 @@ export const services: {
   },
   {
     title: "SaaS Products & B2B Portals",
+    slug: "saas-b2b-portals",
     icon: "platform",
     outcome: "Launch a product, or move a manual process into a portal.",
     body: "We take SaaS ideas from zero to live with sign-in, payments and dashboards, and build B2B portals shaped around how your organisation works. We run our own products, so we know what launch takes.",
@@ -192,6 +198,7 @@ export const services: {
   },
   {
     title: "High-Converting Websites",
+    slug: "business-websites",
     icon: "web",
     outcome: "Turn visitors into enquiries.",
     body: "Fast, modern business websites and landing pages, built SEO-ready, with enquiries routed to a form, WhatsApp or an AI assistant.",
@@ -199,6 +206,7 @@ export const services: {
   },
   {
     title: "Enterprise Systems & Custom Platforms",
+    slug: "enterprise-systems",
     icon: "enterprise",
     outcome: "Complex systems, planned in modules and delivered in milestones.",
     body: "Multi-tenant platforms, management systems and integrations for organisations with many roles, sites and rules. Access control and audit are designed in from the first milestone.",

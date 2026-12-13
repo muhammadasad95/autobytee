@@ -18,6 +18,8 @@ The form's server side (`functions/api/scope.js`) only runs on Cloudflare. In `n
 | Address | File |
 | --- | --- |
 | `/` | `app/page.tsx` (section order) |
+| `/services` | `app/services/page.tsx`, the list of services |
+| `/services/<slug>` | `app/services/[slug]/page.tsx`, one page per service in `data/servicePages.ts` |
 | `/work/<slug>` | `app/work/[slug]/page.tsx`, one page per project in `data/projects.ts` |
 | `/privacy`, `/terms` | `app/privacy/page.tsx`, `app/terms/page.tsx` |
 | `/api/scope` | `functions/api/scope.js` (form handler) |
@@ -28,6 +30,7 @@ The form's server side (`functions/api/scope.js`) only runs on Cloudflare. In `n
 | File | What it holds |
 | --- | --- |
 | `data/site.ts` | Name, email, WhatsApp number, hero copy, IAM service, other services, process, results numbers, about, FAQ, form options, testimonials |
+| `data/servicePages.ts` | Every service page: search title and description, heading, deliverables, who it is for, related case studies and FAQ (also feeds the footer, sitemap and structured data) |
 | `data/projects.ts` | Every case study (the Work section and the `/work/<slug>` pages are generated from it) |
 | `app/layout.tsx` | Fonts, SEO metadata, Organization and WebSite structured data, header and footer |
 | `app/globals.css` | Theme colours, buttons, cards, form controls and the styles for every animated piece |

@@ -3,7 +3,7 @@ import { cta, iam, services } from "@/data/site";
 import { AccessDemo } from "./AccessDemo";
 import { Reveal } from "./Reveal";
 import { Tilt } from "./Tilt";
-import { Check, Glyph, Plus, Section, SectionHead } from "./ui";
+import { ArrowRight, Check, Glyph, Plus, Section, SectionHead } from "./ui";
 
 export function Services() {
   return (
@@ -43,8 +43,11 @@ export function Services() {
               <a href={cta.href} data-need={iam.need} className="btn btn-primary">
                 {iam.cta}
               </a>
-              <Link href={`/work/${iam.proof.slug}`} className="btn btn-ghost">
-                Read the IAM case study
+              <Link href="/services/identity-access-management" className="btn btn-ghost">
+                Explore IAM services
+              </Link>
+              <Link href="/services/keycloak-consulting" className="btn btn-ghost">
+                Keycloak consulting
               </Link>
             </div>
           </div>
@@ -85,7 +88,13 @@ export function Services() {
             <span className="display block text-6xl text-coral md:text-7xl">{iam.proof.figure}</span>
             <span className="mt-1 block max-w-[11rem] text-sm text-soft">{iam.proof.figureLabel}</span>
           </p>
-          <p className="text-lg leading-relaxed sm:border-l sm:border-line sm:pl-8">{iam.proof.line}</p>
+          <div className="sm:border-l sm:border-line sm:pl-8">
+            <p className="text-lg leading-relaxed">{iam.proof.line}</p>
+            <Link href={`/work/${iam.proof.slug}`} className="link-line mt-3 inline-flex items-center gap-2 text-sm">
+              Read the IAM case study
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
         </div>
       </Reveal>
 
@@ -108,6 +117,13 @@ export function Services() {
                     </li>
                   ))}
                 </ul>
+                <Link
+                  href={`/services/${service.slug}`}
+                  className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-coral"
+                >
+                  Explore {service.title}
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
               </div>
             </Tilt>
           </Reveal>

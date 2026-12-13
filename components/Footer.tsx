@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { booking, cta, iam, isSet, nav, services, site } from "@/data/site";
+import { servicePages, servicePath } from "@/data/servicePages";
+import { booking, cta, isSet, nav, site } from "@/data/site";
 import { ArrowUpRight, Container, Wordmark } from "./ui";
 
 export function Footer() {
@@ -31,18 +32,18 @@ export function Footer() {
           <nav aria-label="Services">
             <h2 className="font-semibold">Services</h2>
             <ul className={`mt-5 ${column}`}>
-              <li>
-                <a href="/#services" className={link}>
-                  {iam.label}
-                </a>
-              </li>
-              {services.map((service) => (
-                <li key={service.title}>
-                  <a href="/#services" className={link}>
-                    {service.title}
-                  </a>
+              {servicePages.map((page) => (
+                <li key={page.slug}>
+                  <Link href={servicePath(page.slug)} className={link}>
+                    {page.name}
+                  </Link>
                 </li>
               ))}
+              <li>
+                <Link href="/services" className={link}>
+                  All services
+                </Link>
+              </li>
             </ul>
           </nav>
 
