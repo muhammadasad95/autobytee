@@ -177,9 +177,9 @@ export default async function ServicePageView({ params }: Props) {
               Sample <em>videos</em>
             </h2>
             <p className="mt-4 max-w-2xl text-lg leading-relaxed text-soft">
-              Ads we made for our own products. Tap to play.
+              Ads we made for our own products. Tap to play, and turn the sound on.
             </p>
-            <ul className="mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {page.samples.map((v) => (
                 <li key={v.src} className="card overflow-hidden">
                   <video
