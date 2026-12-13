@@ -3,7 +3,7 @@ import { Calendar, Container, Glyph } from "@/components/ui";
 import { booking, cta, site } from "@/data/site";
 
 const description =
-  "Two problems Autobytee fixes end to end: AI agents that answer every enquiry, and enterprise SSO or a Keycloak migration for B2B SaaS. Fixed scope, agreed in writing before work starts.";
+  "Two problems Autobytee fixes end to end: AI agents that answer every enquiry, and enterprise SSO or a Keycloak migration for B2B SaaS. We also build SaaS products, websites and online stores, SEO and AI-search visibility, and UGC videos. Fixed scope, agreed in writing.";
 
 export const metadata: Metadata = {
   title: "Offers: Managed AI Agents, SSO & Keycloak Migration",
@@ -57,6 +57,31 @@ const offers = [
   },
 ];
 
+const more = [
+  {
+    name: "SaaS products & B2B portals",
+    body: "From idea to a live product with sign-in, payments and dashboards, or a portal that replaces a manual process.",
+    href: "/services/saas-b2b-portals",
+    need: "SaaS or portal",
+  },
+  {
+    name: "Websites & online stores",
+    body: "Fast business websites, landing pages and e-commerce stores that turn visitors into enquiries and orders.",
+    href: "/services/business-websites",
+    need: "Website",
+  },
+  {
+    name: "SEO & AI search (GEO)",
+    body: "Get found on Google and named in answers from ChatGPT, Perplexity and Google's AI Overviews.",
+    need: "SEO & AI search (GEO)",
+  },
+  {
+    name: "UGC videos",
+    body: "Short, creator-style product videos for ads and social media, made to stop the scroll and sell.",
+    need: "UGC videos",
+  },
+];
+
 const steps = [
   { title: "Discovery call", body: "30 minutes on your situation. You leave with a clear view of what needs doing, even if you don't hire us." },
   { title: "Written scope and fixed price", body: "Modules, milestones and one fixed price, agreed in writing before any work starts. No hourly billing." },
@@ -73,7 +98,7 @@ export default function Offers() {
             Two problems we fix, <em>start to finish.</em>
           </h1>
           <p className="mt-6 max-w-3xl text-xl leading-relaxed text-soft">
-            Most of our work starts with one of these. If the signs below sound familiar, a 30-minute call is enough to tell
+            Most of our work starts with one of these two. If the signs below sound familiar, a 30-minute call is enough to tell
             you what the fix involves and what it would take.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
@@ -124,6 +149,32 @@ export default function Offers() {
                   <a href={offer.proof.href} className="text-soft underline underline-offset-4">
                     {offer.proof.label}
                   </a>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      <section className="border-t border-line py-14 md:py-20">
+        <Container>
+          <h2 className="display text-[clamp(1.8rem,3.4vw,2.6rem)]">
+            Also from Autobytee, <em>scoped the same way.</em>
+          </h2>
+          <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {more.map((item) => (
+              <li key={item.name} className="card flex h-full flex-col p-7">
+                <h3 className="display text-[1.3rem]">{item.name}</h3>
+                <p className="mt-3 leading-relaxed text-soft">{item.body}</p>
+                <div className="mt-auto flex flex-wrap items-center gap-4 pt-6">
+                  <a href={`/?need=${encodeURIComponent(item.need)}#contact`} className="btn btn-ghost">
+                    Get a quote
+                  </a>
+                  {item.href && (
+                    <a href={item.href} className="text-soft underline underline-offset-4">
+                      Learn more
+                    </a>
+                  )}
                 </div>
               </li>
             ))}
