@@ -16,7 +16,7 @@ export default function Privacy() {
           Privacy <em>Policy</em>
         </>
       }
-      updated="8 December 2026"
+      updated="14 December 2026"
     >
       <p>
         This policy explains what personal information {site.name} (&ldquo;we&rdquo;, &ldquo;us&rdquo;) collects through {site.url.replace("https://", "")}, why we collect it and what you can ask us to do with it.
@@ -33,6 +33,17 @@ export default function Privacy() {
         <li>
           <strong>Technical data.</strong> Our hosting provider processes basic request data, such as your IP address and browser type, to deliver the site and protect it from abuse.
         </li>
+      </ul>
+
+      <h2>Sara, our AI voice assistant</h2>
+      <p>
+        We run Sara, an AI voice assistant, for insurers. When you talk to Sara on an insurer&rsquo;s website, that insurer decides how your information is used and we operate the service on its behalf. Sara is an AI, not a person.
+      </p>
+      <ul>
+        <li>Your voice is processed live. We do not record or store call audio.</li>
+        <li>A text transcript of the call and any details you give Sara, such as your name, phone number and vehicle details, are stored. Transcripts are deleted automatically after 90 days.</li>
+        <li>Providers that process this information for us: LiveKit (live voice), Deepgram (speech to text), Anthropic (language model), Cartesia (text to speech), HeyGen LiveAvatar (video avatar, only when switched on), Neon (database), Vercel (hosting) and Brevo (email to the insurer&rsquo;s advisors).</li>
+        <li>The full notice for the call screen is at <a href="https://sara.autobytee.com/privacy">sara.autobytee.com/privacy</a>.</li>
       </ul>
 
       <h2>What we do not do</h2>
