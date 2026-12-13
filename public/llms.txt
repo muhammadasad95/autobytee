@@ -1,16 +1,16 @@
 # Autobytee
 
-> Autobytee is a three-partner software and AI studio with identity and access management (IAM) at its core: Keycloak, single sign-on, AI agents, workflow automation, web and mobile apps, SaaS and B2B portals, business websites and enterprise systems. Remote team, working with clients worldwide. Fixed scope, billed by milestone, and the client owns the code.
+> Autobytee is a three-partner, AI-first software studio. It builds custom AI agents for chat and voice, workflow automation, web and mobile apps, SaaS and B2B portals, business websites and enterprise systems, with identity and access management (Keycloak, single sign-on) as its security practice. Remote team, working with clients worldwide. Fixed scope, billed by milestone, and the client owns the code.
 
 Key facts: the partners run an identity platform with millions of users and more than 1 million logins a day, serving a company in 150 countries. Around 300 websites built. Own products: Cyrren PSX, Sara (AI agents) and Smart School. Contact: contact@autobytee.com. Book a call: https://calendly.com/mohammadasad455/30min
 
 ## Services
 
 - [All services](https://autobytee.com/services): overview of everything Autobytee builds
-- [Identity and access management](https://autobytee.com/services/identity-access-management)
-- [Keycloak consulting](https://autobytee.com/services/keycloak-consulting)
 - [AI agents](https://autobytee.com/services/ai-agents)
 - [Workflow automation](https://autobytee.com/services/workflow-automation)
+- [Identity and access management](https://autobytee.com/services/identity-access-management)
+- [Keycloak consulting](https://autobytee.com/services/keycloak-consulting)
 - [Web and mobile apps](https://autobytee.com/services/web-mobile-apps)
 - [SaaS and B2B portals](https://autobytee.com/services/saas-b2b-portals)
 - [Business websites](https://autobytee.com/services/business-websites)

@@ -5,10 +5,10 @@ import { servicePages, servicePath } from "@/data/servicePages";
 import { booking, cta, site } from "@/data/site";
 
 const description =
-  "IAM and Keycloak consulting, custom AI agents, workflow automation, web and mobile apps, SaaS and B2B portals, business websites and enterprise platforms.";
+  "Custom AI agents, workflow automation, IAM and Keycloak consulting, web and mobile apps, SaaS and B2B portals, business websites and enterprise platforms.";
 
 export const metadata: Metadata = {
-  title: "Software, AI & IAM Development Services",
+  title: "AI, Software & IAM Development Services",
   description,
   alternates: { canonical: "/services" },
   openGraph: { title: `Services | ${site.name}`, description, type: "website", url: "/services", images: ["/og.jpg"] },
@@ -45,11 +45,11 @@ export default function ServicesIndex() {
         <Container>
           <p className="kicker">Services</p>
           <h1 className="display mt-5 max-w-5xl text-[clamp(2.4rem,5.4vw,4.4rem)]">
-            Software, AI and identity services, <em>from one team.</em>
+            AI, software and identity services, <em>from one team.</em>
           </h1>
           <p className="mt-6 max-w-3xl text-xl leading-relaxed text-soft">
-            Identity and access management is our core practice. Around it we build AI agents, automations, apps, SaaS products,
-            portals and websites, on a fixed scope, billed by milestone, and you own the code.
+            AI agents and automation lead our work. Around them we build apps, SaaS products, portals and websites, with identity
+            and access management (Keycloak, SSO) as our security practice. Fixed scope, billed by milestone, and you own the code.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <a href={cta.href} className="btn btn-primary">

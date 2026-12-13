@@ -46,9 +46,9 @@ const mono = localFont({
   preload: false,
 });
 
-const title = `${site.name} | IAM, AI Agents & Custom Software Studio`;
+const title = `${site.name} | AI Agents, Automation & Keycloak SSO Studio`;
 const description =
-  "Software and AI studio with identity at its core: Keycloak and SSO, AI agents, portals, apps and SaaS. Fixed scope, billed by milestone, and you own the code.";
+  "AI-first software studio: AI agents, voice agents and workflow automation, with Keycloak SSO built in. Fixed scope, billed by milestone, you own the code.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     type: "website",
     url: site.url,
     siteName: site.name,
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Autobytee: production software and AI agents with identity built in" }],
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Autobytee: AI agents that answer, book and automate, built secure" }],
   },
   twitter: { card: "summary_large_image" },
 };
@@ -99,13 +99,14 @@ const jsonLd = {
         email: site.email,
       },
       knowsAbout: [
+        "AI agents",
+        "AI voice agents",
+        "Workflow automation",
         "Identity and access management",
         "Keycloak",
         "Single sign-on",
         "OpenID Connect",
         "SAML 2.0",
-        "AI agents",
-        "Workflow automation",
         "SaaS development",
         "Web and mobile applications",
       ],

@@ -8,7 +8,7 @@ export function Hero() {
     <section className="hero pb-12 pt-28 md:pt-36 lg:pb-16">
       <FingerprintField />
       <Container>
-        <div className="grid items-center gap-x-8 gap-y-12 lg:grid-cols-[minmax(0,1fr)_auto]">
+        <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-x-8 gap-y-12 lg:grid-cols-[minmax(0,1fr)_auto]">
           <div>
             <p className="chip rise" style={{ "--i": -3 } as React.CSSProperties}>
               <span className="dot" />

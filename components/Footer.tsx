@@ -22,7 +22,7 @@ export function Footer() {
               <Wordmark />
             </Link>
             <p className="mt-5 max-w-sm leading-relaxed text-soft">
-              A software and AI studio with identity and access management at its core. Fixed scope, billed by milestone, and you own what we build.
+              An AI-first software studio: AI agents, automation, apps and SaaS, with secure sign-in built in. Fixed scope, billed by milestone, and you own what we build.
             </p>
             <a href={cta.href} className="btn btn-sm btn-primary mt-7">
               {cta.label}

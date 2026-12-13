@@ -957,11 +957,17 @@ section[tabindex="-1"]:focus {
 
 /* Floating 3D cards. The stage is drawn at 640 x 620 and scaled as one piece. */
 .stage {
-  --s: 0.54;
+  --s: 0.5;
   position: relative;
   width: calc(640px * var(--s));
   height: calc(620px * var(--s));
   flex: none;
+}
+
+@media (min-width: 390px) {
+  .stage {
+    --s: 0.54;
+  }
 }
 
 @media (min-width: 400px) {

@@ -40,6 +40,100 @@ export type ServicePage = {
 
 export const servicePages: ServicePage[] = [
   {
+    slug: "ai-agents",
+    name: "Custom AI Agents",
+    icon: "chat",
+    metaTitle: "Custom AI Agent Development: Chat & Voice",
+    metaDescription:
+      "Custom multilingual AI agents for WhatsApp, websites and phone calls. They answer from approved facts, qualify leads, take bookings and hand over to your staff.",
+    h1: "Custom AI agents for chat and voice,",
+    accent: "on the channels your customers use.",
+    intro:
+      "We build multilingual chat and voice agents for WhatsApp, your website and the phone. They answer from facts you approve, in your customer's language, qualify leads, take bookings and hand over to a person when it matters.",
+    detail:
+      "An agent is only useful if customers can trust its answers. Ours answer from your own documents, price lists and rules, cite where an answer came from, and say so when they do not know. Staff get a dashboard to see conversations, take over and improve the answers over time.",
+    need: "AI agent",
+    ctaLabel: "Request an AI agent demo",
+    deliverables: [
+      { title: "WhatsApp agents", body: "An assistant on your business WhatsApp number that answers questions, books appointments and passes the conversation to staff." },
+      { title: "Website chat", body: "A chat assistant on your site that answers from your content and turns visitors into enquiries." },
+      { title: "Voice and video agents", body: "Real-time agents that talk with customers in the browser or on the phone, with natural turn-taking." },
+      { title: "Answers from approved facts", body: "Retrieval from your documents and data, with citations, so the agent does not make up prices, policies or promises." },
+      { title: "Multilingual by default", body: "The agent replies in the customer's language, without a separate build for each one." },
+      { title: "Staff dashboard and handover", body: "See every conversation, step in at any time and turn common questions into better answers." },
+    ],
+    fits: [
+      { title: "Clinics, schools and property agencies", body: "Answer fees, timings and availability questions day and night, and book visits without a receptionist on every message." },
+      { title: "Insurance and financial services", body: "Explain coverage, prepare quotes from your rate tables and check claim status, with every answer traceable to its source." },
+      { title: "Any team buried in repeat questions", body: "Let the agent handle the routine questions so staff spend their time on the ones that need a person." },
+    ],
+    stack: ["Workers AI", "GPT-4.1 mini", "LiveKit Agents", "Deepgram", "Cartesia", "WhatsApp webhooks", "Cloudflare D1", "Node.js", "TypeScript"],
+    work: ["ai-chatbot", "sara-ai-insurance-agent"],
+    faqs: [
+      {
+        q: "Will the AI agent make up answers?",
+        a: "It is built not to. It answers from the facts you approve, cites where each answer came from, and hands over to a person when it does not have an answer.",
+      },
+      {
+        q: "Which languages does the agent speak?",
+        a: "Our agents are multilingual and reply in the language the customer writes or speaks in.",
+      },
+      {
+        q: "Can the agent work on WhatsApp?",
+        a: "Yes. We connect it to your WhatsApp Business number, and it can also run on your website and handle voice calls.",
+      },
+      {
+        q: "Who owns the agent and the data?",
+        a: "You do. The code lives in your repository and it runs on your accounts, with conversations stored where you choose.",
+      },
+    ],
+  },
+  {
+    slug: "workflow-automation",
+    name: "Workflow Automation & Internal Tools",
+    icon: "automation",
+    metaTitle: "Workflow Automation & Internal Tools Development",
+    metaDescription:
+      "Business workflow automation and custom internal tools: approvals, reports, admin panels and LLM integrations wired into the systems you already use.",
+    h1: "Workflow automation and internal tools,",
+    accent: "so work runs without someone pushing it.",
+    intro:
+      "We build automations and internal tools wired into the systems you already use, so repetitive tasks, approvals and reports stop depending on one person's inbox.",
+    detail:
+      "Most teams lose hours a week copying data between tools, chasing approvals and building the same report by hand. We map how the work actually flows, automate the steps that do not need judgement, and give people a simple tool for the ones that do, with access rules and an audit trail from the start.",
+    need: "Automation or internal tool",
+    ctaLabel: "Request a scope & quote",
+    deliverables: [
+      { title: "Workflow automation", body: "Hand-offs, reminders and data entry between your tools, run automatically and logged." },
+      { title: "Approval flows", body: "Requests routed to the right person, with clear status and a record of who approved what." },
+      { title: "Admin panels and internal tools", body: "Simple screens for your team to manage records, customers and operations, with role-based access." },
+      { title: "LLM integrations", body: "AI steps inside a workflow, such as reading documents, sorting requests or drafting replies, with a person checking where it matters." },
+      { title: "Reporting", body: "Reports and dashboards built from your live data instead of spreadsheets assembled by hand." },
+      { title: "Integrations", body: "Connections between your CRM, accounting, email, forms and databases through their APIs." },
+    ],
+    fits: [
+      { title: "Operations teams", body: "Replace spreadsheets and email chains with one tool everyone works from." },
+      { title: "Growing businesses", body: "Keep processes working as headcount grows, without hiring for repetitive work." },
+      { title: "Teams with sensitive data", body: "Automate with access control and audit logs designed in, not added later." },
+    ],
+    stack: ["Node.js", "NestJS", "TypeScript", "React", "PostgreSQL", "Workers AI", "Cloudflare Workers"],
+    work: ["school-management-system", "ai-chatbot"],
+    faqs: [
+      {
+        q: "Which tools can you connect?",
+        a: "Any tool with an API or a reliable export, including CRMs, accounting software, email, forms and databases. We confirm each connection during scoping.",
+      },
+      {
+        q: "Do you use no-code tools or custom code?",
+        a: "Whichever fits. Simple flows can run on a workflow tool; anything with business rules, sensitive data or high volume is built as custom code you own.",
+      },
+      {
+        q: "How long does an automation project take?",
+        a: "Small automations take days, a full internal tool a few weeks. You get a dated plan and a fixed price before we start.",
+      },
+    ],
+  },
+  {
     slug: "identity-access-management",
     name: "Identity & Access Management",
     icon: "shield",
@@ -148,100 +242,6 @@ export const servicePages: ServicePage[] = [
       {
         q: "Can Keycloak handle a large number of logins?",
         a: "Yes, when it is set up for it. The platform we run handles more than a million logins a day. Caching, sessions, database and cluster settings all matter, and we tune them to your load.",
-      },
-    ],
-  },
-  {
-    slug: "ai-agents",
-    name: "Custom AI Agents",
-    icon: "chat",
-    metaTitle: "Custom AI Agent Development: Chat & Voice",
-    metaDescription:
-      "Custom multilingual AI agents for WhatsApp, websites and phone calls. They answer from approved facts, qualify leads, take bookings and hand over to your staff.",
-    h1: "Custom AI agents for chat and voice,",
-    accent: "on the channels your customers use.",
-    intro:
-      "We build multilingual chat and voice agents for WhatsApp, your website and the phone. They answer from facts you approve, in your customer's language, qualify leads, take bookings and hand over to a person when it matters.",
-    detail:
-      "An agent is only useful if customers can trust its answers. Ours answer from your own documents, price lists and rules, cite where an answer came from, and say so when they do not know. Staff get a dashboard to see conversations, take over and improve the answers over time.",
-    need: "AI agent",
-    ctaLabel: "Request an AI agent demo",
-    deliverables: [
-      { title: "WhatsApp agents", body: "An assistant on your business WhatsApp number that answers questions, books appointments and passes the conversation to staff." },
-      { title: "Website chat", body: "A chat assistant on your site that answers from your content and turns visitors into enquiries." },
-      { title: "Voice and video agents", body: "Real-time agents that talk with customers in the browser or on the phone, with natural turn-taking." },
-      { title: "Answers from approved facts", body: "Retrieval from your documents and data, with citations, so the agent does not make up prices, policies or promises." },
-      { title: "Multilingual by default", body: "The agent replies in the customer's language, without a separate build for each one." },
-      { title: "Staff dashboard and handover", body: "See every conversation, step in at any time and turn common questions into better answers." },
-    ],
-    fits: [
-      { title: "Clinics, schools and property agencies", body: "Answer fees, timings and availability questions day and night, and book visits without a receptionist on every message." },
-      { title: "Insurance and financial services", body: "Explain coverage, prepare quotes from your rate tables and check claim status, with every answer traceable to its source." },
-      { title: "Any team buried in repeat questions", body: "Let the agent handle the routine questions so staff spend their time on the ones that need a person." },
-    ],
-    stack: ["Workers AI", "GPT-4.1 mini", "LiveKit Agents", "Deepgram", "Cartesia", "WhatsApp webhooks", "Cloudflare D1", "Node.js", "TypeScript"],
-    work: ["ai-chatbot", "sara-ai-insurance-agent"],
-    faqs: [
-      {
-        q: "Will the AI agent make up answers?",
-        a: "It is built not to. It answers from the facts you approve, cites where each answer came from, and hands over to a person when it does not have an answer.",
-      },
-      {
-        q: "Which languages does the agent speak?",
-        a: "Our agents are multilingual and reply in the language the customer writes or speaks in.",
-      },
-      {
-        q: "Can the agent work on WhatsApp?",
-        a: "Yes. We connect it to your WhatsApp Business number, and it can also run on your website and handle voice calls.",
-      },
-      {
-        q: "Who owns the agent and the data?",
-        a: "You do. The code lives in your repository and it runs on your accounts, with conversations stored where you choose.",
-      },
-    ],
-  },
-  {
-    slug: "workflow-automation",
-    name: "Workflow Automation & Internal Tools",
-    icon: "automation",
-    metaTitle: "Workflow Automation & Internal Tools Development",
-    metaDescription:
-      "Business workflow automation and custom internal tools: approvals, reports, admin panels and LLM integrations wired into the systems you already use.",
-    h1: "Workflow automation and internal tools,",
-    accent: "so work runs without someone pushing it.",
-    intro:
-      "We build automations and internal tools wired into the systems you already use, so repetitive tasks, approvals and reports stop depending on one person's inbox.",
-    detail:
-      "Most teams lose hours a week copying data between tools, chasing approvals and building the same report by hand. We map how the work actually flows, automate the steps that do not need judgement, and give people a simple tool for the ones that do, with access rules and an audit trail from the start.",
-    need: "Automation or internal tool",
-    ctaLabel: "Request a scope & quote",
-    deliverables: [
-      { title: "Workflow automation", body: "Hand-offs, reminders and data entry between your tools, run automatically and logged." },
-      { title: "Approval flows", body: "Requests routed to the right person, with clear status and a record of who approved what." },
-      { title: "Admin panels and internal tools", body: "Simple screens for your team to manage records, customers and operations, with role-based access." },
-      { title: "LLM integrations", body: "AI steps inside a workflow, such as reading documents, sorting requests or drafting replies, with a person checking where it matters." },
-      { title: "Reporting", body: "Reports and dashboards built from your live data instead of spreadsheets assembled by hand." },
-      { title: "Integrations", body: "Connections between your CRM, accounting, email, forms and databases through their APIs." },
-    ],
-    fits: [
-      { title: "Operations teams", body: "Replace spreadsheets and email chains with one tool everyone works from." },
-      { title: "Growing businesses", body: "Keep processes working as headcount grows, without hiring for repetitive work." },
-      { title: "Teams with sensitive data", body: "Automate with access control and audit logs designed in, not added later." },
-    ],
-    stack: ["Node.js", "NestJS", "TypeScript", "React", "PostgreSQL", "Workers AI", "Cloudflare Workers"],
-    work: ["school-management-system", "ai-chatbot"],
-    faqs: [
-      {
-        q: "Which tools can you connect?",
-        a: "Any tool with an API or a reliable export, including CRMs, accounting software, email, forms and databases. We confirm each connection during scoping.",
-      },
-      {
-        q: "Do you use no-code tools or custom code?",
-        a: "Whichever fits. Simple flows can run on a workflow tool; anything with business rules, sensitive data or high volume is built as custom code you own.",
-      },
-      {
-        q: "How long does an automation project take?",
-        a: "Small automations take days, a full internal tool a few weeks. You get a dated plan and a fixed price before we start.",
       },
     ],
   },

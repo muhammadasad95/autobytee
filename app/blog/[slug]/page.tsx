@@ -198,7 +198,7 @@ export default async function BlogPostView({ params }: Props) {
               <aside className="mt-14 rounded-2xl border border-line-mid bg-ground/60 p-6 md:p-7">
                 <p className="kicker">Need this built?</p>
                 <p className="mt-3 text-lg leading-relaxed">
-                  Autobytee is a software and AI studio with identity at its core. We offer{" "}
+                  Autobytee is an AI-first software studio with a deep identity practice (Keycloak, SSO). We offer{" "}
                   <Link href={servicePath(service.slug)} className="link-line">
                     {service.name.toLowerCase()}
                   </Link>{" "}

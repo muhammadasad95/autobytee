@@ -5,10 +5,10 @@ import { servicePages, servicePath } from "@/data/servicePages";
 import { about, booking, cta, site } from "@/data/site";
 
 const description =
-  "Autobytee is a three-partner software and AI studio with identity and access management at its core: Keycloak, SSO, AI agents, apps and SaaS, built worldwide.";
+  "Autobytee is a three-partner, AI-first software studio: AI agents, voice agents and automation, apps and SaaS, with Keycloak SSO built in. Clients worldwide.";
 
 export const metadata: Metadata = {
-  title: "About Autobytee: Software and AI Studio",
+  title: "About Autobytee: AI-First Software Studio",
   description,
   alternates: { canonical: "/about" },
   openGraph: { title: `About | ${site.name}`, description, type: "website", url: "/about", images: ["/og.jpg"] },
@@ -16,11 +16,12 @@ export const metadata: Metadata = {
 
 /** Plain facts, stated once, so people and AI assistants quote them correctly. */
 const facts: { label: string; value: string }[] = [
-  { label: "What it is", value: "A software and AI studio. Identity and access management (IAM) is the core practice." },
+  { label: "What it is", value: "An AI-first software studio. It builds AI agents, voice agents and workflow automation, and the software around them." },
   { label: "Website", value: "autobytee.com" },
   { label: "Team", value: "Three partners, working as a remote team with clients worldwide." },
-  { label: "Core practice", value: "Keycloak, single sign-on (OpenID Connect and SAML 2.0), identity migrations and IAM at scale." },
-  { label: "Also builds", value: "AI agents, workflow automation, web and mobile apps, SaaS and B2B portals, business websites and enterprise systems." },
+  { label: "AI practice", value: "Custom multilingual AI agents for chat and voice, workflow automation and LLM integrations inside the tools a business already uses." },
+  { label: "Security practice", value: "Keycloak, single sign-on (OpenID Connect and SAML 2.0), identity migrations and IAM at scale." },
+  { label: "Also builds", value: "Web and mobile apps, SaaS and B2B portals, business websites and enterprise systems." },
   { label: "Identity at scale", value: "The partners run an identity platform with millions of users and more than 1 million logins a day, serving a company in 150 countries." },
   { label: "Websites", value: "Around 300 websites built, for schools, clinics, real estate businesses and others." },
   { label: "Own products", value: "Cyrren PSX (market analytics), Sara (AI agents) and Smart School (a multi-campus school platform)." },
@@ -58,7 +59,7 @@ export default function AboutPage() {
         <Container>
           <p className="kicker">About</p>
           <h1 className="display mt-5 max-w-5xl text-[clamp(2.4rem,5.4vw,4.4rem)]">
-            A software and AI studio with <em>identity at its core.</em>
+            An AI-first software studio, <em>secure by design.</em>
           </h1>
           <p className="mt-6 max-w-3xl text-xl leading-relaxed text-soft">{about.statement}</p>
           <p className="mt-5 max-w-3xl text-lg leading-relaxed text-soft">{about.detail}</p>

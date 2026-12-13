@@ -135,7 +135,7 @@ export function Work() {
           </>
         }
       >
-        Identity platforms, AI agents, portals and products. Live links where the build is public; names withheld where it is not.
+        AI agents, identity platforms, portals and products. Live links where the build is public; names withheld where it is not.
       </SectionHead>
 
       <div className="mt-10 space-y-6">

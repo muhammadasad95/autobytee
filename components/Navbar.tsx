@@ -41,7 +41,7 @@ export function Navbar() {
 
   return (
     <header className="site-header fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-5" data-stuck={stuck || undefined}>
-      <div className="nav-bar mx-auto flex h-16 max-w-[82rem] items-center gap-6 rounded-2xl pl-5 pr-2.5">
+      <div className="nav-bar mx-auto flex h-16 max-w-[82rem] items-center gap-2 rounded-2xl pl-4 pr-2.5 sm:gap-6 sm:pl-5">
         <Link href="/" prefetch={false} aria-label={`${site.name} home`} className="rounded-lg">
           <Wordmark />
         </Link>
@@ -64,7 +64,7 @@ export function Navbar() {
             <Calendar />
             {booking.short}
           </a>
-          <a href={cta.href} className="btn btn-sm btn-primary">
+          <a href={cta.href} className="btn btn-sm btn-primary max-[389px]:px-3">
             <span className="hidden sm:inline">{cta.label}</span>
             <span className="sm:hidden">{cta.short}</span>
           </a>

@@ -12,17 +12,49 @@ export function Services() {
         kicker="Services"
         title={
           <>
-            One team for the product <em>and the identity layer behind it.</em>
+            AI agents and automation, <em>with secure software behind them.</em>
           </>
         }
       >
         Take one service or combine them. The same team scopes, builds and supports all of it.
       </SectionHead>
 
-      {/* The lead service: identity and access management */}
+      {/* What we build, AI first */}
+      <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        {services.map((service, i) => (
+          <Reveal key={service.title} index={i % 3}>
+            <Tilt as="article" max={6} className="lift group card h-full p-7 md:p-8">
+              <div className="tilt-lift flex h-full flex-col">
+                <span className="tile">
+                  <Glyph name={service.icon} />
+                </span>
+                <h3 className="display mt-6 text-[1.45rem]">{service.title}</h3>
+                <p className="mt-3 font-medium">{service.outcome}</p>
+                <p className="mt-3 hidden leading-relaxed text-soft sm:block">{service.body}</p>
+                <ul className="mt-auto flex flex-wrap gap-2 pt-6">
+                  {service.includes.map((item) => (
+                    <li key={item} className="tag">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href={`/services/${service.slug}`}
+                  className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-coral"
+                >
+                  Explore {service.title}
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            </Tilt>
+          </Reveal>
+        ))}
+      </div>
+
+      {/* The security practice: identity and access management */}
       <Reveal
         as="article"
-        className="card relative mt-10 overflow-hidden p-6 shadow-[var(--shadow-deep)] md:p-9 lg:p-10"
+        className="card relative mt-6 overflow-hidden p-6 shadow-[var(--shadow-deep)] md:p-9 lg:p-10"
         style={{
           backgroundImage:
             "radial-gradient(44rem 26rem at 100% 0%, rgb(255 106 61 / 0.14), transparent 70%), linear-gradient(160deg, rgb(27 31 38 / 0.9), var(--slate) 55%)",
@@ -32,7 +64,7 @@ export function Services() {
           <div>
             <p className="chip">
               <Glyph name="shield" className="h-4 w-4 text-coral" />
-              Core practice
+              Security practice
             </p>
             <h3 className="mt-5 text-sm font-semibold text-coral">{iam.label}</h3>
             <p className="display mt-3 text-[clamp(1.75rem,3.1vw,2.7rem)]">
@@ -97,38 +129,6 @@ export function Services() {
           </div>
         </div>
       </Reveal>
-
-      {/* Everything else we build */}
-      <div className="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-        {services.map((service, i) => (
-          <Reveal key={service.title} index={i % 3}>
-            <Tilt as="article" max={6} className="lift group card h-full p-7 md:p-8">
-              <div className="tilt-lift flex h-full flex-col">
-                <span className="tile">
-                  <Glyph name={service.icon} />
-                </span>
-                <h3 className="display mt-6 text-[1.45rem]">{service.title}</h3>
-                <p className="mt-3 font-medium">{service.outcome}</p>
-                <p className="mt-3 hidden leading-relaxed text-soft sm:block">{service.body}</p>
-                <ul className="mt-auto flex flex-wrap gap-2 pt-6">
-                  {service.includes.map((item) => (
-                    <li key={item} className="tag">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  href={`/services/${service.slug}`}
-                  className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-coral"
-                >
-                  Explore {service.title}
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            </Tilt>
-          </Reveal>
-        ))}
-      </div>
     </Section>
   );
 }

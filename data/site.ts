@@ -9,7 +9,7 @@ export const site = {
   url: "https://autobytee.com",
   country: "Pakistan",
   links: {
-    linkedin: "[PLACEHOLDER_LINKEDIN_URL]",
+    linkedin: "https://www.linkedin.com/company/autobytee",
     instagram: "[PLACEHOLDER_INSTAGRAM_URL]",
     github: "https://github.com/autobytee",
   },
@@ -65,9 +65,9 @@ export type IconName =
 
 export const hero = {
   /** Each entry is one line of the headline. `accent` is the italic closing line. */
-  lines: ["Production software", "and AI agents with"],
-  accent: "identity built in.",
-  sub: "Autobytee is a software and AI studio with identity and access management at its core. We build AI agents, portals, apps and platforms on a fixed scope, so you ship production software without hiring a full team.",
+  lines: ["AI agents that answer,", "book and automate,"],
+  accent: "built secure.",
+  sub: "Autobytee is an AI-first software studio. We build AI agents, voice agents and workflow automation, plus the apps, portals and SaaS around them, with secure sign-in (Keycloak, SSO) built in. Fixed scope, and you own the code.",
 };
 
 /* ---------- Marquee ----------
