@@ -615,6 +615,127 @@ export const blogPosts: BlogPost[] = [
     ],
     service: "ai-agents",
   },
+
+  {
+    slug: "keycloak-vs-managed-sso",
+    title: "Keycloak vs a managed SSO service: how to choose for B2B SaaS",
+    metaTitle: "Keycloak vs Managed SSO Service for B2B SaaS",
+    description:
+      "Self-hosted Keycloak and a managed SSO service solve the same problem with different trade-offs: licence cost vs per-connection billing, control vs speed.",
+    published: "2026-12-14",
+    updated: "2026-12-14",
+    readMinutes: 6,
+    answer:
+      "Both routes give a B2B SaaS product enterprise SSO (SAML, OIDC) and SCIM provisioning. Self-hosted Keycloak has no licence cost but needs a team to run it: servers, a database, upgrades and on-call. A managed SSO service has no servers to run but bills per customer connection, so the cost grows with your enterprise logo count rather than your engineering headcount. Pick by which cost curve fits your business, not by which one is \"free.\"",
+    sections: [
+      {
+        h: "They solve the same problem, differently",
+        blocks: [
+          {
+            p: "Both paths get a B2B SaaS product to the same place: a customer's IT admin can connect their own identity provider (Okta, Entra ID, Google Workspace) over SAML or OIDC, and optionally sync their user directory with SCIM. The difference is where the work and the cost sit.",
+          },
+          {
+            p: "Keycloak is a free, Apache 2.0 licensed identity server you run yourself, with SSO, SCIM-adjacent user federation and organizations for multi-tenancy built in. A managed SSO service (WorkOS, SSOJet, Auth0's enterprise connections and others) adds SSO and directory sync to an application you already have, without you running an identity server, and bills per customer connection.",
+          },
+        ],
+      },
+      {
+        h: "What each one actually costs",
+        blocks: [
+          {
+            p: "Keycloak itself costs nothing to license. The cost is infrastructure and people: several nodes for high availability, a production database, load balancing and TLS, plus the engineering time to configure realms or organizations, write upgrade runbooks and be on call when login breaks at 2am. None of that shows up on an invoice, which is why it is easy to undercount.",
+          },
+          {
+            p: "A managed SSO service turns that into a predictable line item, but one that scales with customers rather than with infrastructure. WorkOS, for one example, publicly prices SSO and Directory Sync the same way: $125 a month for each of the first 15 customer connections, dropping in tiers to $65 each once you pass 50, with custom pricing above 100 connections. Twenty enterprise customers on SSO alone is roughly $2,000 to $2,500 a month before Directory Sync is added for any of them, and that is only one vendor's published numbers; others price per connection, per monthly active user, or bundle SSO into a higher plan tier, so check the current page for any vendor before you commit.",
+          },
+          {
+            p: "That per-connection or per-MAU model is the trade to understand before you sign anything: it is cheap at ten customers and can become the single largest recurring line item once enterprise logos are in the hundreds, where a fixed-cost Keycloak cluster stops growing with your customer count.",
+          },
+        ],
+      },
+      {
+        h: "When self-hosted Keycloak is the better fit",
+        blocks: [
+          {
+            ul: [
+              "You already have, or are building, the operational muscle to run a clustered service: on-call, upgrades, backups, monitoring.",
+              "Data residency, air-gapping or a specific compliance boundary means identity data cannot sit on a third party's infrastructure at all.",
+              "You expect enterprise connections to reach the hundreds, where per-connection billing from a managed service would cost more than running your own cluster.",
+              "You need Keycloak's own extension points (custom authenticators, event listeners, a provider SPI) rather than what a managed service's API exposes.",
+            ],
+          },
+        ],
+      },
+      {
+        h: "When a managed SSO service is the better fit",
+        blocks: [
+          {
+            ul: [
+              "You need your first enterprise customer's SSO working in days, not after standing up and hardening an identity cluster.",
+              "Your team is small and would rather spend engineering time on the product than on running an identity server.",
+              "Enterprise connections are still in the tens, where the subscription is cheaper than the infrastructure and on-call cost of self-hosting.",
+              "You want the vendor to carry the work of keeping up with every identity provider's SAML and SCIM quirks.",
+            ],
+          },
+        ],
+      },
+      {
+        h: "The middle path: managed Keycloak hosting",
+        blocks: [
+          {
+            p: "A third option exists between the two: a vendor runs Keycloak for you, on their infrastructure or yours, and you keep Keycloak's data model, extension points and licence-free core. This trades some of the per-connection cost growth of a pure SaaS SSO product for an ongoing hosting fee, while removing most of the day-to-day operational load of self-hosting. It is worth a look when you want Keycloak's control and portability without building the on-call rotation yourself, though it does mean evaluating another vendor's reliability and support alongside the identity decision.",
+          },
+        ],
+      },
+      {
+        h: "A short checklist before you decide",
+        blocks: [
+          {
+            ol: [
+              "Estimate your enterprise connection count at 12 and 24 months, not just today, and price both routes against that number.",
+              "Count the engineering hours a self-hosted cluster actually needs: initial setup, every upgrade, and the on-call load when something breaks.",
+              "Check each vendor's current published pricing yourself before deciding; per-connection, per-MAU and tiered models are not directly comparable without doing that math for your own numbers.",
+              "List any compliance or data-residency requirement before you compare cost, since it can rule out a cloud-only managed service regardless of price.",
+              "Decide who owns the relationship with each customer's IT admin during setup, because that support load exists on every route.",
+            ],
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Is Keycloak actually free?",
+        a: "The software is free under the Apache 2.0 licence. Running it is not: you pay for servers, a database, load balancing and the engineering time to operate and upgrade it.",
+      },
+      {
+        q: "How do managed SSO services usually charge?",
+        a: "Most bill per customer connection or per monthly active user, often in tiers that get cheaper per connection as you add more. WorkOS, for example, publishes $125 a month for each of the first 15 SSO or Directory Sync connections, falling to $65 each past 50.",
+      },
+      {
+        q: "Can I start with a managed service and move to Keycloak later?",
+        a: "Usually yes, since both sides speak standard SAML and OIDC, but migrating customer connections and any synced directories takes planning and testing with each customer's IT admin, so budget real time for the cutover rather than treating it as a quick swap.",
+      },
+      {
+        q: "Is there an option between self-hosting and a SaaS SSO product?",
+        a: "Yes. Managed Keycloak hosting runs Keycloak for you while keeping its data model and extension points, trading a hosting fee for most of the operational load of self-hosting.",
+      },
+    ],
+    sources: [
+      {
+        title: "Keycloak: official documentation and licence (Apache 2.0)",
+        url: "https://www.keycloak.org/documentation",
+      },
+      {
+        title: "WorkOS: Pricing (SSO and Directory Sync, per-connection tiers)",
+        url: "https://workos.com/pricing",
+      },
+      {
+        title: "Keycloak: Concepts for sizing CPU and memory resources",
+        url: "https://www.keycloak.org/high-availability/concepts-memory-and-cpu-sizing",
+      },
+    ],
+    service: "keycloak-consulting",
+  },
 ];
 
 export const blogPost = (slug: string) => blogPosts.find((p) => p.slug === slug);
