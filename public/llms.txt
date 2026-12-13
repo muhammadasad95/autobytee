@@ -25,6 +25,7 @@ Key facts: the partners run an identity platform with millions of users and more
 - [SSO for B2B SaaS: SAML, OIDC and SCIM](https://autobytee.com/blog/sso-for-b2b-saas)
 - [Keycloak performance at scale: sizing, caches and the database](https://autobytee.com/blog/keycloak-performance-at-scale)
 - [AI agent vs chatbot: what is the difference](https://autobytee.com/blog/ai-agent-vs-chatbot)
+- [Keycloak vs a managed SSO service: how to choose for B2B SaaS](https://autobytee.com/blog/keycloak-vs-managed-sso)
 
 ## Company
 
