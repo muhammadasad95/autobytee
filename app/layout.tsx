@@ -4,7 +4,7 @@ import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { ReturnScroll } from "@/components/ReturnScroll";
 import { SmoothScroll } from "@/components/SmoothScroll";
-import { site } from "@/data/site";
+import { isSet, site } from "@/data/site";
 import "./globals.css";
 
 /*
@@ -91,6 +91,7 @@ const jsonLd = {
       image: `${site.url}/og.jpg`,
       description,
       email: site.email,
+      sameAs: Object.values(site.links).filter(isSet),
       areaServed: "Worldwide",
       contactPoint: {
         "@type": "ContactPoint",

@@ -11,7 +11,7 @@ export const site = {
   links: {
     linkedin: "[PLACEHOLDER_LINKEDIN_URL]",
     instagram: "[PLACEHOLDER_INSTAGRAM_URL]",
-    github: "[PLACEHOLDER_GITHUB_URL]",
+    github: "https://github.com/autobytee",
   },
   copyrightYear: 2026,
   availability: "Taking on new projects",
