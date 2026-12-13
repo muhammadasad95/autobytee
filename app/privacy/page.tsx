@@ -43,7 +43,7 @@ export default function Privacy() {
         <li>Your voice is processed live. We do not record or store call audio.</li>
         <li>A text transcript of the call and any details you give Sara, such as your name, phone number and vehicle details, are stored. Transcripts are deleted automatically after 90 days.</li>
         <li>Providers that process this information for us: LiveKit (live voice), Deepgram (speech to text), Anthropic (language model), Cartesia (text to speech), HeyGen LiveAvatar (video avatar, only when switched on), Neon (database), Vercel (hosting) and Brevo (email to the insurer&rsquo;s advisors).</li>
-        <li>The full notice for the call screen is at <a href="https://sara.autobytee.com/privacy">sara.autobytee.com/privacy</a>.</li>
+        <li>The full notice for the call screen is at <a href="https://ubl.autobytee.com/privacy">ubl.autobytee.com/privacy</a>.</li>
       </ul>
 
       <h2>What we do not do</h2>
