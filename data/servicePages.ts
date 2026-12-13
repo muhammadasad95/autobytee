@@ -468,7 +468,6 @@ export const servicePages: ServicePage[] = [
     stack: ["9:16 vertical video", "TikTok", "Instagram Reels", "YouTube Shorts", "Meta ads", "Burnt-in captions"],
     work: ["ai-chatbot", "school-management-system", "cyrren-psx"],
     samples: [
-      { src: "/work/ugc/founder.mp4", poster: "/work/ugc/founder.webp", title: "Founder intro", caption: "Why clinics lose patients at night, and what we built." },
       { src: "/work/ugc/sara.mp4", poster: "/work/ugc/sara.webp", title: "Sara, AI front desk", caption: "A late-night patient message answered and booked." },
       { src: "/work/ugc/school.mp4", poster: "/work/ugc/school.webp", title: "Smart School fees", caption: "Billing a whole campus in one click." },
       { src: "/work/ugc/cyrren.mp4", poster: "/work/ugc/cyrren.webp", title: "Cyrren PSX", caption: "Every chart checked after the close." },
