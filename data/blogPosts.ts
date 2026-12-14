@@ -736,6 +736,111 @@ export const blogPosts: BlogPost[] = [
     ],
     service: "keycloak-consulting",
   },
+
+  {
+    slug: "saml-vs-oidc-which-first",
+    title: "SAML vs OIDC: which to ship first for B2B SaaS SSO",
+    metaTitle: "SAML vs OIDC: Which to Ship First for B2B SSO",
+    description:
+      "Most enterprise workforce RFPs still name SAML by protocol, but OIDC is the faster build. How to decide which to support first, and when you need both.",
+    published: "2026-12-14",
+    updated: "2026-12-14",
+    readMinutes: 5,
+    answer:
+      "Ship SAML first if your buyers are enterprise IT teams with an established identity provider like Okta or Entra ID, because many enterprise workforce RFPs still name SAML by protocol and some IdP setups only support IdP-initiated SAML tiles. Ship OIDC first if your early customers are smaller, modern-stack teams, since it is the faster protocol to implement. A product selling upmarket into enterprise accounts usually ends up supporting both within its first few enterprise deals.",
+    sections: [
+      {
+        h: "They are not really competing standards",
+        blocks: [
+          {
+            p: "SAML 2.0 is an XML-based protocol for enterprise single sign-on, standardized in 2005. OIDC (OpenID Connect) is a newer, JSON-based authentication layer built on top of OAuth 2.0. Both let a user sign in to your application using their employer's identity provider, and for the buyer the two can look identical: type your work email, get redirected, land back in the app signed in.",
+          },
+          {
+            p: "The difference that matters for a B2B SaaS roadmap is not which protocol is technically better, it is which one your next few enterprise contracts actually require, and how much engineering time each one costs to ship.",
+          },
+        ],
+      },
+      {
+        h: "Why SAML still gets named in RFPs",
+        blocks: [
+          {
+            p: "Large, regulated enterprises standardized on SAML years before OIDC existed, and many of their identity provider configurations, IT runbooks and procurement checklists still refer to it by name. An IT team evaluating a new SaaS vendor will often ask for \"SAML SSO support\" even when their identity provider is also capable of OIDC, simply because that is the integration their existing tooling and audits are built around.",
+          },
+          {
+            p: "Some enterprise identity provider setups are also configured for IdP-initiated SSO: the user starts from an app tile inside the identity provider's own dashboard rather than from your login page. That flow has historically been more consistently supported on the SAML side across identity providers, which is one reason SAML keeps showing up as a named requirement rather than a preference.",
+          },
+        ],
+      },
+      {
+        h: "Why OIDC is usually the faster first build",
+        blocks: [
+          {
+            p: "OIDC's JSON-based tokens and OAuth 2.0 foundation are closer to the authentication flows most engineering teams already use for consumer login (Google, Microsoft, GitHub sign-in), so there is less new protocol surface to learn and fewer XML-signing edge cases to get wrong. For a product whose early customers are smaller or more modern-stack teams, shipping OIDC first can get the first few SSO customers live in days rather than weeks.",
+          },
+          {
+            p: "The trade-off shows up the moment a bigger prospect's IT team sends over a SAML metadata file and asks when SSO will be ready: a product that only speaks OIDC either has to turn the deal away, delay it for a SAML build, or route it through a third-party identity broker in the meantime.",
+          },
+        ],
+      },
+      {
+        h: "A simple decision rule",
+        blocks: [
+          {
+            ul: [
+              "If your current or next-quarter pipeline includes large enterprise accounts with an established IT security review, ship SAML first; it is the protocol those buyers will name.",
+              "If your current customers are smaller teams on modern identity providers and no enterprise deal is blocked on SSO today, ship OIDC first and add SAML before it becomes a blocker.",
+              "If you are already fielding SSO requests from both kinds of buyer, plan for both protocols from the start rather than bolting the second one on under deal pressure.",
+              "Either way, treat SCIM provisioning as a separate, later decision: an enterprise buyer can sign off on SSO alone, and will usually ask about directory sync only once SSO is in place.",
+            ],
+          },
+        ],
+      },
+      {
+        h: "What this means for the build",
+        blocks: [
+          {
+            p: "Keycloak supports both SAML 2.0 and OIDC as an identity provider integration out of the box, which is one reason it suits a B2B SaaS product that expects to need both protocols eventually: the same realm or organization can expose a SAML endpoint to one enterprise customer and an OIDC endpoint to another, without maintaining two separate identity layers.",
+          },
+          {
+            p: "A managed SSO service, covered in our earlier guide on Keycloak vs a managed SSO service, also supports both protocols on most plans, so the SAML-or-OIDC decision and the self-hosted-or-managed decision are independent: pick the protocol your buyers need, then separately decide who runs the identity server.",
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Do we need both SAML and OIDC eventually?",
+        a: "Most B2B SaaS products selling into a mix of enterprise and mid-market accounts end up supporting both within their first several enterprise deals. Very few stay single-protocol once they move upmarket.",
+      },
+      {
+        q: "Is SAML outdated compared to OIDC?",
+        a: "Functionally the two are close to parity for enterprise SSO today. SAML is older and XML-based, OIDC is newer and JSON-based, but plenty of large, well-run identity providers run SAML in production and will keep doing so for as long as their customers' IT teams standardize on it.",
+      },
+      {
+        q: "Can one identity provider speak both protocols to us?",
+        a: "Yes. Okta, Microsoft Entra ID and most other enterprise identity providers support both SAML and OIDC connections, often to the same application, so the choice is about what your application accepts, not what the buyer's identity provider can send.",
+      },
+      {
+        q: "Does SCIM provisioning depend on which protocol we pick?",
+        a: "No. SCIM (user and group provisioning) is a separate standard from both SAML and OIDC, and is usually requested, implemented and billed independently of which SSO protocol a customer uses.",
+      },
+    ],
+    sources: [
+      {
+        title: "Clerk: How to add SSO and SAML to my SaaS product (series)",
+        url: "https://clerk.com/articles/how-to-add-sso-and-saml-to-my-saas-product",
+      },
+      {
+        title: "SSOJet: SAML vs OIDC vs OAuth 2.0, 12 differences for B2B engineering teams",
+        url: "https://ssojet.com/blog/saml-vs-oidc-vs-oauth-2-0-12-differences-every-b2b-engineering-team-should-know",
+      },
+      {
+        title: "Keycloak: official documentation (identity provider protocols)",
+        url: "https://www.keycloak.org/documentation",
+      },
+    ],
+    service: "identity-access-management",
+  },
 ];
 
 export const blogPost = (slug: string) => blogPosts.find((p) => p.slug === slug);
