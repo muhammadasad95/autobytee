@@ -729,6 +729,124 @@ using (
     ],
   },
   {
+    slug: "mcp-server-authentication",
+    name: "Secure Login for MCP Servers & AI Connectors",
+    icon: "shield",
+    metaTitle: "MCP Server Authentication: OAuth and SSO",
+    metaDescription:
+      "Your MCP server runs on a shared API key? We add OAuth sign-in, company SSO, per-user permissions and audit logs, so it works in ChatGPT and Claude.",
+    h1: "Your product works with AI assistants. Now give it",
+    accent: "a login that business customers accept.",
+    intro:
+      "Autobytee adds secure sign-in to MCP servers and AI connectors: OAuth 2.1, company single sign-on, permissions for each tool and a record of who did what. It is for SaaS companies that have opened their product to ChatGPT, Claude or Copilot.",
+    detail:
+      "Many first versions ask users to paste an API key. That is quick to ship, but ChatGPT cannot send a custom API key, and one shared key cannot tell your customer which employee did what. We add a proper sign-in to the server you already have. Our team runs an identity platform with more than a million logins a day.",
+    need: "Identity & access",
+    ctaLabel: "Get a connector check",
+    deliverables: [
+      { title: "Connector check", body: "We read your public setup guide, then your code with your permission, and list what stops a business customer from connecting, in order of importance." },
+      { title: "OAuth 2.1 sign-in", body: "Users connect by signing in to your product instead of copying a key. Built to the MCP authorization specification, with the discovery documents that AI assistants look for." },
+      { title: "Company single sign-on", body: "Your customer's staff sign in with Microsoft Entra ID, Okta or Google Workspace, and lose access when they leave the company." },
+      { title: "Permissions for each tool", body: "Reading a record and deleting one should not need the same permission. We split your tools into scopes and check them on the server." },
+      { title: "Separated customer data", body: "Every tool call tied to one user and one customer organisation, with automated tests that try to cross the line." },
+      { title: "Audit log", body: "Who connected, which tool ran, on which record and when, in a form your customer's admin can search and export." },
+    ],
+    fits: [
+      { title: "SaaS companies with an API-key connector", body: "Developers can use it, but customers ask when it will work in ChatGPT, or IT won't approve a shared key." },
+      { title: "Teams about to launch a connector", body: "You want sign-in and permissions right the first time, before customers depend on a key you later have to withdraw." },
+      { title: "Companies with an internal MCP server", body: "Staff already reach company data through AI tools, and security wants to know who can see what." },
+    ],
+    proof: {
+      figure: "1M+",
+      label: "logins a day on one identity platform",
+      line: "Our team designed and runs an enterprise multi-tenant identity platform with millions of users across 15 applications, for a company that operates in 150 countries.",
+    },
+    codeSample: {
+      line: "The difference between a shared key and a real sign-in, in a small Node.js server. The first version lets the right key in but has no idea who is using it. The second knows the user, and refuses a token that was made for another app.",
+      before: {
+        title: "One shared key, nobody identified",
+        code: `app.post("/mcp", (req, res) => {
+  const key = req.get("x-api-key");
+  if (key !== process.env.MCP_KEY) {
+    return res.sendStatus(401);
+  }
+  return runTool(req, res);
+});`,
+      },
+      after: {
+        title: "A signed-in user on every call",
+        code: `async function signedInUser(req) {
+  const token = (req.get("authorization") ?? "")
+    .replace(/^Bearer /, "");
+  try {
+    const { payload } = await jwtVerify(token, signingKeys, {
+      issuer: "https://login.example.com",
+      audience: "https://mcp.example.com/mcp",
+    });
+    return payload.sub;
+  } catch {
+    return undefined;
+  }
+}
+
+app.post("/mcp", async (req, res) => {
+  const user = await signedInUser(req);
+  if (!user) {
+    const info = "https://mcp.example.com"
+      + "/.well-known/oauth-protected-resource/mcp";
+    res.set("WWW-Authenticate",
+      \`Bearer resource_metadata="\${info}"\`);
+    return res.sendStatus(401);
+  }
+  return runTool(req, res, user);
+});`,
+      },
+      note: "We ran both versions with two test users. The first answered both and could not tell them apart. The second named each user, and refused an expired token, a token from another issuer, a token made for another app and the old shared key. A full setup also needs the discovery document this reply points to, plus a permission check on each tool.",
+    },
+    stack: ["Model Context Protocol", "OAuth 2.1", "OpenID Connect", "Keycloak", "SAML 2.0", "SCIM", "Microsoft Entra ID", "Okta", "Node.js", "TypeScript", "Python"],
+    work: ["enterprise-iam", "school-management-system", "cyrren-psx"],
+    sources: [
+      { label: "Model Context Protocol: authorization specification (28 July 2026)", href: "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization" },
+      { label: "OpenAI: authentication for ChatGPT", href: "https://developers.openai.com/plugins/build/auth" },
+      { label: "Claude: authentication for connectors", href: "https://claude.com/docs/connectors/building/authentication" },
+      { label: "Keycloak: using Keycloak with MCP", href: "https://www.keycloak.org/securing-apps/mcp-authz-server" },
+    ],
+    faqs: [
+      {
+        q: "Does an MCP server need OAuth?",
+        a: "The MCP specification makes authorization optional. If your server handles customer data over the web and you do add sign-in, the specification describes OAuth 2.1. In practice the AI assistants decide it for you: ChatGPT needs OAuth for any server that requires users to sign in.",
+      },
+      {
+        q: "Can ChatGPT connect to an MCP server with an API key?",
+        a: "Not with your own key. OpenAI's documentation says ChatGPT cannot present custom API keys. It supports OAuth, or servers that need no sign-in at all. Some other tools, mainly those for developers, can send a key in a request header.",
+      },
+      {
+        q: "Can Claude connect with an API key?",
+        a: "In some cases. Claude supports OAuth by default. Sending a fixed key in a request header is also possible, but availability has been limited, so check Claude's current documentation. When an organisation adds one key, everyone there shares it, so your server cannot tell which person is calling.",
+      },
+      {
+        q: "Can we keep API keys for our developers?",
+        a: "Yes. Many products offer both: sign-in for people using an AI assistant, and keys for scripts and servers. We keep your current keys working while customers move over.",
+      },
+      {
+        q: "Does Keycloak work with MCP?",
+        a: "Yes, with some setup. Keycloak's own documentation covers MCP. One part of the newer specification, called resource indicators, is marked experimental there, so we either switch it on and test it or set the token audience another way. If you use Auth0, Okta, Entra ID or your own login, we work with that instead.",
+      },
+      {
+        q: "Do you build the MCP server too?",
+        a: "We can. If you already have one, we leave the tools as they are and work on sign-in, permissions and logging.",
+      },
+      {
+        q: "Will you test our server without asking?",
+        a: "No. Before you give written permission we only read what is public, such as your setup guide and changelog. We never call your tools to prove a point.",
+      },
+      {
+        q: "Have you done this for an MCP server before?",
+        a: "As a package for AI connectors, this is a new service. The work inside it isn't: OAuth, single sign-on, permissions and audit trails are what our team builds and runs every day. We start with a small, fixed-price check so you can judge us on your own product first.",
+      },
+    ],
+  },
+  {
     slug: "web-mobile-apps",
     name: "Web & Mobile Applications",
     icon: "app",
