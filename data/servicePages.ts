@@ -39,6 +39,8 @@ export type ServicePage = {
   samples?: { src: string; poster: string; title: string; caption: string }[];
   /** Optional wide (16:9) demo video, shown near the top of the page. */
   demo?: { src: string; poster: string; alt: string; line: string };
+  /** Optional live demo the visitor can use on the page. */
+  liveDemo?: { src: string; poster: string; title: string; line: string };
   faqs: { q: string; a: string }[];
 };
 
@@ -191,10 +193,16 @@ export const servicePages: ServicePage[] = [
     proof: {
       figure: "24/7",
       label: "answers on your website",
-      line: "Sara is live now as an AI front desk for property agencies, clinics and schools. On a call, we can set her up with one of your own listings so you see real answers.",
+      line: "Try Sara on this page with a sample agency. On a call, we can set her up with one of your own listings so you see real answers.",
     },
     stack: ["Workers AI", "Cloudflare Pages", "Cloudflare D1", "Cloudflare KV", "WhatsApp webhooks"],
     work: ["ai-chatbot", "business-websites"],
+    liveDemo: {
+      src: "https://sara-chat.autobytee.com/us?demo=usrealty",
+      poster: "/work/ai-chatbot/usrealty.webp",
+      title: "Sara live demo: sample real estate agency",
+      line: "You are the renter or buyer. Ask about a home, the rent or the pet rules, then book a showing and watch it appear in the front desk register. Cedar Lane Realty is a sample agency with sample listings. Chats are saved, so please use a made-up name.",
+    },
     faqs: [
       {
         q: "What does an AI chatbot do for a property manager?",
@@ -253,10 +261,16 @@ export const servicePages: ServicePage[] = [
     proof: {
       figure: "24/7",
       label: "answers for patients",
-      line: "Sara is live now as an AI front desk for clinics, schools and property agencies. On a call, we can set her up with your own treatments and hours so you see real answers.",
+      line: "Try Sara on this page with a sample office. On a call, we can set her up with your own treatments and hours so you see real answers.",
     },
     stack: ["Workers AI", "Cloudflare Pages", "Cloudflare D1", "Cloudflare KV", "WhatsApp webhooks"],
     work: ["ai-chatbot", "business-websites"],
+    liveDemo: {
+      src: "https://sara-chat.autobytee.com/us?demo=usdental",
+      poster: "/work/ai-chatbot/usdental.webp",
+      title: "Sara live demo: sample dental office",
+      line: "You are the patient. Ask about prices or hours, then book an appointment and watch it appear in the front desk register. Maple Row Dental is a sample office with sample prices. Chats are saved, so please use a made-up name.",
+    },
     faqs: [
       {
         q: "What does an AI chatbot do for a dental clinic?",

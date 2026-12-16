@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Calendar, Check, Container, Glyph, Plus } from "@/components/ui";
+import { LiveDemo } from "@/components/LiveDemo";
 import { projects } from "@/data/projects";
 import { servicePage, servicePages, servicePath } from "@/data/servicePages";
 import { assurances, booking, site } from "@/data/site";
@@ -138,6 +139,18 @@ export default async function ServicePageView({ params }: Props) {
           </ul>
         </Container>
       </header>
+
+      {page.liveDemo && (
+        <section className="border-t border-line py-14 md:py-20">
+          <Container>
+            <h2 className="display text-[clamp(1.8rem,3.4vw,2.6rem)]">
+              Try Sara <em>yourself</em>
+            </h2>
+            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-soft">{page.liveDemo.line}</p>
+            <LiveDemo src={page.liveDemo.src} poster={page.liveDemo.poster} title={page.liveDemo.title} />
+          </Container>
+        </section>
+      )}
 
       {page.demo && (
         <section className="border-t border-line py-14 md:py-20">
