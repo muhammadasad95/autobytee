@@ -206,6 +206,28 @@ export default async function ServicePageView({ params }: Props) {
         </Container>
       </section>
 
+      {page.codeSample && (
+        <section className="border-t border-line py-14 md:py-20">
+          <Container>
+            <h2 className="display text-[clamp(1.8rem,3.4vw,2.6rem)]">
+              Before and <em>after</em>
+            </h2>
+            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-soft">{page.codeSample.line}</p>
+            <div className="mt-9 grid gap-5 lg:grid-cols-2">
+              {[page.codeSample.before, page.codeSample.after].map((sample) => (
+                <figure key={sample.title} className="card min-w-0 p-6">
+                  <figcaption className="font-semibold">{sample.title}</figcaption>
+                  <pre tabIndex={0} aria-label={sample.title} className="mt-4 overflow-x-auto font-mono text-sm leading-relaxed">
+                    <code>{sample.code}</code>
+                  </pre>
+                </figure>
+              ))}
+            </div>
+            <p className="mt-6 max-w-3xl leading-relaxed text-soft">{page.codeSample.note}</p>
+          </Container>
+        </section>
+      )}
+
       {page.samples && page.samples.length > 0 && (
         <section className="border-t border-line py-14 md:py-20">
           <Container>
@@ -306,6 +328,19 @@ export default async function ServicePageView({ params }: Props) {
                   <p className="max-w-2xl px-5 pb-6 text-lg leading-relaxed text-soft md:px-7">{item.a}</p>
                 </details>
               ))}
+              {page.sources && (
+                <p className="px-5 pt-4 text-sm leading-relaxed text-soft md:px-7">
+                  Sources:{" "}
+                  {page.sources.map((source, i) => (
+                    <span key={source.href}>
+                      {i > 0 && "; "}
+                      <a href={source.href} target="_blank" rel="noreferrer" className="link-line">
+                        {source.label}
+                      </a>
+                    </span>
+                  ))}
+                </p>
+              )}
             </div>
           </div>
         </Container>

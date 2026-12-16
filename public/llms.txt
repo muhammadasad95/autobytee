@@ -15,6 +15,7 @@ Key facts: the partners run an identity platform with millions of users and more
 - [Workflow automation](https://autobytee.com/services/workflow-automation)
 - [Identity and access management](https://autobytee.com/services/identity-access-management)
 - [Keycloak consulting](https://autobytee.com/services/keycloak-consulting)
+- [Atlassian Connect to Forge migration](https://autobytee.com/services/atlassian-forge-migration): moves Jira and Confluence Cloud apps from Connect to Forge, starting with the Forge manifest and a published migration plan. Connect support ends 31 January 2027
 - [Web and mobile apps](https://autobytee.com/services/web-mobile-apps)
 - [SaaS and B2B portals](https://autobytee.com/services/saas-b2b-portals)
 - [Business websites](https://autobytee.com/services/business-websites)

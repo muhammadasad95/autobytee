@@ -41,6 +41,10 @@ export type ServicePage = {
   demo?: { src: string; poster: string; alt: string; line: string };
   /** Optional live demo the visitor can use on the page. */
   liveDemo?: { src: string; poster: string; title: string; line: string };
+  /** Optional before/after code sample, shown as proof of how the work is done. */
+  codeSample?: { line: string; before: { title: string; code: string }; after: { title: string; code: string }; note: string };
+  /** Optional page that sources the facts on this page. */
+  sources?: { label: string; href: string }[];
   faqs: { q: string; a: string }[];
 };
 
@@ -515,6 +519,109 @@ export const servicePages: ServicePage[] = [
       {
         q: "Can Keycloak handle a large number of logins?",
         a: "Yes, when it is set up for it. The platform we run handles more than a million logins a day. Caching, sessions, database and cluster settings all matter, and we tune them to your load.",
+      },
+    ],
+  },
+  {
+    slug: "atlassian-forge-migration",
+    name: "Atlassian Connect to Forge Migration",
+    icon: "ship",
+    metaTitle: "Atlassian Connect to Forge Migration Service",
+    metaDescription:
+      "Move your Jira or Confluence app from Connect to Forge before support ends on 31 January 2027. Manifest first, then modules. Fixed price, by milestone.",
+    h1: "Atlassian Connect to Forge migration,",
+    accent: "before support ends on 31 January 2027.",
+    intro:
+      "Autobytee moves Jira and Confluence Cloud apps from Atlassian Connect to Forge. We start by getting your existing listing onto a Forge manifest, so you can ship updates and publish a migration plan again, then move the modules one at a time.",
+    detail:
+      "Since March 2026, an app with a Connect descriptor cannot receive updates. After 31 January 2027, Atlassian will fix only critical security problems in Connect. Installed apps do not switch off that day, but features can be removed with little notice, and admins already see warnings about Connect apps.",
+    need: "SaaS or portal",
+    ctaLabel: "Get a migration plan",
+    deliverables: [
+      { title: "App review", body: "We read your descriptor and code, list every module, scope, webhook and data store, and mark what has a Forge equivalent and what needs a different approach." },
+      { title: "Forge manifest", body: "Your app on a Forge manifest with the same app key, so the Marketplace listing, installs and reviews carry on. Your current server can keep running behind it." },
+      { title: "Migration plan for customers", body: "A public plan page and the migration module in your manifest, so admins see your own message and not the generic Connect warning." },
+      { title: "Module-by-module move", body: "Panels, macros, custom fields, workflow rules and webhooks replaced with Forge modules in an order that keeps the app working." },
+      { title: "Customer data", body: "Existing data read and carried over, with tests that use data in the old format before anything goes live." },
+      { title: "Testing and release", body: "Automated tests, a check on a development site, release notes, and help with the Marketplace submission from your account." },
+    ],
+    fits: [
+      { title: "Small Marketplace vendors", body: "Your app still earns, but there is no time to rebuild it on a new platform while you support customers." },
+      { title: "SaaS companies with a Jira or Confluence integration", body: "The connector was built years ago and whoever wrote it has moved on. Your customers still rely on it." },
+      { title: "Companies with a private Connect app", body: "An internal app that your team depends on, now marked as legacy on the Connected Apps page." },
+    ],
+    proof: {
+      figure: "837",
+      label: "cloud apps still listed on Connect",
+      line: "We read all 8,507 public cloud listings on the Atlassian Marketplace on 16 December 2026. 837 were still marked as Connect apps, from 549 vendors. 395 of those vendors had no app moved yet.",
+    },
+    codeSample: {
+      line: "We took a small sample app of our own, a release checklist on every Jira issue, through both steps. This is its panel before and after. The module key stays the same.",
+      before: {
+        title: "Connect descriptor (JSON)",
+        code: `"jiraIssueContents": [{
+  "key": "checklist-panel",
+  "name": { "value": "Release checklist" },
+  "target": {
+    "type": "web_panel",
+    "url": "/panel?issueKey={issue.key}"
+  }
+}]`,
+      },
+      after: {
+        title: "Forge manifest (YAML)",
+        code: `app:
+  connect:
+    key: com.autobytee.release-checklist
+modules:
+  jira:issuePanel:
+    - key: checklist-panel
+      title: Release checklist
+      resource: panel
+      resolver:
+        function: resolver`,
+      },
+      note: "Atlassian's own adoption checker reports no Connect modules or scopes left in the sample. It passes our automated tests, including reading data saved in an old format. It is a demonstration and is not listed on the Marketplace.",
+    },
+    stack: ["Forge", "Forge Remote", "Custom UI", "UI Kit", "Atlassian Connect", "Jira Cloud", "Confluence Cloud", "Node.js", "TypeScript", "React"],
+    work: ["enterprise-iam", "cyrren-psx"],
+    sources: [
+      { label: "Atlassian: getting ready for Connect end of support", href: "https://www.atlassian.com/blog/developer/getting-ready-for-connect-end-of-support" },
+      { label: "Atlassian: how customers see Connect messages", href: "https://developer.atlassian.com/platform/adopting-forge-from-connect/connect-eos-customer-messaging/" },
+      { label: "Atlassian: adopting Forge from Connect", href: "https://developer.atlassian.com/platform/adopting-forge-from-connect/how-to-adopt/" },
+    ],
+    faqs: [
+      {
+        q: "Will my Connect app stop working on 31 January 2027?",
+        a: "Not on that day. Atlassian says installed apps will not stop automatically. After that date it will fix only critical security problems in Connect, and Connect features can be removed with little notice, so the risk of something breaking grows over time.",
+      },
+      {
+        q: "Can the whole move be finished before the deadline?",
+        a: "For a small app, possibly. For a larger one, probably not, and we will tell you so after the review. The useful first target is the Forge manifest and a published migration plan. That lets you ship updates again and shows customers where you stand, while the modules move in stages.",
+      },
+      {
+        q: "Do I lose my installs, reviews or customer data?",
+        a: "No, if the move is done on the existing listing. The Forge app keeps the original Connect app key, which ties it to your current installs and data. New permissions may need an admin to approve the update.",
+      },
+      {
+        q: "Do I have to give up my own server?",
+        a: "No. Forge Remote lets a Forge app keep using your existing backend. You can move to running fully on Atlassian later, if it suits the app.",
+      },
+      {
+        q: "Does this cover Bitbucket apps?",
+        a: "Atlassian's step-by-step route from Connect to Forge is for Jira and Confluence apps. A Bitbucket Connect app needs a separate Forge build, which we can scope for you.",
+      },
+      {
+        q: "Have you moved a Marketplace app for a client yet?",
+        a: "Not yet. Forge migration is a new service for us, and the sample on this page is our own. That is why we start with a small, fixed-price review: you see how we work on your code before you commit to the rest.",
+      },
+      {
+        q: "Who owns the code and the listing?",
+        a: "You do. The app stays under your Atlassian developer account and your Marketplace vendor profile, and we work with the access you give us.",
+      },
+      {
+        q: "Are you part of Atlassian?",
+        a: "No. Autobytee is an independent software studio. Atlassian, Jira, Confluence, Bitbucket and Forge are names that belong to Atlassian.",
       },
     ],
   },
