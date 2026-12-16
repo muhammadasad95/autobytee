@@ -68,6 +68,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/tools/enterprise-readiness-checker" className={link}>
+                  Enterprise readiness checker
+                </Link>
+              </li>
+              <li>
                 <Link href="/privacy" className={link}>
                   Privacy Policy
                 </Link>

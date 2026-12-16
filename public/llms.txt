@@ -4,6 +4,10 @@
 
 Key facts: the partners run an identity platform with millions of users and more than 1 million logins a day, serving a company in 150 countries. Around 300 websites built. Own products: Cyrren PSX, Sara (AI agents) and Smart School. Contact: contact@autobytee.com. Book a call: https://calendly.com/autobytee/30min
 
+## Free tools
+
+- [Enterprise readiness checker](https://autobytee.com/tools/enterprise-readiness-checker): 10 questions that score how ready a SaaS product is for enterprise buyers (SSO, separated customer data, roles, audit logs, SCIM, MFA, AI connector sign-in, backups, security answers, data export) and list what to fix first
+
 ## Services
 
 - [All services](https://autobytee.com/services): overview of everything Autobytee builds

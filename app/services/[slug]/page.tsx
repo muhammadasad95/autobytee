@@ -175,6 +175,20 @@ export default async function ServicePageView({ params }: Props) {
         </section>
       )}
 
+      {page.need === "Identity & access" && page.slug !== "atlassian-forge-migration" && (
+        <section className="border-t border-line py-10">
+          <Container>
+            <p className="max-w-3xl text-lg leading-relaxed text-soft">
+              Not sure what a larger buyer will ask for?{" "}
+              <Link href="/tools/enterprise-readiness-checker" className="link-line text-fg">
+                Take the free 10-question readiness check
+              </Link>
+              .
+            </p>
+          </Container>
+        </section>
+      )}
+
       <section className="border-t border-line bg-surface py-14 md:py-20">
         <Container>
           <h2 className="display text-[clamp(1.8rem,3.4vw,2.6rem)]">
