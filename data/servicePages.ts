@@ -91,6 +91,68 @@ export const servicePages: ServicePage[] = [
     ],
   },
   {
+    slug: "insurance-ai-voice-agent",
+    name: "AI Agents for Insurance",
+    icon: "chat",
+    metaTitle: "AI Voice Agent for Insurance Agencies: After-Hours",
+    metaDescription:
+      "AI voice and chat agent that answers insurance calls after hours, takes claim and quote details, gives the right carrier number and sends your team a summary.",
+    h1: "AI voice agents for insurance agencies,",
+    accent: "for the calls that come after five.",
+    intro:
+      "Many agency websites send clients to the carrier once the office closes. Autobytee sets up and runs AI voice and chat agents that answer instead: they take the details, point claims to the right carrier and leave your team a summary for the morning.",
+    detail:
+      "The agent works from facts you approve: your hours, your carriers and their claim numbers, the lines you write and the questions you want asked. It tells callers it is an AI, does not bind or change coverage, and hands over to your staff when a person is needed.",
+    need: "AI agent",
+    ctaLabel: "Request an insurance demo",
+    deliverables: [
+      { title: "After-hours answering", body: "Evenings, weekends and holidays covered by voice, website chat or both, starting with the hours your office is closed." },
+      { title: "Claim details and carrier routing", body: "The agent takes down what happened, gives the client the correct carrier claims number and records the call for your team." },
+      { title: "Quote intake", body: "It asks the questions your producers need for each line, so the enquiry is ready to work on when the office opens." },
+      { title: "Coverage answers with the clause", body: "Where you supply policy documents, answers come only from them, with the clause shown beside the answer in the browser." },
+      { title: "Morning summary", body: "Each conversation is written up with the caller's details and what they need, so nobody starts the day working through voicemail." },
+      { title: "Set up and run for you", body: "We configure the agent, test it with your team, review conversations and update its answers as your carriers and hours change." },
+    ],
+    fits: [
+      { title: "Independent agencies", body: "Small teams that cannot staff the phone at night, but do not want a new enquiry to go to whoever answers first." },
+      { title: "Commercial and trucking agencies", body: "Clients who work evenings and weekends and need a quote started or a policy question answered outside office hours." },
+      { title: "Insurers and brokers", body: "Teams that repeat the same coverage, quote and claim-status answers all day and want every answer traceable to its source." },
+    ],
+    proof: {
+      figure: "~1 s",
+      label: "from question to answer in our demo",
+      line: "Sara, our own insurance agent demo, answers coverage questions from the policy documents with the clause on screen, prices quotes from the rate table and checks claim status by claim number.",
+    },
+    stack: ["LiveKit Agents", "Deepgram", "Cartesia", "GPT-4.1 mini", "Node.js", "Next.js", "TypeScript"],
+    work: ["sara-ai-insurance-agent", "ai-chatbot"],
+    faqs: [
+      {
+        q: "What is an AI voice agent for an insurance agency?",
+        a: "It is software that answers calls or website conversations in natural speech. For an agency, it takes claim and quote details, gives out the right carrier number, answers approved questions and passes everything to your staff in a written summary.",
+      },
+      {
+        q: "Can the agent bind or change coverage?",
+        a: "No. It collects the details and tells the caller that a licensed member of your team will follow up. Binding, changes and advice stay with your staff.",
+      },
+      {
+        q: "What happens when a client calls with a claim at night?",
+        a: "The agent takes down what happened, gives the carrier's claims number from the list you approve, and leaves your team a summary. For an emergency, it tells the caller to contact emergency services first.",
+      },
+      {
+        q: "Will callers know they are talking to an AI?",
+        a: "Yes. The agent says so at the start of the conversation, and it can pass the caller to a person or take a message for one.",
+      },
+      {
+        q: "Will it make up answers about coverage?",
+        a: "It is built not to. Coverage answers come only from the documents you supply, prices come from your rate table, and when it has no approved answer it hands the question to your team.",
+      },
+      {
+        q: "How do we start?",
+        a: "Book a 30-minute call. We look at when calls go unanswered and what callers ask for, then send a fixed scope, a timeline and a price in writing.",
+      },
+    ],
+  },
+  {
     slug: "workflow-automation",
     name: "Workflow Automation & Internal Tools",
     icon: "automation",
