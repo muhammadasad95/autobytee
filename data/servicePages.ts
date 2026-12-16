@@ -153,6 +153,130 @@ export const servicePages: ServicePage[] = [
     ],
   },
   {
+    slug: "real-estate-ai-chatbot",
+    name: "AI Chatbot for Real Estate",
+    icon: "chat",
+    metaTitle: "AI Chatbot for Real Estate & Property Managers",
+    metaDescription:
+      "An AI front desk for property managers and real estate agencies. It answers rental questions from facts you approve, takes viewing requests and alerts staff.",
+    h1: "AI chatbot for real estate and property management,",
+    accent: "for the enquiries that arrive after work.",
+    intro:
+      "Renters and buyers often look at listings in the evening, when the office is closed. Sara, the AI front desk built by Autobytee, answers on your website and messaging number, takes the viewing request and alerts your staff.",
+    detail:
+      "Sara answers only from the facts you approve: rent, deposits, pet rules, availability and office hours. If a fact is missing, she says the office will confirm and hands the question over. You change the facts yourself, and she uses the change within a minute.",
+    need: "AI agent",
+    ctaLabel: "Request a property demo",
+    deliverables: [
+      { title: "Viewing requests", body: "Sara collects the renter or buyer's details, the property and a preferred time, and adds the request to your front desk register." },
+      { title: "Answers about a listing", body: "Rent, deposit, rooms, pets, parking and area, taken from your own fact sheet and never guessed." },
+      { title: "Staff alerts", body: "Up to five staff numbers are told when a request comes in, so someone can follow up first thing." },
+      { title: "Website and messaging", body: "One line of code adds her to your website. She can also answer on your business messaging number." },
+      { title: "Every language your renters write in", body: "Sara replies in the language the customer uses, without a separate setup for each one." },
+      { title: "Dashboard for your team", body: "Every chat and request in one place, with search and an Excel download." },
+    ],
+    fits: [
+      { title: "Property management companies", body: "Renters who find a home at eight in the evening can ask about it and request a showing straight away." },
+      { title: "Real estate agencies", body: "Buyers get an answer while they are still looking at the listing, and your agents get their details." },
+      { title: "Small rental teams", body: "Offices with a few people on the phones, where a missed call can mean a lost tenant." },
+    ],
+    proof: {
+      figure: "24/7",
+      label: "answers on your website",
+      line: "Sara is live now as an AI front desk for property agencies, clinics and schools. The public demo uses sample businesses, so you can try her before you talk to us.",
+    },
+    stack: ["Workers AI", "Cloudflare Pages", "Cloudflare D1", "Cloudflare KV", "WhatsApp webhooks"],
+    work: ["ai-chatbot", "business-websites"],
+    faqs: [
+      {
+        q: "What does an AI chatbot do for a property manager?",
+        a: "It answers questions about your rentals at any hour from facts you approve, takes viewing requests with the renter's details, and alerts your staff so they can confirm the time.",
+      },
+      {
+        q: "Can it book a viewing by itself?",
+        a: "It takes the request and passes it to your team, who confirm it. If you want it to write straight to a calendar, we scope that connection with you.",
+      },
+      {
+        q: "What happens when it does not know the answer?",
+        a: "It says the office will confirm and hands the question to your staff. It does not guess a rent, a deposit or a rule.",
+      },
+      {
+        q: "Does it decide who can rent a property?",
+        a: "No. It answers questions and takes requests. Screening, approvals and lease decisions stay with your team.",
+      },
+      {
+        q: "Can it handle maintenance emergencies?",
+        a: "It can give tenants the emergency number you approve and pass the message to staff. It does not replace your emergency line.",
+      },
+      {
+        q: "How do we start?",
+        a: "Book a 30-minute call. We look at what renters ask and when, then send a fixed scope, a timeline and a price in writing.",
+      },
+    ],
+  },
+  {
+    slug: "dental-ai-chatbot",
+    name: "AI Chatbot for Dental Clinics",
+    icon: "chat",
+    metaTitle: "AI Chatbot for Dental Clinics: 24/7 Front Desk",
+    metaDescription:
+      "An AI front desk for dental clinics. It answers treatment, fee and hours questions from facts you approve, takes appointment requests and alerts your staff.",
+    h1: "AI chatbot for dental clinics,",
+    accent: "a front desk that stays open.",
+    intro:
+      "When a patient messages after closing time, the enquiry often waits until morning. Sara, the AI front desk built by Autobytee, answers on your website and messaging number, takes the appointment request and alerts your staff.",
+    detail:
+      "Sara answers only from the facts you approve: treatments, fees, insurance accepted, opening hours and directions. She never guesses a fee and does not give a diagnosis. Anything clinical, or any question she has no approved answer for, goes to your team.",
+    need: "AI agent",
+    ctaLabel: "Request a dental demo",
+    deliverables: [
+      { title: "Appointment requests", body: "Sara collects the patient's name, number, reason for the visit and preferred time, and fills in your front desk register." },
+      { title: "Fees, treatments and timings", body: "Answers from your own fact sheet. If a fee is not listed, she says the clinic will confirm it." },
+      { title: "Staff alerts", body: "Up to five staff numbers are told about a new request, so the first call of the day is already lined up." },
+      { title: "Website and messaging", body: "One line of code adds her to your website. She can also answer on your business messaging number." },
+      { title: "Multilingual replies", body: "Patients write in the language they are comfortable with, and Sara answers in it." },
+      { title: "Dashboard you control", body: "See every chat and request, and change a fee or timing yourself. Sara uses the change within a minute." },
+    ],
+    fits: [
+      { title: "Single practices", body: "One receptionist cannot answer the phone, greet patients and reply to messages at the same time." },
+      { title: "Groups with several clinics", body: "Patients get the right hours, address and services for the branch they ask about." },
+      { title: "Clinics running ads", body: "People who click an ad in the evening get an answer then, instead of a form and a wait." },
+    ],
+    proof: {
+      figure: "24/7",
+      label: "answers for patients",
+      line: "Sara is live now as an AI front desk for clinics, schools and property agencies. The public demo includes a sample dental clinic, so you can ask her about a treatment fee yourself.",
+    },
+    stack: ["Workers AI", "Cloudflare Pages", "Cloudflare D1", "Cloudflare KV", "WhatsApp webhooks"],
+    work: ["ai-chatbot", "business-websites"],
+    faqs: [
+      {
+        q: "What does an AI chatbot do for a dental clinic?",
+        a: "It answers patients' questions about treatments, fees, insurance and hours from facts the clinic approves, takes appointment requests at any time and alerts staff to confirm them.",
+      },
+      {
+        q: "Does it give dental advice?",
+        a: "No. It does not diagnose or recommend treatment. Clinical questions go to your team, and for an emergency it gives the instructions and number you approve.",
+      },
+      {
+        q: "Will it make up a price?",
+        a: "It is built not to. Fees come only from your fact sheet. If one is missing, Sara says the clinic will confirm it and passes the question on.",
+      },
+      {
+        q: "How is patient information handled?",
+        a: "We agree what the assistant may ask for, where chats are stored and for how long before anything goes live. Tell us which privacy rules apply to your clinic, and we scope the setup around them.",
+      },
+      {
+        q: "Do we need a new website?",
+        a: "No. Sara is added to your existing site with one line of code. If you want a new site as well, we build those too.",
+      },
+      {
+        q: "How do we start?",
+        a: "Book a 30-minute call. We look at what patients ask and when, then send a fixed scope, a timeline and a price in writing.",
+      },
+    ],
+  },
+  {
     slug: "workflow-automation",
     name: "Workflow Automation & Internal Tools",
     icon: "automation",

@@ -9,6 +9,8 @@ Key facts: the partners run an identity platform with millions of users and more
 - [All services](https://autobytee.com/services): overview of everything Autobytee builds
 - [AI agents](https://autobytee.com/services/ai-agents)
 - [AI voice agents for insurance agencies](https://autobytee.com/services/insurance-ai-voice-agent): after-hours calls, claim details, quote intake and carrier routing
+- [AI chatbot for real estate and property managers](https://autobytee.com/services/real-estate-ai-chatbot): rental questions, viewing requests and staff alerts
+- [AI chatbot for dental clinics](https://autobytee.com/services/dental-ai-chatbot): treatment, fee and hours questions, appointment requests and staff alerts
 - [Workflow automation](https://autobytee.com/services/workflow-automation)
 - [Identity and access management](https://autobytee.com/services/identity-access-management)
 - [Keycloak consulting](https://autobytee.com/services/keycloak-consulting)
