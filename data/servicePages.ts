@@ -626,6 +626,109 @@ modules:
     ],
   },
   {
+    slug: "ai-built-saas-enterprise-readiness",
+    name: "Enterprise Readiness for AI-Built SaaS",
+    icon: "platform",
+    metaTitle: "Enterprise Readiness for AI-Built SaaS: SSO, Audit",
+    metaDescription:
+      "Built your SaaS with Lovable, Bolt, Replit or Cursor, and a big customer wants SSO, separated data and audit logs? We add them to your app. Fixed price.",
+    h1: "You built it with AI. Now a big customer",
+    accent: "wants SSO and a security review.",
+    intro:
+      "Autobytee gets B2B products built with Lovable, Bolt, Replit, Cursor or Claude Code ready for larger customers: single sign-on, customer data kept apart, roles, audit logs and clear answers for the buyer's security team.",
+    detail:
+      "You keep your app and the tool you built it with. We work in your own code repository, add what the buyer's IT team asks for and test that one customer can never see another's data. Our team runs an identity platform with more than a million logins a day, so this is work we know well.",
+    need: "Identity & access",
+    ctaLabel: "Get a readiness check",
+    deliverables: [
+      { title: "Readiness check", body: "We read your code and database rules with your permission, then list what a buyer's security team is likely to ask, what you already have and what is missing, in order of importance." },
+      { title: "Single sign-on", body: "SAML 2.0 and OpenID Connect, so each customer signs in with their own Microsoft Entra ID, Okta or Google Workspace. Your current login can stay for everyone else." },
+      { title: "Separated customer data", body: "Every table and file store checked, database rules that tie each record to one customer organisation, and automated tests that try to cross the line." },
+      { title: "Roles and user management", body: "Admin, member and read-only roles checked on the server as well as on screen, with invitations, offboarding and SCIM user sync where a customer needs it." },
+      { title: "Audit logs", body: "A record of who did what and when, which your customer's admin can search and export." },
+      { title: "Security questionnaire support", body: "Help answering the buyer's questionnaire from what your product really does. Where the honest answer is \"not yet\", we give you a plan and a date." },
+    ],
+    fits: [
+      { title: "Founders with a large deal waiting", body: "The buyer likes the product, then IT sends a questionnaire or asks for single sign-on before anyone can sign." },
+      { title: "Founders who can't read all of their own code", body: "The app works and customers pay for it, but nobody has checked what happens when one customer goes looking for another's data." },
+      { title: "Small teams adding an enterprise plan", body: "You want to sell to bigger companies next year and need to know what has to be in place first." },
+    ],
+    proof: {
+      figure: "1M+",
+      label: "logins a day on one identity platform",
+      line: "Our team designed and runs an enterprise multi-tenant identity platform with millions of users across 15 applications, for a company that operates in 150 countries.",
+    },
+    codeSample: {
+      line: "One of the first things we check in an app built on Supabase is the rule that decides who can read each table. Both rules below look like security is switched on. Only the second one keeps customers apart.",
+      before: {
+        title: "Anyone can read every invoice",
+        code: `alter table invoices
+  enable row level security;
+
+create policy "Read invoices"
+on invoices for select
+using (true);`,
+      },
+      after: {
+        title: "Only your own organisation's invoices",
+        code: `alter table invoices
+  enable row level security;
+
+create policy "Read own organisation"
+on invoices for select
+to authenticated
+using (
+  organisation_id in (
+    select organisation_id
+    from memberships
+    where user_id = auth.uid()
+  )
+);`,
+      },
+      note: "We ran both rules on a small sample database with two customers. With the first, a visitor who wasn't signed in could read both customers' invoices. With the second, that visitor read none, and each signed-in user read only their own organisation's. A real app needs the same check on writes, file storage and server functions too.",
+    },
+    stack: ["Supabase", "PostgreSQL", "Keycloak", "SAML 2.0", "OpenID Connect", "SCIM", "Microsoft Entra ID", "Okta", "Next.js", "React", "Node.js", "TypeScript"],
+    work: ["enterprise-iam", "school-management-system", "cyrren-psx"],
+    sources: [
+      { label: "Supabase: SAML 2.0 single sign-on", href: "https://supabase.com/docs/guides/auth/enterprise-sso/auth-sso-saml" },
+      { label: "US National Vulnerability Database: CVE-2025-48757", href: "https://nvd.nist.gov/vuln/detail/CVE-2025-48757" },
+    ],
+    faqs: [
+      {
+        q: "Do I have to rebuild my app?",
+        a: "Usually not. Most of what a larger buyer asks for can be added to the app you have. If one part does need rebuilding, we show you why in the readiness check, before you pay for that work.",
+      },
+      {
+        q: "Can I keep using Lovable, Bolt, Replit or Cursor afterwards?",
+        a: "Yes. We work in your repository, leave written notes your AI tool can follow, and add automated tests that fail if a later change lets one customer see another's data.",
+      },
+      {
+        q: "How do I add SSO to an app built on Supabase?",
+        a: "Supabase supports SAML 2.0 single sign-on on its Pro plan and above. The switch is the easy part. Your app also has to send each company to the right sign-in, connect new users to the right organisation, and handle people who already have a password account, because Supabase doesn't link the two. We build and test those parts.",
+      },
+      {
+        q: "Are AI-built apps less secure?",
+        a: "Not always, but some mistakes are common. In 2025 a public vulnerability record, CVE-2025-48757, described apps generated with Lovable whose database rules let people who weren't signed in read or change data. The record is marked as disputed: Lovable's position is that each customer is responsible for protecting their own app's data. Either way, the rules in your app are yours to check.",
+      },
+      {
+        q: "Will this get us SOC 2 or ISO 27001?",
+        a: "No. An independent auditor does that. We put technical controls in place that those audits look at, such as access control and audit logs, and we won't tell a buyer you hold a certificate you don't have.",
+      },
+      {
+        q: "Will you test my app without asking?",
+        a: "No. Before you give written permission we only read what is public, such as your website, pricing page and help docs. We look at code or test the app only after you agree.",
+      },
+      {
+        q: "Have you done this for an AI-built app before?",
+        a: "As a package for AI-built products, this is a new service. The work inside it isn't: single sign-on, separated customer data, roles and audit trails are what our team builds and runs every day. We start with a small, fixed-price check so you can judge us on your own code first.",
+      },
+      {
+        q: "Who owns the code?",
+        a: "You do. Everything stays in your repository and your accounts, and we work with the access you give us.",
+      },
+    ],
+  },
+  {
     slug: "web-mobile-apps",
     name: "Web & Mobile Applications",
     icon: "app",
