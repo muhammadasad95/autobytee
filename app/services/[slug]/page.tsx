@@ -139,6 +139,29 @@ export default async function ServicePageView({ params }: Props) {
         </Container>
       </header>
 
+      {page.demo && (
+        <section className="border-t border-line py-14 md:py-20">
+          <Container>
+            <h2 className="display text-[clamp(1.8rem,3.4vw,2.6rem)]">
+              Watch it <em>work</em>
+            </h2>
+            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-soft">{page.demo.line}</p>
+            <video
+              controls
+              playsInline
+              preload="none"
+              poster={page.demo.poster}
+              width={1280}
+              height={720}
+              aria-label={page.demo.alt}
+              className="mt-9 h-auto w-full max-w-5xl rounded-2xl border border-line-mid bg-black"
+            >
+              <source src={page.demo.src} type="video/mp4" />
+            </video>
+          </Container>
+        </section>
+      )}
+
       <section className="border-t border-line bg-surface py-14 md:py-20">
         <Container>
           <h2 className="display text-[clamp(1.8rem,3.4vw,2.6rem)]">

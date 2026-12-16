@@ -37,6 +37,8 @@ export type ServicePage = {
   work: string[];
   /** Optional sample videos shown on the page (vertical 9:16). */
   samples?: { src: string; poster: string; title: string; caption: string }[];
+  /** Optional wide (16:9) demo video, shown near the top of the page. */
+  demo?: { src: string; poster: string; alt: string; line: string };
   faqs: { q: string; a: string }[];
 };
 
@@ -125,6 +127,12 @@ export const servicePages: ServicePage[] = [
     },
     stack: ["LiveKit Agents", "Deepgram", "Cartesia", "GPT-4.1 mini", "Node.js", "Next.js", "TypeScript"],
     work: ["sara-ai-insurance-agent", "ai-chatbot"],
+    demo: {
+      src: "/work/sara-ai-insurance-agent/demo.mp4",
+      poster: "/work/sara-ai-insurance-agent/poster.webp",
+      alt: "Demo of Sara, an AI insurance agent, answering a coverage question, pricing an auto quote and checking a claim",
+      line: "Under two minutes: Sara answers a coverage question with the policy clause on screen, prices an auto quote from the rate table and checks a claim. This is our own demo, with sample policies.",
+    },
     faqs: [
       {
         q: "What is an AI voice agent for an insurance agency?",
@@ -183,7 +191,7 @@ export const servicePages: ServicePage[] = [
     proof: {
       figure: "24/7",
       label: "answers on your website",
-      line: "Sara is live now as an AI front desk for property agencies, clinics and schools. The public demo uses sample businesses, so you can try her before you talk to us.",
+      line: "Sara is live now as an AI front desk for property agencies, clinics and schools. On a call, we can set her up with one of your own listings so you see real answers.",
     },
     stack: ["Workers AI", "Cloudflare Pages", "Cloudflare D1", "Cloudflare KV", "WhatsApp webhooks"],
     work: ["ai-chatbot", "business-websites"],
@@ -245,7 +253,7 @@ export const servicePages: ServicePage[] = [
     proof: {
       figure: "24/7",
       label: "answers for patients",
-      line: "Sara is live now as an AI front desk for clinics, schools and property agencies. The public demo includes a sample dental clinic, so you can ask her about a treatment fee yourself.",
+      line: "Sara is live now as an AI front desk for clinics, schools and property agencies. On a call, we can set her up with your own treatments and hours so you see real answers.",
     },
     stack: ["Workers AI", "Cloudflare Pages", "Cloudflare D1", "Cloudflare KV", "WhatsApp webhooks"],
     work: ["ai-chatbot", "business-websites"],
@@ -273,6 +281,69 @@ export const servicePages: ServicePage[] = [
       {
         q: "How do we start?",
         a: "Book a 30-minute call. We look at what patients ask and when, then send a fixed scope, a timeline and a price in writing.",
+      },
+    ],
+  },
+  {
+    slug: "white-label-ai-agents",
+    name: "White-Label AI Agents",
+    icon: "platform",
+    metaTitle: "White-Label AI Agents for Agencies & Software Firms",
+    metaDescription:
+      "Offer AI voice and chat agents under your own brand. Autobytee builds and runs them for web agencies, marketers and software vendors. You keep the client.",
+    h1: "White-label AI agents for agencies,",
+    accent: "sold under your brand.",
+    intro:
+      "When a client asks you for an AI agent that answers calls and chats, you can say yes. Autobytee builds and runs it behind your brand, so you can add it to your services without hiring an AI team.",
+    detail:
+      "You own the client relationship and set your own price. We handle setup, testing, monitoring and changes, and we only speak to your client if you ask us to. If you would rather just make an introduction, we also work by referral, with the terms agreed in writing.",
+    need: "AI agent",
+    ctaLabel: "Ask about partnering",
+    deliverables: [
+      { title: "Your brand on everything", body: "The agent, the dashboard and the documents your client sees carry your name." },
+      { title: "Voice and chat agents", body: "Website chat, messaging and real-time voice, set up for each client from facts they approve." },
+      { title: "Setup and testing", body: "We build the fact sheet with you, test the answers and launch once you and your client are happy with them." },
+      { title: "Running it after launch", body: "Monitoring, fixes and answer updates, so your team does not become the support desk for an AI product." },
+      { title: "Help with the sale", body: "A demo set up for your prospect's industry, and someone technical on the call when you want one." },
+      { title: "Written terms", body: "Scope, response times, confidentiality and pricing agreed before the first client starts." },
+    ],
+    fits: [
+      { title: "Web and marketing agencies", body: "You send clients more leads. An agent makes sure somebody answers them after hours." },
+      { title: "Insurance and property software vendors", body: "Add an answering agent to the product your customers already use, without building it in-house." },
+      { title: "Consultants", body: "Recommend something you can stand behind and stay involved, or refer it and let us deliver." },
+    ],
+    stack: ["LiveKit Agents", "Workers AI", "GPT-4.1 mini", "Deepgram", "Cartesia", "Cloudflare", "TypeScript"],
+    work: ["sara-ai-insurance-agent", "ai-chatbot"],
+    demo: {
+      src: "/work/sara-ai-insurance-agent/demo.mp4",
+      poster: "/work/sara-ai-insurance-agent/poster.webp",
+      alt: "Demo of Sara, an AI insurance agent, answering a coverage question, pricing an auto quote and checking a claim",
+      line: "This is Sara, our own insurance agent demo with sample policies. The name, voice, face and knowledge can all be set for your client.",
+    },
+    faqs: [
+      {
+        q: "What is a white-label AI agent?",
+        a: "It is an AI voice or chat agent that one company builds and runs while another sells it under its own brand. Your client sees your name, and Autobytee does the technical work.",
+      },
+      {
+        q: "Will you contact our clients directly?",
+        a: "Only if you ask us to. You hold the relationship and the contract with your client, and we agree that in writing.",
+      },
+      {
+        q: "Can we refer clients instead of reselling?",
+        a: "Yes. You make the introduction, we run the project, and the referral terms are agreed in writing beforehand.",
+      },
+      {
+        q: "Which industries do you cover?",
+        a: "Our demos are strongest in insurance, property, dental and schools. For another industry, we start from your client's own questions and documents.",
+      },
+      {
+        q: "Who owns the agent and the data?",
+        a: "That is set out in the agreement with you. By default the client's conversations belong to the client, and the code can run on your accounts or theirs.",
+      },
+      {
+        q: "How do we start?",
+        a: "Book a 30-minute call and bring one client you think would use it. We scope that one first, so you can judge the work before offering it more widely.",
       },
     ],
   },
