@@ -729,6 +729,42 @@ using (
     ],
   },
   {
+    slug: "ai-agent-testing",
+    name: "Independent Testing for AI Chat and Voice Agents",
+    icon: "shield",
+    metaTitle: "AI Agent Testing: Independent QA for Chat and Voice Agents",
+    metaDescription:
+      "An outside check of your AI chat or voice agent: real customer questions, answers checked against your own pages and policies, and a report your team can act on. Free 5-question check.",
+    h1: "Your AI agent talks to customers. Has anyone",
+    accent: "outside the vendor tested what it says?",
+    intro:
+      "Autobytee tests AI chat and voice agents the way your customers use them. We ask normal customer questions, check each answer against your own website, policies and prices, and report what is wrong, risky or missing. It is for businesses with a live agent and for agencies that build agents for clients.",
+    detail:
+      "Most agents are tested by the team that built them, with the questions they expected. Customers ask differently. We use ordinary questions only, no tricks or attacks, and we mark every answer right, wrong, or unsafe, with the page that proves it. We build AI voice and chat agents ourselves, so we know where they usually break.",
+    need: "AI quality",
+    ctaLabel: "Get a free 5-question check",
+    deliverables: [
+      { title: "Free 5-question check", body: "Five normal customer questions to your public agent, each answer marked right or wrong against your own pages." },
+      { title: "100-question test", body: "A full test set built from your FAQs, policies and real customer topics, run on chat or phone, with a scored report." },
+      { title: "Risk review", body: "Answers that promise refunds, give medical, legal or financial advice, or quote wrong prices, flagged first." },
+      { title: "Retest after changes", body: "Every prompt, knowledge or model change can break answers that worked. We rerun the set and show what moved." },
+      { title: "White-label reports for agencies", body: "Agencies can hand the report to their own clients under their name." },
+    ],
+    fits: [
+      { title: "Clinics, insurers and lenders with a live agent", body: "A wrong answer about cover, prices or eligibility costs more than the agent saves." },
+      { title: "Agencies that build agents", body: "An outside check before handover makes the launch easier to sign off." },
+      { title: "Teams changing models or prompts", body: "You want proof the new version answers at least as well as the old one." },
+    ],
+    stack: ["Retell AI", "Vapi", "ElevenLabs", "OpenAI", "Claude", "Twilio", "Voiceflow", "Intercom Fin"],
+    work: ["sara-ai-insurance-agent", "enterprise-iam", "school-management-system"],
+    faqs: [
+      { q: "Do you try to break or attack the agent?", a: "Not in the free check. We ask the questions an ordinary customer would ask. Adversarial testing is a separate, agreed piece of work." },
+      { q: "Do you need access to our systems?", a: "Not for the free check, which uses your public chat or phone number. A full test can use a test line or staging copy you provide." },
+      { q: "Which platforms do you test?", a: "Any agent we can talk to by chat or phone, whatever it is built on." },
+      { q: "We built the agent ourselves. Why an outside test?", a: "Builders test the questions they expected. An outside tester finds the ones they didn't." },
+    ],
+  },
+  {
     slug: "azure-ad-b2c-migration",
     name: "Azure AD B2C Migration to Entra External ID or Keycloak",
     icon: "shield",
