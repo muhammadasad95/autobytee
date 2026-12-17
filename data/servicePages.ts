@@ -729,6 +729,58 @@ using (
     ],
   },
   {
+    slug: "cyber-resilience-act-readiness",
+    name: "EU Cyber Resilience Act Readiness for Software Sellers",
+    icon: "shield",
+    metaTitle: "EU Cyber Resilience Act: Vulnerability Reporting Setup",
+    metaDescription:
+      "Selling software or plugins to EU customers? We set up the vulnerability reporting process and component list the EU Cyber Resilience Act asks for. Free public-page gap check.",
+    h1: "Selling software to the EU? Get your",
+    accent: "vulnerability reporting process in place.",
+    intro:
+      "Autobytee helps small software and plugin sellers prepare for the EU Cyber Resilience Act (CRA): a public way to report security problems, an internal process to handle them, and a list of the components inside your product. We are a small software studio, not a law firm, so we build the process and the paperwork and leave legal questions to your lawyer.",
+    detail:
+      "The CRA's reporting duty for actively exploited vulnerabilities has applied since 11 September 2026, and the full rules apply from 11 December 2027. It applies to makers outside the EU who sell products with digital elements to EU customers. Whether your product is covered depends on what you sell, so we start with a free look at your public pages.",
+    need: "Compliance readiness",
+    ctaLabel: "Get a free gap check",
+    deliverables: [
+      { title: "Free public-page gap check", body: "We read your public site and plugin or product listing and tell you whether a security contact, a disclosure policy and a security page can be found." },
+      { title: "Security contact and disclosure policy", body: "A security.txt file, a plain-language policy for researchers who report problems, and a mailbox that reaches a real person." },
+      { title: "Reporting process", body: "A written runbook for the 24-hour early warning, the 72-hour notification and the final report, with who does what." },
+      { title: "Component list (SBOM)", body: "A machine-readable list of the libraries inside your product, generated from your build so it stays current." },
+      { title: "Update and fix routine", body: "A repeatable way to ship security fixes and tell customers, so the process works on a bad day." },
+    ],
+    fits: [
+      { title: "Plugin and theme sellers", body: "You sell a paid plugin, theme or add-on that customers in the EU install on their own sites." },
+      { title: "Small SaaS and software vendors", body: "You ship installable or embedded software and have no named security contact yet." },
+      { title: "Open-source maintainers who charge", body: "You offer paid support or a paid edition, which can bring the project into scope." },
+    ],
+    stack: ["CRA Article 14", "security.txt", "CycloneDX", "SPDX", "Dependency scanning", "Node.js", "PHP", "Python"],
+    work: ["enterprise-iam", "cyrren-psx"],
+    sources: [
+      { label: "European Commission: Cyber Resilience Act", href: "https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act" },
+      { label: "ENISA: Single Reporting Platform", href: "https://www.enisa.europa.eu/" },
+    ],
+    faqs: [
+      {
+        q: "Does the Cyber Resilience Act apply to companies outside the EU?",
+        a: "Yes, if they place products with digital elements on the EU market. Where you are based does not decide it. Whether your own product is in scope is a legal question, so check with a lawyer.",
+      },
+      {
+        q: "When do the reporting rules start?",
+        a: "The duty to report actively exploited vulnerabilities has applied since 11 September 2026. The rest of the regulation applies from 11 December 2027.",
+      },
+      {
+        q: "Is free and open-source software covered?",
+        a: "Software that is not offered commercially is outside the rules, but a paid edition, paid support or similar monetisation can bring it in scope. Ask a lawyer about your case.",
+      },
+      {
+        q: "Do you give legal advice?",
+        a: "No. We build the technical process and documents. Your lawyer decides what applies to you.",
+      },
+    ],
+  },
+  {
     slug: "mcp-server-authentication",
     name: "Secure Login for MCP Servers & AI Connectors",
     icon: "shield",
