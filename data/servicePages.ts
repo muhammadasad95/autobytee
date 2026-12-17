@@ -729,6 +729,64 @@ using (
     ],
   },
   {
+    slug: "azure-ad-b2c-migration",
+    name: "Azure AD B2C Migration to Entra External ID or Keycloak",
+    icon: "shield",
+    metaTitle: "Azure AD B2C Migration: Entra External ID or Keycloak",
+    metaDescription:
+      "Still on Azure AD B2C? We size your custom policies, plan the user and password move, and migrate you to Entra External ID or Keycloak without forcing password resets.",
+    h1: "Still on Azure AD B2C? Plan the move",
+    accent: "before your custom policies become the problem.",
+    intro:
+      "Autobytee moves customer sign-in off Azure AD B2C, to Microsoft Entra External ID or to Keycloak. We size your custom policies, plan how users and passwords move, and cut over one app at a time.",
+    detail:
+      "Azure AD B2C stopped being sold to new customers on 1 May 2025. Microsoft says it will support existing tenants until at least May 2030, and B2C Premium P2 features were retired in March 2026. The hard part of any move is the custom policies (Identity Experience Framework), which have to be rebuilt by hand, and passwords, which B2C does not export. Our team designed and runs a multi-tenant identity platform with more than a million logins a day.",
+    need: "Identity & access",
+    ctaLabel: "Get a free migration sizing",
+    deliverables: [
+      { title: "Free migration sizing", body: "We list your user flows and custom policies, what each one does, and how hard it is to rebuild on the target platform." },
+      { title: "Target choice", body: "Entra External ID if you want to stay on Microsoft, Keycloak if you want control and no per-user pricing. We set out the trade-offs for your case." },
+      { title: "Password move without resets", body: "Users sign in once on the new system while it checks their password against B2C in the background, then their account moves for good." },
+      { title: "Policy rebuild", body: "Sign-up, sign-in, MFA, social logins, API connectors and claims, rebuilt and tested against the old behaviour." },
+      { title: "App-by-app cutover", body: "Each application switches separately, with a way back, so a problem never takes every login down at once." },
+    ],
+    fits: [
+      { title: "Teams with B2C custom policies", body: "The person who wrote the policies has left, and nobody wants to touch them." },
+      { title: "Products that need features B2C won't get", body: "Microsoft builds new customer-identity features for Entra External ID only." },
+      { title: "Companies weighing Keycloak", body: "You want your own identity server, multi-tenant organizations and no per-user bill." },
+    ],
+    proof: {
+      figure: "1M+",
+      label: "logins a day on one identity platform",
+      line: "Our team designed and runs an enterprise multi-tenant identity platform with millions of users across 15 applications, for a company that operates in 150 countries.",
+    },
+    stack: ["Azure AD B2C", "Identity Experience Framework", "Microsoft Entra External ID", "Keycloak", "OpenID Connect", "SAML 2.0", "Microsoft Graph", ".NET", "Node.js"],
+    work: ["enterprise-iam", "school-management-system", "cyrren-psx"],
+    sources: [
+      { label: "Microsoft: partners for Azure AD B2C to External ID migrations", href: "https://learn.microsoft.com/en-us/entra/external-id/customers/services-integration-partners" },
+      { label: "Microsoft Tech Community: tools for Azure AD B2C migration", href: "https://techcommunity.microsoft.com/blog/microsoft-entra-blog/tools-for-azure-ad-b2c-migration-now-available/4525678" },
+      { label: "Keycloak: upgrading guide", href: "https://www.keycloak.org/docs/latest/upgrading/index.html" },
+    ],
+    faqs: [
+      {
+        q: "Is Azure AD B2C being shut down?",
+        a: "Not yet. It has not been sold to new customers since 1 May 2025, and Microsoft says it will support existing customers until at least May 2030. New customer-identity features go to Entra External ID.",
+      },
+      {
+        q: "Can we export user passwords from Azure AD B2C?",
+        a: "No. B2C does not expose password hashes. The usual answer is a gradual move: the new system checks each password against B2C the first time a user signs in, then keeps it.",
+      },
+      {
+        q: "Entra External ID or Keycloak?",
+        a: "External ID keeps you on Microsoft and its pricing. Keycloak is open source and self-hosted, with no per-user cost, but you run it. We help you choose before anything is built.",
+      },
+      {
+        q: "How long does a migration take?",
+        a: "It depends mostly on your custom policies. The free sizing gives you the list and our estimate before you commit to anything.",
+      },
+    ],
+  },
+  {
     slug: "cyber-resilience-act-readiness",
     name: "EU Cyber Resilience Act Readiness for Software Sellers",
     icon: "shield",
