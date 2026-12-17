@@ -847,6 +847,76 @@ app.post("/mcp", async (req, res) => {
     ],
   },
   {
+    slug: "uae-e-invoicing-integration",
+    name: "UAE E-Invoicing for Custom Software",
+    icon: "enterprise",
+    metaTitle: "UAE E-Invoicing Integration for Custom Software",
+    metaDescription:
+      "We connect custom billing, ERP and industry software to an accredited UAE e-invoicing provider: field mapping, PINT AE data, credit notes and error handling.",
+    h1: "Get your own software ready for UAE e-invoicing,",
+    accent: "before your customers have to ask.",
+    intro:
+      "Autobytee connects custom software to the UAE e-invoicing system through an accredited service provider. It is for software companies whose billing, ERP, clinic, school, garage or property product is used in the UAE, and for UAE businesses that run a system built for them.",
+    detail:
+      "UAE businesses with yearly revenue under AED 50 million must appoint an accredited provider by 31 March 2027 and go live by 1 July 2027. Larger businesses go live on 1 January 2027. Standard accounting tools are adding this themselves. Custom software needs someone to do the work, and one connector can cover every UAE customer you have.",
+    need: "SaaS or portal",
+    ctaLabel: "Get a field check",
+    deliverables: [
+      { title: "Field check", body: "Send us a sample invoice with the private details removed. We compare it with the required UAE fields and list what is missing, unclear or in the wrong format." },
+      { title: "Data model changes", body: "New fields, invoice types, and buyer and seller identifiers added to your product, with a plan for older customer records that don't have them." },
+      { title: "Provider connection", body: "Your software sends invoices to an accredited service provider that you or your customer choose, and receives the result back." },
+      { title: "Credit notes and corrections", body: "Refunds, cancellations and price changes sent as electronic credit notes and linked to the original invoice." },
+      { title: "Errors your users can fix", body: "Rejected invoices shown in plain words, with safe retries that don't send the same invoice twice, and a record of every attempt." },
+      { title: "Monitoring and rule changes", body: "After go-live we can watch for failed invoices and update the connector when the official guidance or your provider changes." },
+    ],
+    fits: [
+      { title: "Software companies with UAE customers", body: "Your product creates invoices, and customers will soon ask whether it is ready. Build it once and every UAE customer can use it." },
+      { title: "UAE businesses with an in-house system", body: "Your invoices come from software built for you, so no ready-made plug-in exists for it." },
+      { title: "Accountants and IT partners", body: "You advise the client and look after the relationship. We do the development work behind it." },
+    ],
+    stack: ["PINT AE", "Peppol", "XML", "REST APIs", "Webhooks", "Node.js", "TypeScript", "Python", "PostgreSQL"],
+    work: ["enterprise-iam", "school-management-system", "cyrren-psx"],
+    sources: [
+      { label: "UAE Ministry of Finance: scope and timelines for electronic invoicing", href: "https://mof.gov.ae/en/news/ministry-of-finance-announces-the-issuance-of-two-ministerial-decisions-on-the-scope-of-obligations-and-the-timelines-for-implementing-the-electronic-invoicing-system-2/" },
+      { label: "UAE Ministry of Finance: e-invoicing programme overview (30 June 2026)", href: "https://mof.gov.ae/wp-content/uploads/2026/06/UAE-eInvoicing-Programme-30June2026.pdf" },
+      { label: "RSM UAE: penalties, scope and timeline", href: "https://www.rsm.global/uae/node/272" },
+    ],
+    faqs: [
+      {
+        q: "When does UAE e-invoicing become mandatory?",
+        a: "Businesses with yearly revenue of AED 50 million or more go live on 1 January 2027. Those below AED 50 million must appoint an accredited service provider by 31 March 2027 and go live by 1 July 2027. Government entities go live on 1 October 2027.",
+      },
+      {
+        q: "Is Autobytee an accredited service provider?",
+        a: "No. Only providers accredited by the Ministry of Finance can exchange e-invoices and report them. We do the software work between your product and the accredited provider you or your customer appoint.",
+      },
+      {
+        q: "Is a PDF invoice enough?",
+        a: "No. An e-invoice is structured data in the UAE format, called PINT AE, sent through an accredited provider. You can still give customers a PDF to read, but it doesn't replace the electronic version.",
+      },
+      {
+        q: "Are sales to consumers included?",
+        a: "Not for now. Sales from a business to a consumer are outside the system at the moment, and some other activities are excluded too. Your tax adviser can confirm what applies to you.",
+      },
+      {
+        q: "What are the penalties for missing the date?",
+        a: "Published guidance on Cabinet Decision No. 173 of 2026 gives AED 5,000 for failing to implement the system, and AED 5,000 for each further month or part of one, up to AED 50,000 in any 12 months. Separate penalties apply to invoices that are not sent.",
+      },
+      {
+        q: "Can each of our customers use a different provider?",
+        a: "Yes, if it is designed that way. Each business appoints its own provider, so for software companies we keep the provider connection separate from the invoice logic. Adding a second provider then means one new connection, not a rebuild.",
+      },
+      {
+        q: "Do you give tax advice?",
+        a: "No. We build and test the software. Questions about which transactions are in scope, or how to treat them, belong with your tax adviser or the Federal Tax Authority.",
+      },
+      {
+        q: "Have you connected a product to the UAE system before?",
+        a: "Not yet. This is a new service for us. Connecting business software to outside systems, with permissions, error handling and records, is work we do already. We start with a small, fixed-price field check and test connection, so you can judge us before the full project.",
+      },
+    ],
+  },
+  {
     slug: "web-mobile-apps",
     name: "Web & Mobile Applications",
     icon: "app",

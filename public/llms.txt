@@ -22,6 +22,7 @@ Key facts: the partners run an identity platform with millions of users and more
 - [Atlassian Connect to Forge migration](https://autobytee.com/services/atlassian-forge-migration): moves Jira and Confluence Cloud apps from Connect to Forge, starting with the Forge manifest and a published migration plan. Connect support ends 31 January 2027
 - [Enterprise readiness for AI-built SaaS](https://autobytee.com/services/ai-built-saas-enterprise-readiness): for B2B products built with Lovable, Bolt, Replit, Cursor or Claude Code. Adds SSO (SAML, OpenID Connect), separated customer data, roles, audit logs and security questionnaire support
 - [Secure login for MCP servers and AI connectors](https://autobytee.com/services/mcp-server-authentication): adds OAuth 2.1 sign-in, company SSO, per-tool permissions and audit logs to MCP servers used with ChatGPT, Claude and Copilot
+- [UAE e-invoicing integration for custom software](https://autobytee.com/services/uae-e-invoicing-integration): connects custom billing, ERP and industry software to an accredited UAE e-invoicing provider, with field mapping to PINT AE, credit notes and error handling. Autobytee is not an accredited provider itself. Businesses under AED 50 million revenue go live by 1 July 2027
 - [Web and mobile apps](https://autobytee.com/services/web-mobile-apps)
 - [SaaS and B2B portals](https://autobytee.com/services/saas-b2b-portals)
 - [Business websites](https://autobytee.com/services/business-websites)
