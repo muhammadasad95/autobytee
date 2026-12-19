@@ -7,6 +7,7 @@ export function Footer() {
   const social = [
     { label: "LinkedIn", href: site.links.linkedin },
     { label: "Instagram", href: site.links.instagram },
+    { label: "Facebook", href: site.links.facebook },
     { label: "GitHub", href: site.links.github },
   ].filter((item) => isSet(item.href));
 

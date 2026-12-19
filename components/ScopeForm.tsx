@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { booking, scopeForm, site, type IconName } from "@/data/site";
 import { Alert, ArrowRight, Calendar, Check, Glyph } from "./ui";
+import { trackPixel } from "./MetaPixel";
 
 /**
  * The scope request form. It posts JSON to /api/scope (functions/api/scope.js,
@@ -130,7 +131,10 @@ export function ScopeForm() {
       });
       const body = (await res.json().catch(() => null)) as { ok?: boolean } | null;
       const ok = res.ok && !!body?.ok;
-      if (ok) setSentNeeds(needs);
+      if (ok) {
+        setSentNeeds(needs);
+        trackPixel("Lead", { content_name: "Scope request" });
+      }
       setStatus(ok ? "sent" : "failed");
     } catch {
       setStatus("failed");

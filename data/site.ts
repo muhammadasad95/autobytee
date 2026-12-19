@@ -10,12 +10,16 @@ export const site = {
   country: "Pakistan",
   links: {
     linkedin: "https://www.linkedin.com/company/autobytee",
-    instagram: "[PLACEHOLDER_INSTAGRAM_URL]",
+    instagram: "https://www.instagram.com/autobytee.ai/",
+    facebook: "https://www.facebook.com/profile.php?id=61597662725345",
     github: "https://github.com/autobytee",
   },
   copyrightYear: 2026,
   availability: "Taking on new projects",
 };
+
+/** Meta Pixel (Events Manager dataset "Autobytee website"). Used for ad measurement and retargeting. */
+export const metaPixelId = "1166448592979854";
 
 export const isSet = (value?: string): value is string => !!value && !value.startsWith("[PLACEHOLDER");
 
