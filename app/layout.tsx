@@ -4,7 +4,8 @@ import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { ReturnScroll } from "@/components/ReturnScroll";
 import { SmoothScroll } from "@/components/SmoothScroll";
-import { isSet, site } from "@/data/site";
+import { isSet, metaPixelId, site } from "@/data/site";
+import { MetaPixel } from "@/components/MetaPixel";
 import "./globals.css";
 
 /*
@@ -78,6 +79,9 @@ export const viewport: Viewport = {
  */
 const boot = `(function(d){d.setAttribute("data-js","");setTimeout(function(){if(!window.__abReady)d.removeAttribute("data-js")},4000)})(document.documentElement)`;
 
+/** Meta Pixel base code: loads fbevents.js and records the first page view. */
+const pixel = `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${metaPixelId}');fbq('track','PageView');`;
+
 /** Structured data for search engines: who we are, and the site itself. */
 const jsonLd = {
   "@context": "https://schema.org",
@@ -132,6 +136,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: boot }} />
+        <script dangerouslySetInnerHTML={{ __html: pixel }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
       <body className="min-h-dvh font-sans">
@@ -146,6 +151,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <SmoothScroll />
         <ReturnScroll />
+        <MetaPixel />
+        <noscript>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img height="1" width="1" style={{ display: "none" }} alt="" src={`https://www.facebook.com/tr?id=${metaPixelId}&ev=PageView&noscript=1`} />
+        </noscript>
         <script async src="https://staging-admin.autobytee.com/api/v1/site/tracker.js" data-key="ak_7RdcRcPMsAOZeRGI_GBq8ald"></script>
       </body>
     </html>

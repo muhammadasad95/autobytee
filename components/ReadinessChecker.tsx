@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { answerLabel, readinessQuestions, resultAsText, scoreReadiness, type Answer, type ReadinessResult } from "@/data/readiness";
 import { booking, site } from "@/data/site";
 import { Alert, Calendar, Check } from "./ui";
+import { trackPixel } from "./MetaPixel";
 
 /**
  * Ten questions, scored in the browser. Nothing is sent anywhere until the
@@ -263,7 +264,9 @@ function PlanForm({ text, score, hasGaps }: { text: string; score: number; hasGa
         }),
       });
       const body = (await res.json().catch(() => null)) as { ok?: boolean } | null;
-      setStatus(res.ok && body?.ok ? "sent" : "failed");
+      const ok = res.ok && !!body?.ok;
+      if (ok) trackPixel("Lead", { content_name: "Enterprise readiness checker" });
+      setStatus(ok ? "sent" : "failed");
     } catch {
       setStatus("failed");
     }

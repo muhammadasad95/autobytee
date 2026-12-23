@@ -49,7 +49,6 @@ export default function Privacy() {
       <h2>What we do not do</h2>
       <ul>
         <li>We do not sell personal information.</li>
-        <li>We do not use advertising cookies or third-party advertising trackers on this site.</li>
         <li>We do not ask for passwords, payment card numbers or identity documents through this site.</li>
       </ul>
 
@@ -66,12 +65,13 @@ export default function Privacy() {
         <li>Cloudflare, which hosts the website and runs the form handler.</li>
         <li>Resend, which delivers scope requests to our inbox.</li>
         <li>Our email provider, and Calendly if you book a call.</li>
+        <li>Meta (Facebook and Instagram), through the Meta Pixel described under Cookies.</li>
       </ul>
       <p>These providers may process information in countries other than your own.</p>
 
       <h2>Cookies</h2>
       <p>
-        This site does not set cookies for advertising or analytics. Our hosting provider may set a strictly necessary cookie to tell people from automated traffic.
+        This site uses the Meta Pixel, which sets cookies so Meta can tell us which pages are visited, when a scope request or readiness check is sent, and when someone opens our booking page. We use this to measure our Facebook and Instagram ads and to show our ads to people who have visited this site. Meta processes this information under its own policy at <a href="https://www.facebook.com/privacy/policy/">facebook.com/privacy/policy</a>, and you can control ads you see at <a href="https://www.facebook.com/adpreferences/">facebook.com/adpreferences</a>. Our hosting provider may also set a strictly necessary cookie to tell people from automated traffic.
       </p>
 
       <h2>How long we keep it</h2>
