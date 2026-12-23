@@ -146,6 +146,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <SmoothScroll />
         <ReturnScroll />
+        <script async src="https://staging-admin.autobytee.com/api/v1/site/tracker.js" data-key="ak_7RdcRcPMsAOZeRGI_GBq8ald"></script>
       </body>
     </html>
   );
