@@ -18,9 +18,6 @@ export const site = {
   availability: "Taking on new projects",
 };
 
-/** Meta Pixel (Events Manager dataset "Autobytee website"). Used for ad measurement and retargeting. */
-export const metaPixelId = "1166448592979854";
-
 export const isSet = (value?: string): value is string => !!value && !value.startsWith("[PLACEHOLDER");
 
 /** The second button everywhere: a 30-minute call booked on Calendly. */

@@ -65,14 +65,8 @@ export default function Privacy() {
         <li>Cloudflare, which hosts the website and runs the form handler.</li>
         <li>Resend, which delivers scope requests to our inbox.</li>
         <li>Our email provider, and Calendly if you book a call.</li>
-        <li>Meta (Facebook and Instagram), through the Meta Pixel described under Cookies.</li>
       </ul>
       <p>These providers may process information in countries other than your own.</p>
-
-      <h2>Cookies</h2>
-      <p>
-        This site uses the Meta Pixel, which sets cookies so Meta can tell us which pages are visited, when a scope request or readiness check is sent, and when someone opens our booking page. We use this to measure our Facebook and Instagram ads and to show our ads to people who have visited this site. Meta processes this information under its own policy at <a href="https://www.facebook.com/privacy/policy/">facebook.com/privacy/policy</a>, and you can control ads you see at <a href="https://www.facebook.com/adpreferences/">facebook.com/adpreferences</a>. Our hosting provider may also set a strictly necessary cookie to tell people from automated traffic.
-      </p>
 
       <h2>How long we keep it</h2>
       <p>
