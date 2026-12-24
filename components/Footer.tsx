@@ -121,7 +121,10 @@ export function Footer() {
           <p>
             © {site.copyrightYear} {site.name}. All rights reserved.
           </p>
-          <p>Remote team, working with clients worldwide.</p>
+          <div className="sm:text-right">
+            <p>Remote team, working with clients worldwide.</p>
+            <address className="mt-1 not-italic">{site.address.text}</address>
+          </div>
         </div>
       </Container>
     </footer>

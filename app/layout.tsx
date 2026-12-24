@@ -95,6 +95,7 @@ const jsonLd = {
       image: `${site.url}/og.jpg`,
       description,
       email: site.email,
+      address: { "@type": "PostalAddress", streetAddress: site.address.street, addressLocality: site.address.locality, addressCountry: site.address.countryCode },
       sameAs: Object.values(site.links).filter(isSet),
       areaServed: "Worldwide",
       contactPoint: {

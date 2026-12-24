@@ -8,6 +8,7 @@ export const site = {
   email: "contact@autobytee.com",
   url: "https://autobytee.com",
   country: "Pakistan",
+  address: { street: "B7, 1st Floor, Jason Coastal View, Block 3, Clifton", locality: "Karachi South", countryCode: "PK", text: "B7, 1st Floor, Jason Coastal View, Block 3, Clifton, Karachi South, Pakistan" },
   links: {
     linkedin: "https://www.linkedin.com/company/autobytee",
     instagram: "https://www.instagram.com/autobytee.ai/",
