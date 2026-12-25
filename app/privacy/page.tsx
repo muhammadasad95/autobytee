@@ -16,7 +16,7 @@ export default function Privacy() {
           Privacy <em>Policy</em>
         </>
       }
-      updated="14 December 2026"
+      updated="25 December 2026"
     >
       <p>
         This policy explains what personal information {site.name} (&ldquo;we&rdquo;, &ldquo;us&rdquo;) collects through {site.url.replace("https://", "")}, why we collect it and what you can ask us to do with it.
@@ -76,6 +76,32 @@ export default function Privacy() {
       <h2>Your choices</h2>
       <p>
         You can ask us for a copy of the personal information we hold about you, ask us to correct it, or ask us to delete it. Write to <a href={`mailto:${site.email}`}>{site.email}</a> and we will respond.
+      </p>
+
+      <h2 id="platform">The Autobytee platform</h2>
+      <p>
+        Businesses use the Autobytee platform (admin.autobytee.com) to manage their website enquiries, social posts, ads and messages. Each business decides how its customers&rsquo; information is used. We run the platform on its behalf.
+      </p>
+      <p>
+        <strong>What we receive when a business connects an account.</strong> The business chooses what to connect, and signs in at Facebook, Google or GitHub itself. We never see those passwords.
+      </p>
+      <ul>
+        <li>Facebook and Instagram: the name and ID of the Pages, Instagram accounts, ad accounts and Pixels the business chooses, and an access key that lets us publish posts and prepare ads when the business asks.</li>
+        <li>WhatsApp: the business&rsquo;s WhatsApp account ID, phone number, display name and message templates, an access key, and whether a message was delivered. We use these to send the messages the business asks us to send.</li>
+        <li>Google Search Console: how the business&rsquo;s website appears in Google Search.</li>
+        <li>GitHub: access to the website code the business chooses, used only to propose the change it asked for. We do not store the code.</li>
+      </ul>
+      <p>
+        <strong>What we receive about a business&rsquo;s customers.</strong> Enquiries sent through the business&rsquo;s website, such as a name, email address, phone number and message, orders if the business has a store, and page visits on its website.
+      </p>
+      <p>
+        <strong>How we protect and use it.</strong> Access keys are stored encrypted. Each business sees only its own information. We use the information only to provide the platform. We do not sell it or use it for our own advertising.
+      </p>
+      <p>
+        <strong>Who helps us process it.</strong> Vercel (hosting), Neon (database), Cloudflare (files and network) and Brevo (email). Meta, Google and GitHub process information under their own terms when a business connects them.
+      </p>
+      <p id="delete-data">
+        <strong>How to disconnect or delete your information.</strong> A business can press Disconnect on the Connections page at any time, and we delete the access key. To delete an account and its information, or to ask about information a business holds about you, write to <a href={`mailto:${site.email}`}>{site.email}</a>. We may need to check who you are first. We answer within 30 days.
       </p>
 
       <h2>Children</h2>
