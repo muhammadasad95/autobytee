@@ -42,17 +42,13 @@ export function PostsScene() {
       <div className="flex flex-col gap-3">
         <div className="rounded-xl border border-line-mid bg-white p-3">
           <p className="text-[0.65rem] font-semibold uppercase tracking-wide text-faint">What is it about?</p>
-          <div className="mt-1 overflow-hidden whitespace-nowrap">
-            <p className="inline-block overflow-hidden whitespace-nowrap text-[0.95rem] font-medium text-fg" style={{ ...loop(0, "pl-type"), animationTimingFunction: "steps(29,end)" }}>
-              New summer collection is here
-            </p>
-          </div>
+          <p className="mt-1 text-[0.95rem] font-medium text-fg">New summer collection is here<span className="pl-caret" /></p>
         </div>
-        <div className="rounded-xl border border-line-mid bg-white p-3" style={loop(1.6, "pl-pop-keep")}>
+        <div className="rounded-xl border border-line-mid bg-white p-3">
           <p className="text-[0.65rem] font-semibold uppercase tracking-wide text-faint">Caption</p>
           <p className="mt-1 text-[0.82rem] leading-snug text-soft">Light linen, fresh colours. Message us to hold your size.</p>
         </div>
-        <div className="mt-auto flex flex-wrap items-center gap-2" style={loop(3.2, "pl-pop-keep")}>
+        <div className="mt-auto flex flex-wrap items-center gap-2">
           <span className="rounded-full border border-accent/40 bg-accent/10 px-2.5 py-1 text-[0.68rem] font-medium text-coral">Facebook</span>
           <span className="rounded-full border border-accent/40 bg-accent/10 px-2.5 py-1 text-[0.68rem] font-medium text-coral">Instagram</span>
           <span className="rounded-full border border-line-mid bg-white px-2.5 py-1 text-[0.68rem] text-soft">Friday, 6 pm</span>
@@ -61,8 +57,9 @@ export function PostsScene() {
       <div className="grid grid-cols-3 gap-2 sm:grid-cols-2 sm:grid-rows-2">
         {([0, 1, 2] as const).map((k, i) => (
           <div key={k} className={`overflow-hidden rounded-xl border border-dashed border-line-mid bg-gradient-to-br from-[#fbf3e8] to-[#f1e4d3] ${i === 0 ? "sm:col-span-2" : ""}`}>
-            <div style={loop(1.4 + i * 0.5, "pl-pop-keep")}>
+            <div className="relative">
               <Pic kind={k} className={`w-full ${i === 0 ? "aspect-[2/1]" : "aspect-square"}`} />
+              <span className="absolute inset-0 rounded-xl ring-4 ring-inset ring-accent" style={{ ...loop(i * 2.2, "pl-ring"), opacity: 0 }} />
             </div>
           </div>
         ))}
@@ -103,10 +100,11 @@ export function InboxScene() {
           <span className="text-[0.78rem] font-semibold text-fg">Amna K.</span>
           <span className="ml-auto rounded-full bg-mint/10 px-2 py-0.5 text-[0.62rem] text-mint">Repeat customer</span>
         </div>
-        <p className="max-w-[88%] self-start rounded-2xl rounded-bl-md bg-raised px-3 py-2 text-[0.78rem] text-fg" style={loop(0.2, "pl-pop-keep")}>Is the blue linen set in size M?</p>
-        <p className="max-w-[88%] self-end rounded-2xl rounded-br-md bg-accent px-3 py-2 text-[0.78rem] text-on-accent" style={loop(1.6, "pl-pop-keep")}>Yes, ready by Thursday.</p>
-        <p className="max-w-[88%] self-start rounded-2xl rounded-bl-md bg-raised px-3 py-2 text-[0.78rem] text-fg" style={loop(3, "pl-pop-keep")}>Perfect, thank you!</p>
-        <p className="mt-auto rounded-lg border border-line-mid px-3 py-2 text-[0.72rem] text-soft">Write a reply</p>
+        <p className="max-w-[88%] self-start rounded-2xl rounded-bl-md bg-raised px-3 py-2 text-[0.78rem] text-fg" >Is the blue linen set in size M?</p>
+        <p className="max-w-[88%] self-end rounded-2xl rounded-br-md bg-accent px-3 py-2 text-[0.78rem] text-on-accent" >Yes, ready by Thursday.</p>
+        <p className="max-w-[88%] self-start rounded-2xl rounded-bl-md bg-raised px-3 py-2 text-[0.78rem] text-fg" >Perfect, thank you!</p>
+        <p className="mt-auto max-w-[88%] self-start rounded-2xl rounded-bl-md bg-raised px-3 py-2 text-[0.78rem] text-fg" style={loop(4.4, "pl-pop-keep")}>Can I pay on delivery?</p>
+        <p className="rounded-lg border border-line-mid px-3 py-2 text-[0.72rem] text-soft">Write a reply</p>
       </div>
     </div>
   );
@@ -176,18 +174,15 @@ export function StudioScene() {
   return (
     <div className="pl-scene pl-anim flex h-full flex-col gap-3" aria-hidden="true">
       <div className="rounded-xl bg-white/10 p-3 text-[0.82rem] text-[#fffcf8]">
-        <span className="block overflow-hidden whitespace-nowrap" style={{ ...loop(0, "pl-type"), animationTimingFunction: "steps(30,end)" }}>
-          A straw hat on a sunny table
-        </span>
+        A straw hat on a sunny table<span className="pl-caret" />
       </div>
       <div className="flex items-center gap-3">
-        <span className="rounded-lg bg-accent px-3 py-1.5 text-[0.74rem] font-semibold text-on-accent">Make it</span>
+        <span className="rounded-lg bg-accent px-3 py-1.5 text-[0.74rem] font-semibold text-on-accent" style={loop(0, "pl-press")}>Make it</span>
         <span className="text-[0.72rem] text-[#fffcf8]/70">4 credits</span>
       </div>
-      <div className="mt-auto overflow-hidden rounded-xl bg-white/10">
-        <div style={loop(2.4, "pl-pop-keep")}>
-          <Pic kind={2} className="aspect-[5/3] w-full" />
-        </div>
+      <div className="relative mt-auto overflow-hidden rounded-xl bg-white/10">
+        <Pic kind={2} className="aspect-[5/3] w-full" />
+        <span className="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/45 to-transparent" style={{ ...loop(0.8, "pl-sweep"), opacity: 0.9 }} />
       </div>
     </div>
   );

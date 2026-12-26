@@ -362,3 +362,19 @@ html[data-js] .theme-light [data-reveal][data-in] {
 .theme-light .pl-final .display .soft {
   color: #7c5a45;
 }
+@keyframes pl-ring {
+  0%, 22% { opacity: 1; }
+  30%, 100% { opacity: 0; }
+}
+@keyframes pl-press {
+  0%, 60%, 100% { transform: scale(1); }
+  70% { transform: scale(0.93); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pl-in {
+    animation: pl-in 0.22s var(--ease) both;
+  }
+}
+@keyframes pl-in {
+  from { opacity: 0; transform: translateY(6px); }
+}

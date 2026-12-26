@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ProductIcon } from "./icons";
 import { Pic } from "./Pic";
 import { between, typed, useClock } from "./useClock";
@@ -18,8 +18,10 @@ import { between, typed, useClock } from "./useClock";
  * empty: while one fades out the next is already fading in.
  */
 
+const DESIGN_W = 1130; // size the window + phone are drawn at on a laptop screen
+const DESIGN_H = 640;
 const P = 12000;
-const F = 400; // cross-fade, ms
+const F = 350; // wipe, ms
 const STILL = 4000; // frame shown when nothing moves: the finished post
 const scenes = {
   posts: { s: 0, d: 4800 },
@@ -32,9 +34,10 @@ type SceneId = keyof typeof scenes;
 function at(t: number, id: SceneId) {
   const { s, d } = scenes[id];
   const lt = ((((t - s + F) % P) + P) % P) - F;
-  // The scene that arrives fades in on top; the one leaving stays fully drawn underneath until it is covered.
-  const op = lt < 0 ? Math.max(0, (lt + F) / F) : lt <= d + F ? 1 : 0;
-  return { lt, op, z: lt < 0 ? 20 : 10 };
+  // The scene that arrives is opaque and wipes in over the old one, so two screens are never readable together.
+  const wipe = lt < 0 ? Math.max(0, (lt + F) / F) : 1;
+  const op = lt < 0 ? (wipe > 0 ? 1 : 0) : lt <= d + F ? 1 : 0;
+  return { lt, op, wipe, z: lt < 0 ? 20 : 10 };
 }
 
 const hues = ["#ff9b7a", "#7bb7a6", "#e9b866", "#9db4e8", "#d99ad0", "#8fc7e0", "#c8a27c"];
@@ -44,23 +47,21 @@ const Avatar = ({ name, i = 0, size = 32 }: { name: string; i?: number; size?: n
   </span>
 );
 
-const Layer = ({ sc, children, className = "" }: { sc: { op: number; z: number }; children: ReactNode; className?: string }) => (
-  <div className={`absolute inset-0 bg-white ${className}`} style={{ opacity: sc.op, zIndex: sc.z, visibility: sc.op > 0 ? "visible" : "hidden" }}>
+const Layer = ({ sc, children, className = "" }: { sc: { op: number; z: number; wipe: number }; children: ReactNode; className?: string }) => (
+  <div
+    className={`absolute inset-0 bg-white ${className}`}
+    style={{ zIndex: sc.z, visibility: sc.op > 0 ? "visible" : "hidden", clipPath: sc.wipe < 1 ? `inset(0 ${(1 - sc.wipe) * 100}% 0 0)` : undefined }}
+  >
     {children}
   </div>
 );
 
 const Soon = () => <span className="rounded-full border border-line-mid bg-fg/5 px-2 py-0.5 text-[0.62rem] font-medium text-soft">Coming soon</span>;
 
-const Bubble = ({ show, me, children }: { show: boolean; me?: boolean; children: ReactNode }) => (
-  <div
-    className={`max-w-[84%] rounded-2xl px-3 py-2 text-[0.8rem] leading-snug transition-all duration-300 ${me ? "self-end rounded-br-md bg-accent text-on-accent" : "self-start rounded-bl-md bg-raised text-fg"} ${
-      show ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"
-    }`}
-  >
-    {children}
-  </div>
-);
+const Bubble = ({ show, me, children }: { show: boolean; me?: boolean; children: ReactNode }) =>
+  show ? (
+    <div className={`pl-in max-w-[84%] rounded-2xl px-3 py-2 text-[0.8rem] leading-snug ${me ? "self-end rounded-br-md bg-accent text-on-accent" : "self-start rounded-bl-md bg-raised text-fg"}`}>{children}</div>
+  ) : null;
 
 /* ---------- The three scenes, large (laptop window) ---------- */
 
@@ -68,11 +69,11 @@ const POST = "New summer collection is here";
 const CAPTION = "Light linen, fresh colours. Message us to hold your size.";
 
 function PostsLarge({ lt }: { lt: number }) {
-  const title = typed(POST, lt, -200, 900);
-  const typing = lt >= -200 && lt < 1000;
-  const scheduled = lt >= 2200;
-  const pressed = lt >= 1950 && lt < 2200;
-  const pics = [300, 500, 700];
+  const title = typed(POST, lt, -400, 600);
+  const typing = lt >= -400 && lt < 700;
+  const scheduled = lt >= 1700;
+  const pressed = lt >= 1450 && lt < 1700;
+  const pics = [-250, -100, 50];
   return (
     <div className="grid h-full grid-cols-[1.15fr_0.85fr] gap-5 p-6 pr-16 text-left">
       <div className="flex min-w-0 flex-col gap-3">
@@ -94,13 +95,13 @@ function PostsLarge({ lt }: { lt: number }) {
             </div>
           ))}
         </div>
-        <div className={`rounded-xl border border-line-mid bg-white p-3 transition-opacity duration-300 ${lt >= 800 ? "opacity-100" : "opacity-40"}`}>
+        <div className={`rounded-xl border border-line-mid bg-white p-3 transition-opacity duration-300 ${lt >= -100 ? "opacity-100" : "opacity-40"}`}>
           <p className="text-[0.65rem] font-semibold uppercase tracking-wide text-faint">Caption</p>
-          <p className="mt-1 text-[0.85rem] leading-snug text-soft">{lt >= 800 ? CAPTION : "Your caption appears here"}</p>
+          <p className="mt-1 text-[0.85rem] leading-snug text-soft">{lt >= -100 ? CAPTION : "Your caption appears here"}</p>
         </div>
         <div className="mt-auto flex flex-wrap items-center gap-2">
           {["Facebook", "Instagram"].map((c) => (
-            <span key={c} className={`rounded-full border px-2.5 py-1 text-[0.7rem] font-medium transition-colors ${lt >= 1600 ? "border-accent/40 bg-accent/10 text-coral" : "border-line-mid text-soft"}`}>
+            <span key={c} className={`rounded-full border px-2.5 py-1 text-[0.7rem] font-medium transition-colors ${lt >= 1100 ? "border-accent/40 bg-accent/10 text-coral" : "border-line-mid text-soft"}`}>
               {c}
             </span>
           ))}
@@ -115,12 +116,12 @@ function PostsLarge({ lt }: { lt: number }) {
         <div className="overflow-hidden rounded-xl border border-line-mid bg-white shadow-sm">
           <div className="flex items-center gap-2 px-3 py-2.5">
             <Avatar name="Sunrise" i={0} size={26} />
-            <span className="text-[0.78rem] font-semibold text-fg">Sunrise Boutique</span>
-            <span className="ml-auto text-[0.65rem] text-faint">{scheduled ? "Friday 6 pm" : "Draft"}</span>
+            <span className="whitespace-nowrap text-[0.78rem] font-semibold text-fg">Sunrise Boutique</span>
+            <span className="ml-auto whitespace-nowrap text-[0.65rem] text-faint">{scheduled ? "Friday 6 pm" : "Draft"}</span>
           </div>
-          <div className="aspect-[5/4] bg-gradient-to-br from-[#fbf3e8] to-[#f1e4d3]">{lt >= 300 && <Pic kind={0} className="h-full w-full" />}</div>
+          <div className="aspect-[5/4] bg-gradient-to-br from-[#fbf3e8] to-[#f1e4d3]">{lt >= -250 && <Pic kind={0} className="h-full w-full" />}</div>
           <p className="px-3 py-2.5 text-[0.76rem] leading-snug text-soft">
-            <strong className="text-fg">{title || "…"}</strong> {lt >= 800 ? CAPTION : ""}
+            <strong className="text-fg">{title || "…"}</strong> {lt >= -100 ? CAPTION : ""}
           </p>
         </div>
         <p className="text-[0.7rem] font-semibold uppercase tracking-wide text-faint">Next up</p>
@@ -274,30 +275,30 @@ function BookingsLarge({ lt }: { lt: number }) {
 /* ---------- The same scenes on the phone ---------- */
 
 function PostsPhone({ lt }: { lt: number }) {
-  const title = typed(POST, lt, -200, 900);
-  const scheduled = lt >= 2200;
+  const title = typed(POST, lt, -400, 600);
+  const scheduled = lt >= 1700;
   return (
     <div className="flex h-full flex-col px-3 pt-2">
       <div className="flex items-center gap-2 px-1 pb-2">
         <Avatar name="Sunrise" size={26} />
-        <span className="text-[0.74rem] font-semibold text-fg">Sunrise Boutique</span>
-        <span className="ml-auto text-[0.62rem] text-faint">{scheduled ? "Friday 6 pm" : "Draft"}</span>
+        <span className="whitespace-nowrap text-[0.72rem] font-semibold text-fg">Sunrise Boutique</span>
+        <span className="ml-auto whitespace-nowrap text-[0.6rem] text-faint">{scheduled ? "Fri 6 pm" : "Draft"}</span>
       </div>
-      <div className="relative aspect-square overflow-hidden rounded-xl border border-line-mid bg-raised">{lt >= 300 && <Pic kind={0} className="h-full w-full" />}</div>
+      <div className="relative aspect-square overflow-hidden rounded-xl border border-line-mid bg-raised">{lt >= -250 && <Pic kind={0} className="h-full w-full" />}</div>
       <div className="mt-2 flex gap-1.5">
         {[1, 2].map((k, i) => (
-          <span key={k} className="h-10 w-10 overflow-hidden rounded-lg border border-line-mid bg-raised" style={{ opacity: lt >= 400 + i * 200 ? 1 : 0.3 }}>
-            {lt >= 400 + i * 200 && <Pic kind={k as 1 | 2} className="h-full w-full" />}
+          <span key={k} className="h-10 w-10 overflow-hidden rounded-lg border border-line-mid bg-raised" style={{ opacity: lt >= -250 + i * 150 ? 1 : 0.3 }}>
+            {lt >= -250 + i * 150 && <Pic kind={k as 1 | 2} className="h-full w-full" />}
           </span>
         ))}
       </div>
       <p className="mt-2 px-1 text-[0.78rem] font-semibold text-fg">
         {title || "Write your post"}
-        {lt >= -200 && lt < 1000 && <span className="pl-caret" />}
+        {lt >= -400 && lt < 700 && <span className="pl-caret" />}
       </p>
-      <p className="mt-1 min-h-[2.2rem] px-1 text-[0.7rem] leading-snug text-soft">{lt >= 800 ? CAPTION : ""}</p>
+      <p className="mt-1 min-h-[2.2rem] px-1 text-[0.7rem] leading-snug text-soft">{lt >= -100 ? CAPTION : ""}</p>
       <div className="mt-auto pb-3">
-        <p className="mb-2 flex gap-1.5 px-1 text-[0.62rem] text-coral">{lt >= 1600 && <><span>Facebook</span><span>Instagram</span></>}</p>
+        <p className="mb-2 flex gap-1.5 px-1 text-[0.62rem] text-coral">{lt >= 1100 && <><span>Facebook</span><span>Instagram</span></>}</p>
         <p className={`rounded-xl px-3 py-2.5 text-center text-[0.78rem] font-semibold transition-all ${scheduled ? "bg-mint/15 text-mint" : "bg-accent text-on-accent"}`}>{scheduled ? "✓ Scheduled for Friday" : "Schedule"}</p>
       </div>
     </div>
@@ -316,8 +317,10 @@ function InboxPhone({ lt }: { lt: number }) {
           <span className="block text-[0.62rem] text-faint">Website chat</span>
         </span>
       </div>
-      <div className="flex flex-1 flex-col gap-2 py-3">
-        <Bubble show me>Yes, the linen sets arrived this morning.</Bubble>
+      <div className="flex min-h-0 flex-1 flex-col justify-end gap-2 overflow-hidden py-3">
+        <Bubble show me>Hello! Welcome to Sunrise Boutique.</Bubble>
+        <Bubble show>Do you have the new linen sets yet?</Bubble>
+        <Bubble show me>Yes, they arrived this morning.</Bubble>
         <Bubble show={lt >= -300}>Hi! Is the blue linen set available in size M?</Bubble>
         <Bubble show={lt >= 800}>I would need it by Friday.</Bubble>
         <Bubble me show={sent}>{reply}</Bubble>
@@ -366,67 +369,90 @@ const tabs: { id: SceneId; label: string; icon: "posts" | "inbox" | "calendar"; 
 
 export function HeroScene() {
   const { ref, t } = useClock(P, STILL);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState<number | null>(null);
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const fit = () => setScale(Math.min(1, el.clientWidth / DESIGN_W));
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   const sc = { posts: at(t, "posts"), inbox: at(t, "inbox"), bookings: at(t, "bookings") };
-  const active = (Object.keys(sc) as SceneId[]).reduce((a, k) => (sc[k].op > sc[a].op ? k : a), "posts" as SceneId);
+  // The sidebar highlight moves at the middle of the wipe.
+  const active = (Object.keys(sc) as SceneId[]).reduce((a, k) => (sc[k].wipe >= 0.5 && sc[k].op > 0 && (sc[a].wipe < 0.5 || sc[k].z > sc[a].z) ? k : a), "posts" as SceneId);
   void between;
 
-  return (
-    <div ref={ref} className="pl-backdrop mx-auto max-w-[78rem] px-4 pb-12 pt-8 sm:px-8 xl:px-14 xl:pb-16 xl:pt-14" aria-hidden="true">
-      <div className="relative mx-auto">
-        {/* The app window */}
-        <div className="pl-window hidden overflow-hidden xl:mr-[12.5rem] xl:block">
-          <div className="flex items-center gap-2 border-b border-line bg-[#faf6f0] px-4 py-2.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#ff8a6b]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[#ffc06b]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[#9bd6a8]" />
-            <span className="mx-auto rounded-md bg-white px-14 py-1 text-[0.68rem] text-faint">admin.autobytee.com</span>
-          </div>
-          <div className="grid h-[36rem] grid-cols-[10.5rem_1fr]">
-            <div className="flex flex-col gap-1 border-r border-line bg-[#fdfaf6] p-3">
-              <p className="mb-3 flex items-center gap-2 px-2 pt-1 font-display text-[1rem] font-bold tracking-[-0.03em] text-fg">
-                <span className="grid h-5 w-5 grid-cols-2 gap-[2px]">
-                  <i className="rounded-[3px] bg-fg" />
-                  <i className="rounded-[3px] bg-accent" />
-                  <i className="rounded-[3px] bg-fg/30" />
-                  <i className="rounded-[3px] bg-coral/80" />
-                </span>
-                autobytee
-              </p>
-              {tabs.map((tab) => (
-                <span key={tab.id} className={`flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[0.82rem] font-medium transition-colors duration-300 ${active === tab.id ? "bg-accent/15 text-fg" : "text-soft"}`}>
-                  <ProductIcon name={tab.icon} className="h-4 w-4 text-coral" />
-                  {tab.label}
-                </span>
-              ))}
-              {["Deals", "Emails", "Website"].map((n, i) => (
-                <span key={n} className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[0.82rem] font-medium text-soft">
-                  <ProductIcon name={(["deals", "mail", "globe"] as const)[i]} className="h-4 w-4 text-coral" />
-                  {n}
-                </span>
-              ))}
-              <span className="mt-auto flex items-center gap-2 rounded-lg border border-line-mid bg-white px-2.5 py-2 text-[0.7rem] text-soft">
-                <Avatar name="Sunrise" size={22} />
-                Sunrise Boutique
-              </span>
-            </div>
-            <div className="relative overflow-hidden">
-              <Layer sc={sc.posts}><PostsLarge lt={sc.posts.lt} /></Layer>
-              <Layer sc={sc.inbox}><InboxLarge lt={sc.inbox.lt} /></Layer>
-              <Layer sc={sc.bookings}><BookingsLarge lt={sc.bookings.lt} /></Layer>
-            </div>
-          </div>
+  const windowEl = (
+    <div className="pl-window overflow-hidden" style={{ width: DESIGN_W - 200 }}>
+      <div className="flex items-center gap-2 border-b border-line bg-[#faf6f0] px-4 py-2.5">
+        <span className="h-2.5 w-2.5 rounded-full bg-[#ff8a6b]" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#ffc06b]" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#9bd6a8]" />
+        <span className="mx-auto rounded-md bg-white px-14 py-1 text-[0.68rem] text-faint">admin.autobytee.com</span>
+      </div>
+      <div className="grid h-[36rem] grid-cols-[10.5rem_1fr]">
+        <div className="flex flex-col gap-1 border-r border-line bg-[#fdfaf6] p-3">
+          <p className="mb-3 flex items-center gap-2 px-2 pt-1 font-display text-[1rem] font-bold tracking-[-0.03em] text-fg">
+            <span className="grid h-5 w-5 grid-cols-2 gap-[2px]">
+              <i className="rounded-[3px] bg-fg" />
+              <i className="rounded-[3px] bg-accent" />
+              <i className="rounded-[3px] bg-fg/30" />
+              <i className="rounded-[3px] bg-coral/80" />
+            </span>
+            autobytee
+          </p>
+          {tabs.map((tab) => (
+            <span key={tab.id} className={`flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[0.82rem] font-medium ${active === tab.id ? "bg-accent/15 text-fg" : "text-soft"}`}>
+              <ProductIcon name={tab.icon} className="h-4 w-4 text-coral" />
+              {tab.label}
+            </span>
+          ))}
+          {["Deals", "Emails", "Website"].map((n, i) => (
+            <span key={n} className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[0.82rem] font-medium text-soft">
+              <ProductIcon name={(["deals", "mail", "globe"] as const)[i]} className="h-4 w-4 text-coral" />
+              {n}
+            </span>
+          ))}
+          <span className="mt-auto flex items-center gap-2 rounded-lg border border-line-mid bg-white px-2.5 py-2 text-[0.7rem] text-soft">
+            <Avatar name="Sunrise" size={22} />
+            Sunrise Boutique
+          </span>
         </div>
+        <div className="relative overflow-hidden">
+          <Layer sc={sc.posts}><PostsLarge lt={sc.posts.lt} /></Layer>
+          <Layer sc={sc.inbox}><InboxLarge lt={sc.inbox.lt} /></Layer>
+          <Layer sc={sc.bookings}><BookingsLarge lt={sc.bookings.lt} /></Layer>
+        </div>
+      </div>
+    </div>
+  );
 
-        {/* The phone: beside the window on a big screen, the whole scene below that */}
-        <div className="pl-phone relative z-10 mx-auto w-[16rem] xl:absolute xl:bottom-[-0.5rem] xl:right-0 xl:mx-0 xl:w-[15rem]">
-          <div className="relative h-[30rem] overflow-hidden rounded-[2rem] bg-[#fffcf8] text-left xl:h-[28rem]">
-            <div className="mx-auto mt-2 h-5 w-20 rounded-full bg-[#17120e]" />
-            <div className="absolute inset-x-0 bottom-0 top-9">
-              <Layer sc={sc.posts}><PostsPhone lt={sc.posts.lt} /></Layer>
-              <Layer sc={sc.inbox}><InboxPhone lt={sc.inbox.lt} /></Layer>
-              <Layer sc={sc.bookings}><BookingsPhone lt={sc.bookings.lt} /></Layer>
-            </div>
-          </div>
+  const phoneEl = (
+    <div className="pl-phone relative z-10 w-[15rem]">
+      <div className="relative h-[28rem] overflow-hidden rounded-[2rem] bg-white text-left">
+        <div className="mx-auto mt-2 h-5 w-20 rounded-full bg-[#17120e]" />
+        <div className="absolute inset-x-0 bottom-0 top-9">
+          <Layer sc={sc.posts}><PostsPhone lt={sc.posts.lt} /></Layer>
+          <Layer sc={sc.inbox}><InboxPhone lt={sc.inbox.lt} /></Layer>
+          <Layer sc={sc.bookings}><BookingsPhone lt={sc.bookings.lt} /></Layer>
+        </div>
+      </div>
+    </div>
+  );
+
+  return (
+    <div ref={ref} className="pl-backdrop mx-auto max-w-[78rem] px-4 pb-10 pt-8 sm:px-8 lg:px-8 lg:pb-14 lg:pt-12 xl:px-14 xl:pb-16 xl:pt-14" aria-hidden="true">
+      {/* Phones and small tablets: the phone is the scene */}
+      <div className="mx-auto w-[16rem] lg:hidden">{phoneEl}</div>
+
+      {/* 1024px and wider: the window with the phone beside it, drawn at one size and scaled to fit */}
+      <div ref={stageRef} className="relative mx-auto hidden w-full overflow-hidden lg:block" style={{ maxWidth: DESIGN_W, aspectRatio: `${DESIGN_W} / ${DESIGN_H}` }}>
+        <div className={`absolute left-0 top-0 origin-top-left ${scale === null ? "max-xl:invisible" : ""}`} style={{ width: DESIGN_W, height: DESIGN_H, transform: scale !== null && scale < 1 ? `scale(${scale})` : undefined }}>
+          {windowEl}
+          <div className="absolute bottom-0 right-0">{phoneEl}</div>
         </div>
       </div>
     </div>

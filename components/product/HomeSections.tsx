@@ -76,7 +76,7 @@ export function Audiences() {
                 <div className="flex flex-1 items-center justify-center px-3 pt-4">
                   <AudienceArt kind={item.kind} className="h-full max-h-[11rem] w-full transition-transform duration-700 group-hover:scale-105" />
                 </div>
-                <span className="m-3 mt-1 self-start rounded-full bg-white/90 px-3.5 py-1.5 font-display text-[0.98rem] font-bold leading-none tracking-[-0.02em] text-fg shadow-sm">{item.name}</span>
+                <span className="m-2.5 mt-1 self-start whitespace-nowrap rounded-full bg-white/90 px-3 py-1.5 font-display text-[0.86rem] sm:m-3 sm:px-3.5 sm:text-[0.98rem] font-bold leading-none tracking-[-0.02em] text-fg shadow-sm">{item.name}</span>
               </div>
             </Reveal>
           ))}
