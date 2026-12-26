@@ -59,7 +59,7 @@ export function PostsScene() {
           <div key={k} className={`overflow-hidden rounded-xl border border-dashed border-line-mid bg-gradient-to-br from-[#fbf3e8] to-[#f1e4d3] ${i === 0 ? "sm:col-span-2" : ""}`}>
             <div className="relative">
               <Pic kind={k} className={`w-full ${i === 0 ? "aspect-[2/1]" : "aspect-square"}`} />
-              <span className="absolute inset-0 rounded-xl ring-4 ring-inset ring-accent" style={{ ...loop(i * 2.2, "pl-ring"), opacity: 0 }} />
+              <span className="absolute inset-0 rounded-xl ring-4 ring-inset ring-accent" style={{ animation: `pl-ring 8s linear ${i * 2.2}s infinite`, opacity: 0 }} />
             </div>
           </div>
         ))}
