@@ -1,0 +1,345 @@
+/*
+ * Light theme for the product pages only (home, /pricing, /contact, /refund).
+ * components/ThemeShell.tsx adds the class .theme-light around those pages, so
+ * the old studio pages keep the dark look. Everything is done by re-pointing
+ * the same colour variables, plus a few overrides where the dark theme drew a
+ * colour directly.
+ */
+
+html:has(.theme-light) {
+  background: #fffcf8;
+  color-scheme: light;
+}
+
+.theme-light {
+  --ink: #fffcf8;
+  --graphite: #faf5ee;
+  --slate: #ffffff;
+  --raised: #f4eee6;
+
+  --paper: #17120e;
+  --fog: #574f46;
+  --faint: #736a5f;
+
+  --ember: #ff6a3d;
+  --coral: #c63f0f; /* accent TEXT on light: 5:1 on the page colour */
+  --mint: #0b7f58;
+  --rose: #c2334d;
+  --on-ember: #190a04;
+
+  --line: rgb(23 18 14 / 0.08);
+  --line-mid: rgb(23 18 14 / 0.13);
+  --line-strong: rgb(23 18 14 / 0.4);
+
+  --ember-tint: rgb(255 106 61 / 0.12);
+  --mint-tint: rgb(11 127 88 / 0.1);
+  --shadow-card: 0 1px 2px rgb(23 18 14 / 0.04), 0 18px 40px -26px rgb(23 18 14 / 0.25);
+  --shadow-float: 0 30px 80px -30px rgb(23 18 14 / 0.4);
+  --shadow-deep: 0 1px 2px rgb(23 18 14 / 0.05), 0 40px 80px -40px rgb(120 50 20 / 0.35);
+  --shadow-hover: 0 30px 70px -34px rgb(120 50 20 / 0.45);
+
+  background: var(--ink);
+  color: var(--paper);
+  min-height: 100dvh;
+}
+
+.theme-light ::selection {
+  background: var(--ember);
+  color: var(--on-ember);
+}
+
+/* Header */
+.theme-light .nav-bar {
+  background: rgb(255 252 248 / 0.72);
+  border-color: var(--line-mid);
+  box-shadow: 0 10px 30px -22px rgb(23 18 14 / 0.3);
+}
+.theme-light .site-header[data-stuck] .nav-bar {
+  background: rgb(255 252 248 / 0.92);
+  box-shadow: 0 14px 40px -24px rgb(23 18 14 / 0.4);
+}
+.theme-light .menu {
+  background: #fffcf8;
+}
+.theme-light .icon-btn:hover {
+  background: rgb(23 18 14 / 0.05);
+}
+
+/* Buttons */
+.theme-light .btn-ghost {
+  background: #fff;
+  border-color: var(--line-mid);
+  box-shadow: 0 1px 2px rgb(23 18 14 / 0.05);
+}
+.theme-light .btn-ghost:hover {
+  border-color: var(--paper);
+  background: #fff;
+}
+.theme-light .btn-primary {
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.4) inset,
+    0 14px 30px -14px rgb(255 106 61 / 0.75);
+}
+.theme-light .btn-dark {
+  background: var(--paper);
+  color: #fffcf8;
+}
+
+/* Surfaces */
+.theme-light .card {
+  background: #fff;
+  border-color: var(--line-mid);
+}
+.theme-light .form-card {
+  border-color: rgb(255 106 61 / 0.3);
+}
+.theme-light .chip {
+  background: #fff;
+  border-color: var(--line-mid);
+  color: var(--fog);
+}
+.theme-light .faq-card {
+  background: #fff;
+}
+.theme-light .faq-card:hover {
+  border-color: rgb(23 18 14 / 0.3);
+}
+.theme-light .faq-card[open] {
+  background: #fff;
+  border-color: rgb(255 106 61 / 0.55);
+  box-shadow: 0 30px 60px -44px rgb(255 106 61 / 0.5);
+}
+.theme-light .input {
+  background: #fff;
+}
+.theme-light .input:focus-visible {
+  box-shadow: 0 0 0 3px rgb(255 106 61 / 0.25);
+  border-color: var(--ember);
+}
+.theme-light .bg-surface {
+  background: var(--graphite);
+}
+.theme-light .border-line {
+  border-color: var(--line);
+}
+
+/* Page heroes of /pricing, /contact and /refund */
+.theme-light .hero {
+  background:
+    radial-gradient(60rem 30rem at 85% 0%, rgb(255 154 110 / 0.3), transparent 70%),
+    radial-gradient(40rem 26rem at 0% 20%, rgb(255 205 150 / 0.28), transparent 70%),
+    var(--ink);
+}
+.theme-light .contact-band {
+  background: var(--ink);
+}
+.theme-light .prose-legal h2,
+.theme-light .prose-legal strong {
+  color: var(--paper);
+}
+
+/* ---------- Two-tone headings: a dark sentence, then a quieter one ---------- */
+.theme-light .display .soft {
+  display: block;
+  color: #a1978a;
+}
+.theme-light .display em {
+  color: var(--coral);
+}
+
+/* ---------- Product home ---------- */
+
+.pl-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: 7.5rem 0 0;
+  background: var(--ink);
+}
+
+/* Warm gradient behind the hero scene: peach, apricot, coral, soft rose. It drifts slowly. */
+.pl-backdrop {
+  position: relative;
+  isolation: isolate;
+  border-radius: 2rem;
+  overflow: clip;
+  background:
+    radial-gradient(60% 80% at 12% 10%, #ffd9a8 0, transparent 60%),
+    radial-gradient(55% 70% at 90% 20%, #ff9a6b 0, transparent 62%),
+    radial-gradient(70% 80% at 60% 100%, #ff6a3d 0, transparent 60%),
+    radial-gradient(50% 60% at 0% 100%, #ffb8a0 0, transparent 60%),
+    #ffcfa0;
+}
+.pl-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  z-index: -1;
+  background:
+    radial-gradient(40% 40% at 30% 30%, rgb(255 244 224 / 0.75), transparent 70%),
+    radial-gradient(34% 34% at 78% 70%, rgb(255 120 80 / 0.55), transparent 70%);
+  filter: blur(30px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pl-backdrop::before {
+    animation: drift 16s ease-in-out infinite alternate;
+  }
+}
+@keyframes drift {
+  to {
+    transform: translate3d(5%, -4%, 0) scale(1.08) rotate(6deg);
+  }
+}
+
+.pl-window {
+  background: #fff;
+  border: 1px solid rgb(23 18 14 / 0.1);
+  border-radius: 1.1rem;
+  box-shadow:
+    0 2px 4px rgb(23 18 14 / 0.06),
+    0 50px 90px -30px rgb(110 40 10 / 0.55);
+}
+
+.pl-phone {
+  background: #17120e;
+  border-radius: 2.4rem;
+  padding: 0.5rem;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.12) inset,
+    0 40px 80px -24px rgb(90 30 8 / 0.7);
+}
+
+/* Bento tiles */
+.pl-tile {
+  position: relative;
+  overflow: clip;
+  border-radius: 1.6rem;
+  border: 1px solid var(--line-mid);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+  transition:
+    box-shadow 0.5s var(--ease),
+    translate 0.5s var(--ease);
+}
+.pl-tile:hover {
+  translate: 0 -3px;
+  box-shadow: var(--shadow-hover);
+}
+.pl-tile[data-tone="warm"] {
+  background: linear-gradient(160deg, #fff4e6, #ffe3cf);
+}
+.pl-tile[data-tone="peach"] {
+  background: linear-gradient(160deg, #ffefe6, #ffd2bb);
+}
+.pl-tile[data-tone="ink"] {
+  background: #17120e;
+  color: #fffcf8;
+  border-color: #17120e;
+}
+.pl-tile[data-tone="ink"] .pl-sub {
+  color: rgb(255 252 248 / 0.7);
+}
+
+.pl-scene {
+  font-size: 0.8rem;
+}
+
+/* Mini scenes play only while on screen (data-play is set by the section) and never with reduced motion. */
+[data-play="false"] .pl-anim,
+[data-play="false"] .pl-anim * {
+  animation-play-state: paused !important;
+}
+
+@keyframes pl-pop {
+  0% { opacity: 0; transform: translateY(10px) scale(0.96); }
+  8%, 88% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-4px); }
+}
+@keyframes pl-pop-keep {
+  0% { opacity: 0; transform: translateY(10px) scale(0.96); }
+  10%, 100% { opacity: 1; transform: none; }
+}
+@keyframes pl-type {
+  0% { width: 0; }
+  40%, 100% { width: 100%; }
+}
+@keyframes pl-tick {
+  0%, 12% { opacity: 0; scale: 0.4; }
+  20%, 100% { opacity: 1; scale: 1; }
+}
+@keyframes pl-slide {
+  0%, 10% { left: 8%; }
+  60%, 100% { left: 62%; }
+}
+@keyframes pl-fill {
+  0%, 10% { width: 8%; }
+  60%, 100% { width: 62%; }
+}
+@keyframes pl-move {
+  0%, 18% { transform: translate(0, 0); }
+  42%, 82% { transform: translate(calc(100% + 1.75rem), 0); }
+  100% { transform: translate(0, 0); }
+}
+@keyframes pl-bar {
+  0%, 100% { transform: scaleX(0.3); }
+  50% { transform: scaleX(1); }
+}
+@keyframes pl-shimmer {
+  0% { background-position: -150% 0; }
+  100% { background-position: 250% 0; }
+}
+@keyframes pl-float {
+  50% { transform: translateY(-8px); }
+}
+@keyframes pl-blink {
+  50% { opacity: 0; }
+}
+
+.pl-loop {
+  animation-duration: 8s;
+  animation-iteration-count: infinite;
+  animation-timing-function: var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pl-anim,
+  .pl-anim * {
+    animation: none !important;
+  }
+}
+
+/* The panel in the feature picture fades in when the tab changes. */
+@media (prefers-reduced-motion: no-preference) {
+  .panel-in {
+    animation: panel-in 0.5s var(--ease) both;
+  }
+  @keyframes panel-in {
+    from { opacity: 0; transform: translateY(8px); }
+  }
+}
+
+.pl-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.12em;
+  background: var(--ember);
+  animation: pl-blink 1s steps(2) infinite;
+}
+
+.pl-grid-lines {
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 4.5rem 4.5rem;
+  mask-image: radial-gradient(70% 60% at 50% 40%, #000, transparent);
+}
+
+.pl-final {
+  background:
+    radial-gradient(60% 90% at 10% 0%, #ffd9a8 0, transparent 60%),
+    radial-gradient(60% 80% at 100% 30%, #ff9a6b 0, transparent 60%),
+    radial-gradient(70% 80% at 50% 110%, #ff6a3d 0, transparent 60%),
+    #ffc99a;
+}

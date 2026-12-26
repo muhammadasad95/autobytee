@@ -40,7 +40,12 @@ function check(field: Field, raw: string): string | undefined {
   }
 }
 
-export function WaitlistForm({ id = "waitlist", compact = false }: { id?: string; compact?: boolean }) {
+/**
+ * `quick` is the short first step used in the hero and at the end of the page:
+ * one email box and one button. After a valid email, the other questions open
+ * in place and the same button finishes the sign-up.
+ */
+export function WaitlistForm({ id = "waitlist", compact = false, quick = false }: { id?: string; compact?: boolean; quick?: boolean }) {
   const form = useRef<HTMLFormElement>(null);
   const result = useRef<HTMLDivElement>(null);
   const opened = useRef(0);
@@ -48,6 +53,7 @@ export function WaitlistForm({ id = "waitlist", compact = false }: { id?: string
   const [errors, setErrors] = useState<Errors>({});
   const [fallback, setFallback] = useState("");
   const [sentTo, setSentTo] = useState("");
+  const [open, setOpen] = useState(!quick);
 
   useEffect(() => {
     opened.current = Date.now();
@@ -69,6 +75,16 @@ export function WaitlistForm({ id = "waitlist", compact = false }: { id?: string
     if (status === "sending") return;
     const data = new FormData(e.currentTarget);
     const text = (key: string) => String(data.get(key) ?? "").trim();
+
+    // Quick form, first step: only the email is asked, then the rest opens.
+    if (!open) {
+      const message = check("email", text("email"));
+      setErrors({ email: message });
+      if (message) return form.current?.querySelector<HTMLElement>('[name="email"]')?.focus();
+      setOpen(true);
+      window.setTimeout(() => form.current?.querySelector<HTMLElement>('[name="name"]')?.focus(), 60);
+      return;
+    }
 
     const found: Errors = {};
     (["name", "email", "whatsapp", "businessType", "country"] as Field[]).forEach((field) => {
@@ -173,9 +189,9 @@ export function WaitlistForm({ id = "waitlist", compact = false }: { id?: string
       method="post"
       noValidate
       aria-labelledby={`${id}-title`}
-      className={`form-card card scroll-mt-28 grid gap-5 ${compact ? "p-5 md:p-6" : "p-6 md:p-8"}`}
+      className={quick ? (open ? "form-card card scroll-mt-28 grid gap-4 p-5 text-left md:p-6" : "scroll-mt-28 grid gap-3 text-left sm:grid-cols-[1fr_auto]") : `form-card card scroll-mt-28 grid gap-5 ${compact ? "p-5 md:p-6" : "p-6 md:p-8"}`}
     >
-      <div>
+      <div className={quick ? (open ? "" : "sr-only") : ""}>
         <h2 id={`${id}-title`} className="display text-[1.7rem] md:text-[2rem]">
           Join the <em>waitlist</em>
         </h2>
@@ -184,7 +200,7 @@ export function WaitlistForm({ id = "waitlist", compact = false }: { id?: string
         </p>
       </div>
 
-      <div className="field">
+      <div className={`field ${!open ? "hidden" : ""}`}>
         <label htmlFor={`${id}-name`}>Your name</label>
         <input
           id={`${id}-name`}
@@ -200,14 +216,15 @@ export function WaitlistForm({ id = "waitlist", compact = false }: { id?: string
         <Problem field="name" />
       </div>
 
-      <div className="field">
-        <label htmlFor={`${id}-email`}>Email</label>
+      <div className={`field ${quick && !open ? "sm:col-start-1 sm:row-start-1" : ""}`}>
+        <label htmlFor={`${id}-email`} className={quick && !open ? "sr-only" : ""}>Email</label>
         <input
           id={`${id}-email`}
           name="email"
           type="email"
           className="input"
           autoComplete="email"
+          placeholder={quick && !open ? "Your email" : undefined}
           autoCapitalize="none"
           autoCorrect="off"
           spellCheck={false}
@@ -220,7 +237,7 @@ export function WaitlistForm({ id = "waitlist", compact = false }: { id?: string
         <Problem field="email" />
       </div>
 
-      <div className="field">
+      <div className={`field ${!open ? "hidden" : ""}`}>
         <label htmlFor={`${id}-whatsapp`}>
           WhatsApp number <span className="font-normal text-faint">(optional)</span>
         </label>
@@ -240,7 +257,7 @@ export function WaitlistForm({ id = "waitlist", compact = false }: { id?: string
         <Problem field="whatsapp" />
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className={`grid gap-5 sm:grid-cols-2 ${!open ? "hidden" : ""}`}>
         <div className="field">
           <label htmlFor={`${id}-type`}>Type of business</label>
           <select
@@ -300,12 +317,12 @@ export function WaitlistForm({ id = "waitlist", compact = false }: { id?: string
         </div>
       )}
 
-      <div>
-        <button type="submit" className="btn btn-primary w-full" disabled={status === "sending"}>
+      <div className={quick && !open ? "sm:col-start-2 sm:row-start-1" : ""}>
+        <button type="submit" className={`btn btn-primary ${quick && !open ? "w-full sm:w-auto" : "w-full"}`} disabled={status === "sending"}>
           {status === "sending" ? "Saving…" : status === "failed" ? "Try again" : "Join the waitlist"}
           {status !== "sending" && <ArrowRight />}
         </button>
-        <p className="mt-3 text-sm text-faint">
+        <p className={`mt-3 text-sm text-faint ${quick && !open ? "hidden" : ""}`}>
           We only use your details to tell you when your place opens. See our <a href="/privacy" className="underline underline-offset-2 hover:text-fg">Privacy Policy</a>.
         </p>
       </div>

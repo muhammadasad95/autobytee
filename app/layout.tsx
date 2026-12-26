@@ -4,8 +4,10 @@ import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { ReturnScroll } from "@/components/ReturnScroll";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { ThemeShell } from "@/components/ThemeShell";
 import { isSet, site } from "@/data/site";
 import "./globals.css";
+import "./product.css";
 
 /*
  * Typefaces, self-hosted from npm (@fontsource-variable) through next/font, so
@@ -142,9 +144,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        <Navbar />
-        <main id="main">{children}</main>
-        <Footer />
+        <ThemeShell>
+          <Navbar />
+          <main id="main">{children}</main>
+          <Footer />
+        </ThemeShell>
         <SmoothScroll />
         <ReturnScroll />
       </body>

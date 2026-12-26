@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Audiences, FeatureGrid, FinalCta, HomeFaq, HowItWorks, PricingTeaser, ProductHero, TodayPeek } from "@/components/product/HomeSections";
+import { Audiences, BeforeAfter, Bento, FinalCta, HomeFaq, PricingTeaser, ProductHero, SetupScene } from "@/components/product/HomeSections";
 import { pricing, product, productFaqs } from "@/data/product";
 import { site } from "@/data/site";
 
@@ -58,10 +58,10 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productLd) }} />
       <ProductHero />
-      <FeatureGrid />
-      <TodayPeek />
-      <HowItWorks />
       <Audiences />
+      <Bento />
+      <SetupScene />
+      <BeforeAfter />
       <PricingTeaser />
       <HomeFaq />
       <FinalCta />
