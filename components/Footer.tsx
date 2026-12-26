@@ -1,8 +1,16 @@
 import Link from "next/link";
-import { servicePages, servicePath } from "@/data/servicePages";
-import { booking, cta, isSet, nav, site } from "@/data/site";
+import { isSet, nav, site, waitlistCta } from "@/data/site";
 import { ArrowUpRight, Container, Wordmark } from "./ui";
 
+/**
+ * The product footer. It links only the product pages. The old studio pages
+ * (services, work, blog, tools, about) stay online at their addresses and in
+ * the sitemap, but are not linked from here on purpose.
+ *
+ * The business address: the footer carries none today (it was removed on
+ * 2026-12-25, commit 6fc55f7, after the business was verified). Nothing here
+ * changes that.
+ */
 export function Footer() {
   const social = [
     { label: "LinkedIn", href: site.links.linkedin },
@@ -17,39 +25,21 @@ export function Footer() {
   return (
     <footer className="border-t border-line bg-ground pb-10 pt-14 md:pt-16">
       <Container>
-        <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr_0.8fr_1fr]">
+        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <Link href="/" prefetch={false} aria-label={`${site.name} home`} className="inline-block rounded-lg">
               <Wordmark />
             </Link>
             <p className="mt-5 max-w-sm leading-relaxed text-soft">
-              An AI-first software studio: AI agents, automation, apps and SaaS, with secure sign-in built in. Fixed scope, billed by milestone, and you own what we build.
+              Your website, posts, WhatsApp and ads in one simple place. No expert needed.
             </p>
-            <a href={cta.href} className="btn btn-sm btn-primary mt-7">
-              {cta.label}
+            <a href={waitlistCta.href} className="btn btn-sm btn-primary mt-7">
+              {waitlistCta.label}
             </a>
           </div>
 
-          <nav aria-label="Services">
-            <h2 className="font-semibold">Services</h2>
-            <ul className={`mt-5 ${column}`}>
-              {servicePages.map((page) => (
-                <li key={page.slug}>
-                  <Link href={servicePath(page.slug)} className={link}>
-                    {page.name}
-                  </Link>
-                </li>
-              ))}
-              <li>
-                <Link href="/services" className={link}>
-                  All services
-                </Link>
-              </li>
-            </ul>
-          </nav>
-
-          <nav aria-label="Company">
-            <h2 className="font-semibold">Company</h2>
+          <nav aria-label="Product">
+            <h2 className="font-semibold">Product</h2>
             <ul className={`mt-5 ${column}`}>
               {nav.map((item) => (
                 <li key={item.href}>
@@ -59,20 +49,16 @@ export function Footer() {
                 </li>
               ))}
               <li>
-                <Link href="/about" className={link}>
-                  About Autobytee
-                </Link>
+                <a href={waitlistCta.href} className={link}>
+                  {waitlistCta.label}
+                </a>
               </li>
-              <li>
-                <Link href="/blog" className={link}>
-                  Guides
-                </Link>
-              </li>
-              <li>
-                <Link href="/tools/enterprise-readiness-checker" className={link}>
-                  Enterprise readiness checker
-                </Link>
-              </li>
+            </ul>
+          </nav>
+
+          <nav aria-label="Legal">
+            <h2 className="font-semibold">Legal</h2>
+            <ul className={`mt-5 ${column}`}>
               <li>
                 <Link href="/privacy" className={link}>
                   Privacy Policy
@@ -83,6 +69,11 @@ export function Footer() {
                   Terms
                 </Link>
               </li>
+              <li>
+                <Link href="/refund" className={link}>
+                  Refund Policy
+                </Link>
+              </li>
             </ul>
           </nav>
 
@@ -90,15 +81,9 @@ export function Footer() {
             <h2 className="font-semibold">Contact</h2>
             <ul className={`mt-5 ${column}`}>
               <li>
-                <a href="/#contact" className={link}>
-                  Scope request form
-                </a>
-              </li>
-              <li>
-                <a href={booking.url} target="_blank" rel="noreferrer" className={`inline-flex items-center gap-1.5 ${link}`}>
-                  {booking.label}
-                  <ArrowUpRight className="h-3 w-3" />
-                </a>
+                <Link href="/contact" className={link}>
+                  Contact us
+                </Link>
               </li>
               <li>
                 <a href={`mailto:${site.email}`} className={link}>

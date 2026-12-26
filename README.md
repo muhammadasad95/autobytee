@@ -1,4 +1,4 @@
-# Autobytee company site
+# Autobytee site (the product, with the studio pages kept online)
 
 Next.js (App Router) + TypeScript + Tailwind CSS v4, exported as static files to `out/` and hosted on Cloudflare Pages. One Cloudflare Pages Function handles the scope request form.
 
@@ -13,11 +13,24 @@ Open http://localhost:3000. Production build: `npm run build` (output in `out/`)
 
 The form's server side (`functions/api/scope.js`) only runs on Cloudflare. In `npm run dev` a submit shows the "could not send" message with the WhatsApp fallback, which is the expected behaviour without it.
 
+## Product site
+
+The home page, header and footer are about the Autobytee product (a SaaS for small businesses). The earlier studio pages (services, work, blog, tools, about, offers) stay live at their addresses, in the sitemap and indexable, but are not linked from the header or footer. The old studio home page now lives at `/studio`.
+
+| What | Where |
+| --- | --- |
+| Prices, credits, trial length, features, steps, FAQ, waitlist options | `data/product.ts` (one file; change a price there and every page follows) |
+| Founding-member offer | `pricing.foundingMember` in `data/product.ts`, switched off. Do not enable without the owner's yes |
+| Home, `/pricing`, `/contact`, `/refund` | `app/page.tsx`, `app/pricing/page.tsx`, `app/contact/page.tsx`, `app/refund/page.tsx` (sections in `components/product/`) |
+| Waitlist and contact forms | `functions/api/waitlist.js`, `functions/api/contact.js`, shared code in `functions/_shared/lead.js`. They email through Resend with the same variables as the scope form |
+| Features marked "Coming soon" | `status: "soon"` in `data/product.ts`. Only describe what exists |
+
 ## Pages
 
 | Address | File |
 | --- | --- |
-| `/` | `app/page.tsx` (section order) |
+| `/` | `app/page.tsx` (the product home, section order) |
+| `/studio` | `app/studio/page.tsx` (the former studio home page) |
 | `/services` | `app/services/page.tsx`, the list of services |
 | `/services/<slug>` | `app/services/[slug]/page.tsx`, one page per service in `data/servicePages.ts` |
 | `/work/<slug>` | `app/work/[slug]/page.tsx`, one page per project in `data/projects.ts` |

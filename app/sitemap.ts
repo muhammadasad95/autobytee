@@ -9,6 +9,9 @@ export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: site.url, priority: 1 },
+    { url: `${site.url}/pricing`, priority: 0.9 },
+    { url: `${site.url}/studio`, priority: 0.8 },
+    { url: `${site.url}/contact`, priority: 0.5 },
     { url: `${site.url}/services`, priority: 0.9 },
     { url: `${site.url}/offers`, priority: 0.9 },
     { url: `${site.url}/tools/enterprise-readiness-checker`, priority: 0.9 },
@@ -19,5 +22,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...projects.map((project) => ({ url: `${site.url}/work/${project.slug}`, priority: 0.8 })),
     { url: `${site.url}/privacy`, priority: 0.2 },
     { url: `${site.url}/terms`, priority: 0.2 },
+    { url: `${site.url}/refund`, priority: 0.2 },
   ];
 }

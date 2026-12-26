@@ -14,7 +14,7 @@ export function Results() {
   const live = projects.filter((p) => p.links.live);
   const metrics = [
     ...results,
-    { value: live.length, suffix: "", label: "live builds you can open right now", source: "Open one", href: "/#live-builds" },
+    { value: live.length, suffix: "", label: "live builds you can open right now", source: "Open one", href: "/studio#live-builds" },
   ];
 
   return (

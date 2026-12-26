@@ -1,42 +1,70 @@
-import { About } from "@/components/About";
-import { Contact } from "@/components/Contact";
-import { Faq } from "@/components/Faq";
-import { Hero } from "@/components/Hero";
-import { Marquee } from "@/components/Marquee";
-import { Process } from "@/components/Process";
-import { Results } from "@/components/Results";
-import { Services } from "@/components/Services";
-import { Work } from "@/components/Work";
 import type { Metadata } from "next";
-import { faqs } from "@/data/site";
+import { Audiences, FeatureGrid, FinalCta, HomeFaq, HowItWorks, PricingTeaser, ProductHero, TodayPeek } from "@/components/product/HomeSections";
+import { pricing, product, productFaqs } from "@/data/product";
+import { site } from "@/data/site";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
-
-/** The FAQ again as structured data, so search engines can show the answers. */
-const faqLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map((item) => ({
-    "@type": "Question",
-    name: item.q,
-    acceptedAnswer: { "@type": "Answer", text: item.a },
-  })),
+export const metadata: Metadata = {
+  title: { absolute: product.title },
+  description: product.description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: product.title,
+    description: product.description,
+    type: "website",
+    url: site.url,
+    siteName: site.name,
+    images: [{ url: "/og-product.jpg", width: 1200, height: 630, alt: "Autobytee: your website, posts, WhatsApp and ads in one simple place" }],
+  },
+  twitter: { card: "summary_large_image", title: product.title, description: product.description, images: ["/og-product.jpg"] },
 };
 
-/** Promise → trust → what we sell → proof → how it runs → results → who we are → objections → ask. */
+/** The product as structured data. The Organization (who we are) stays in app/layout.tsx. */
+const productLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${site.url}/#product`,
+      name: product.name,
+      url: site.url,
+      description: product.description,
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web",
+      image: `${site.url}/og-product.jpg`,
+      publisher: { "@id": `${site.url}/#organization` },
+      offers: pricing.plans.map((plan) => ({
+        "@type": "Offer",
+        name: plan.name,
+        price: plan.price,
+        priceCurrency: pricing.currency,
+        url: `${site.url}/pricing`,
+        availability: "https://schema.org/PreOrder",
+      })),
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: productFaqs.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: { "@type": "Answer", text: item.a },
+      })),
+    },
+  ],
+};
+
+/** Promise + waitlist → what it does → a day with it → how it works → who → price → questions → ask. */
 export default function Home() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
-      <Hero />
-      <Marquee />
-      <Services />
-      <Work />
-      <Process />
-      <Results />
-      <About />
-      <Faq />
-      <Contact />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productLd) }} />
+      <ProductHero />
+      <FeatureGrid />
+      <TodayPeek />
+      <HowItWorks />
+      <Audiences />
+      <PricingTeaser />
+      <HomeFaq />
+      <FinalCta />
     </>
   );
 }

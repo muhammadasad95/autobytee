@@ -28,7 +28,7 @@ export const booking = {
 };
 
 /** The main button, used everywhere. It always leads to the scope request form. */
-export const cta = { label: "Request a scope & quote", short: "Get a quote", href: "/#contact" };
+export const cta = { label: "Request a scope & quote", short: "Get a quote", href: "/studio#contact" };
 
 /** The commercial terms, in three short lines. */
 export const assurances = [
@@ -37,14 +37,18 @@ export const assurances = [
   "Remote team, working worldwide",
 ];
 
-/** Same order as the sections on the page, so the active link moves left to right. */
+/**
+ * The header menu (the product site). The old studio pages stay online at their
+ * addresses but are not linked from here; see README, "Product site".
+ */
 export const nav = [
-  { label: "Services", href: "/#services" },
-  { label: "Work", href: "/#work" },
-  { label: "Process", href: "/#process" },
-  { label: "About", href: "/#about" },
+  { label: "Features", href: "/#features" },
+  { label: "Pricing", href: "/pricing" },
   { label: "FAQ", href: "/#faq" },
 ];
+
+/** The main button in the header, footer and menus. */
+export const waitlistCta = { label: "Join the waitlist", short: "Join", href: "/#waitlist" };
 
 export type IconName =
   | "automation"
@@ -290,7 +294,7 @@ export const terms: { icon: IconName; title: string; body: string }[] = [
  */
 export const results = [
   { value: 1, suffix: "M+", label: "logins a day on an identity platform we run", source: "Enterprise IAM Platform", href: "/work/enterprise-iam" },
-  { value: 100, suffix: "%", label: "of the code and accounts belong to the client", source: "How we work", href: "/#process" },
+  { value: 100, suffix: "%", label: "of the code and accounts belong to the client", source: "How we work", href: "/studio#process" },
   { value: 756, suffix: "", label: "automated tests behind one school platform", source: "Smart School", href: "/work/school-management-system" },
 ];
 

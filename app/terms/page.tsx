@@ -17,7 +17,7 @@ export default function Terms() {
           Terms <em>of use</em>
         </>
       }
-      updated="8 December 2026"
+      updated="26 December 2026"
     >
       <p>
         These terms apply to your use of {site.url.replace("https://", "")}, the website of {site.name}. By using the site you agree to them.
@@ -27,6 +27,18 @@ export default function Terms() {
       <p>
         The site describes our services and past work. It is general information, not an offer or a contract. Nothing here is professional advice for your particular situation.
       </p>
+
+      <h2>The Autobytee product</h2>
+      <p>
+        {site.name} also offers a software product for businesses (website connection, inbox, emails, bookings and more). Joining the waitlist does not create an account and is not a purchase. We open places a few at a time and email you when yours opens.
+      </p>
+      <ul>
+        <li>Plans are priced in US dollars per month and start with a free trial. The price and trial shown on our <Link href="/pricing">pricing page</Link> apply when you sign up.</li>
+        <li>Some parts are marked &ldquo;Coming soon&rdquo;. They are not available yet and we do not promise a date.</li>
+        <li>We do not promise any sales, search rankings or advertising results.</li>
+        <li>Money you have paid is handled as set out in our <Link href="/refund">Refund Policy</Link>.</li>
+        <li>You keep ownership of your own information and can export it.</li>
+      </ul>
 
       <h2>Quotes and project work</h2>
       <ul>

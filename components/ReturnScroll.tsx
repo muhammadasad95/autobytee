@@ -7,7 +7,7 @@ const KEY = "ab:return";
 let cameBack = false;
 
 /**
- * Brings a visitor back to the exact spot on the home page after reading a
+ * Brings a visitor back to the exact spot on the studio page after reading a
  * case study, whether they use the browser's Back button or the "All work"
  * link. The scroll position is saved when a /work/ link is clicked on home.
  */
@@ -21,7 +21,7 @@ export function ReturnScroll() {
       if (!a) return;
       try {
         // Only a jump from home is worth returning to; case-to-case links forget it.
-        if (location.pathname === "/") sessionStorage.setItem(KEY, String(Math.round(window.scrollY)));
+        if (location.pathname === "/studio") sessionStorage.setItem(KEY, String(Math.round(window.scrollY)));
         else sessionStorage.removeItem(KEY);
       } catch {}
     };
@@ -34,7 +34,7 @@ export function ReturnScroll() {
   }, []);
 
   useEffect(() => {
-    if (pathname !== "/") return;
+    if (pathname !== "/studio") return;
     let saved: string | null = null;
     try {
       saved = sessionStorage.getItem(KEY);
@@ -63,7 +63,7 @@ export function ReturnScroll() {
 export function BackToWork({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
     <a
-      href="/#work"
+      href="/studio#work"
       className={className}
       onClick={(e) => {
         let saved = null;

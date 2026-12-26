@@ -16,7 +16,7 @@ export default function Privacy() {
           Privacy <em>Policy</em>
         </>
       }
-      updated="25 December 2026"
+      updated="26 December 2026"
     >
       <p>
         This policy explains what personal information {site.name} (&ldquo;we&rdquo;, &ldquo;us&rdquo;) collects through {site.url.replace("https://", "")}, why we collect it and what you can ask us to do with it.
@@ -28,7 +28,10 @@ export default function Privacy() {
           <strong>What you send us.</strong> When you use the scope request form we receive your name, email address, company (if you give it), the kind of work you need, your budget range and timeline (if you choose them) and the description you write.
         </li>
         <li>
-          <strong>Messages.</strong> If you email us or book a call, we receive your name, email address and whatever you write.
+          <strong>The waitlist.</strong> When you join the Autobytee waitlist we receive your name, email address, business type, country and, if you give it, your WhatsApp number. We use them only to tell you when your place opens and to answer you. You can ask us to remove you at any time.
+        </li>
+        <li>
+          <strong>Messages.</strong> If you email us, use the contact form or book a call, we receive your name, email address and whatever you write.
         </li>
         <li>
           <strong>Technical data.</strong> Our hosting provider processes basic request data, such as your IP address and browser type, to deliver the site and protect it from abuse.

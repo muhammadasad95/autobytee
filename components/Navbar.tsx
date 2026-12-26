@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { booking, cta, nav, site } from "@/data/site";
-import { Calendar, Close, Menu, Wordmark } from "./ui";
+import { usePathname } from "next/navigation";
+import { nav, site, waitlistCta } from "@/data/site";
+import { Close, Menu, Wordmark } from "./ui";
 
 /**
  * Floating header. The bar tightens once the page has scrolled, the link of
@@ -13,6 +14,7 @@ import { Calendar, Close, Menu, Wordmark } from "./ui";
 export function Navbar() {
   const [stuck, setStuck] = useState(false);
   const [current, setCurrent] = useState("");
+  const pathname = usePathname();
   const menu = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -52,7 +54,7 @@ export function Navbar() {
               key={item.href}
               href={item.href}
               className="nav-link"
-              aria-current={current === item.href.split("#")[1] ? "true" : undefined}
+              aria-current={item.href === pathname || (item.href.includes("#") && pathname === "/" && current === item.href.split("#")[1]) ? "true" : undefined}
             >
               {item.label}
             </a>
@@ -60,13 +62,9 @@ export function Navbar() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
-          <a href={booking.url} target="_blank" rel="noreferrer" className="btn btn-sm btn-ghost hidden md:inline-flex">
-            <Calendar />
-            {booking.short}
-          </a>
-          <a href={cta.href} className="btn btn-sm btn-primary max-[389px]:px-3">
-            <span className="hidden sm:inline">{cta.label}</span>
-            <span className="sm:hidden">{cta.short}</span>
+          <a href={waitlistCta.href} className="btn btn-sm btn-primary max-[389px]:px-3">
+            <span className="hidden sm:inline">{waitlistCta.label}</span>
+            <span className="sm:hidden">{waitlistCta.short}</span>
           </a>
           <button
             type="button"
@@ -100,12 +98,8 @@ export function Navbar() {
           ))}
         </nav>
         <div className="flex flex-none flex-col gap-3 px-6 pb-8 pt-6">
-          <a href={cta.href} onClick={close} className="btn btn-primary">
-            {cta.label}
-          </a>
-          <a href={booking.url} target="_blank" rel="noreferrer" className="btn btn-ghost">
-            <Calendar />
-            {booking.label}
+          <a href={waitlistCta.href} onClick={close} className="btn btn-primary">
+            {waitlistCta.label}
           </a>
         </div>
       </dialog>

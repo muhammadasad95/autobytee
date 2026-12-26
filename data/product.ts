@@ -1,0 +1,252 @@
+/**
+ * Everything the product pages say, in one place: prices, plans, features,
+ * steps, who it is for, and the questions people ask.
+ *
+ * Rules for the words here (see README, "Product site"):
+ *  - Plain words a shop owner would use. Benefit first. No jargon.
+ *  - Only describe what exists. Anything that is not open to strangers yet is
+ *    marked "Coming soon" (`status: "soon"`).
+ *  - No promises about sales, rankings or ad results. No made-up numbers,
+ *    customers, logos or quotes.
+ */
+
+/* ---------- Pricing ----------
+ * Change a price, a credit amount or the trial here and every page follows
+ * (home teaser, /pricing, the structured data search engines read).
+ */
+
+export type Plan = {
+  id: "starter" | "growth" | "pro";
+  name: string;
+  /** US dollars a month. */
+  price: number;
+  /** AI credits included every month. */
+  credits: number;
+  /** One line: who this plan suits. */
+  suits: string;
+  /** Shown as a small badge on the card. */
+  badge?: string;
+  /**
+   * Plan limits (team members, emails each month and so on). Left empty on
+   * purpose: the numbers are not final, so none are shown. When they are
+   * decided, add plain lines here, for example "3 team members".
+   */
+  limits: string[];
+};
+
+export const pricing = {
+  currency: "USD",
+  symbol: "$",
+  period: "month",
+  trialDays: 7,
+  trialNeedsCard: false,
+  plans: [
+    { id: "starter", name: "Starter", price: 15, credits: 100, suits: "Just you, one business, getting started.", limits: [] },
+    { id: "growth", name: "Growth", price: 39, credits: 400, suits: "A growing business with a small team.", badge: "Recommended", limits: [] },
+    { id: "pro", name: "Pro", price: 99, credits: 1500, suits: "A busy business, or several of them.", limits: [] },
+  ] satisfies Plan[],
+
+  /**
+   * FOUNDING-MEMBER OFFER: SWITCHED OFF. The owner has not approved any
+   * discount, so nothing about it is shown anywhere. To use it later:
+   *   1. Set `enabled` to true and fill in `label` and `note` (for example
+   *      "Founding member price" and the exact terms).
+   *   2. Add a `founding` price to each plan above if it differs.
+   *   3. components/product/PricingCards.tsx already reads this block and shows
+   *      the label only when `enabled` is true.
+   * Do not turn it on without the owner's written yes.
+   */
+  foundingMember: { enabled: false, label: "", note: "" },
+};
+
+export const money = (amount: number) => `${pricing.symbol}${amount.toLocaleString("en-US")}`;
+export const number = (n: number) => n.toLocaleString("en-US");
+
+/** Said once, the same way everywhere. */
+export const trialLine = `${pricing.trialDays}-day free trial${pricing.trialNeedsCard ? "" : ", no card needed"}`;
+
+/* ---------- Product basics ---------- */
+
+export const product = {
+  name: "Autobytee",
+  /** The one sentence the whole site is built on. */
+  promise: "Your website, posts, WhatsApp and ads in one simple place.",
+  promiseTail: "No expert needed.",
+  /** Search and share text. */
+  title: "Autobytee | Your website, posts, WhatsApp and ads in one place",
+  description:
+    "Autobytee puts your website, Facebook and Instagram posts, WhatsApp, inbox, emails, bookings and ads in one simple place. No expert needed. Join the waitlist.",
+};
+
+/* ---------- What it does ---------- */
+
+export type Feature = {
+  id: string;
+  icon: "globe" | "posts" | "whatsapp" | "inbox" | "mail" | "calendar" | "deals" | "ads" | "wand";
+  title: string;
+  body: string;
+  /** "live" is open to the businesses we invite today. "soon" is not open yet. */
+  status: "live" | "soon";
+  /** Optional extra line under the body, used to be exact about what is and is not ready. */
+  note?: string;
+};
+
+export const features: Feature[] = [
+  {
+    id: "website",
+    icon: "globe",
+    title: "Your website, connected",
+    body: "Connect the website you already have. Messages from your forms and a chat button on your pages land in one place, and a check-up tells you what to fix.",
+    status: "live",
+  },
+  {
+    id: "posts",
+    icon: "posts",
+    title: "Posts for Facebook and Instagram",
+    body: "Plan your posts ahead, get caption ideas, and see everything that is ready to post today.",
+    status: "soon",
+    note: "Planning works today. Posting for you comes after Meta approves our app.",
+  },
+  {
+    id: "whatsapp",
+    icon: "whatsapp",
+    title: "WhatsApp",
+    body: "Answer customers on WhatsApp from the same place, and send offers to people who said yes.",
+    status: "soon",
+    note: "Needs your own WhatsApp Business number. Opens after Meta approves our app.",
+  },
+  {
+    id: "inbox",
+    icon: "inbox",
+    title: "One inbox",
+    body: "Everyone who writes to you, from your website form or by email, in one list. Nobody gets forgotten.",
+    status: "live",
+    note: "WhatsApp, Facebook and Instagram messages join this list when they open.",
+  },
+  {
+    id: "emails",
+    icon: "mail",
+    title: "Emails to your customers",
+    body: "Send an offer or some news to your customers, only to people who agreed to hear from you.",
+    status: "live",
+  },
+  {
+    id: "bookings",
+    icon: "calendar",
+    title: "Bookings",
+    body: "Customers pick a time on a page of yours. You see your day in a simple calendar, and they get a reminder.",
+    status: "live",
+  },
+  {
+    id: "deals",
+    icon: "deals",
+    title: "Deals and contacts",
+    body: "Every enquiry becomes a card on a simple board. Move it along until it is won. Bring your contacts in, or take them out, any time.",
+    status: "live",
+  },
+  {
+    id: "ads",
+    icon: "ads",
+    title: "Facebook and Instagram ads",
+    body: "Make an ad in a few taps. You always see the most it can cost, and nothing is shown until you press go.",
+    status: "soon",
+    note: "Opens after Meta approves our app. We do not promise any ad results.",
+  },
+  {
+    id: "studio",
+    icon: "wand",
+    title: "AI studio",
+    body: "Type an idea. Get a picture, a short reel or a voice-over made for your business. You see the cost in credits before you press Make it.",
+    status: "soon",
+  },
+];
+
+/** Smaller things that already work, shown as one line under the grid. */
+export const alsoIncluded = ["Reviews from happy customers", "A weekly summary of how you did", "A chat button for your website", "Works on your phone"];
+
+/* ---------- How it works ---------- */
+
+export const steps = [
+  {
+    title: "Tell us about your business",
+    body: "Sign in with your Google account and answer a few easy questions: your name, your website, what you sell.",
+  },
+  {
+    title: "Press “Set it up for me”",
+    body: "Autobytee checks your website, connects what it can, and shows you what is left, one small step at a time. You press the final buttons yourself.",
+  },
+  {
+    title: "Use it from your phone",
+    body: "Open one list of what needs you today: new messages, bookings, posts ready to go. Do the next thing and you are done.",
+  },
+];
+
+/* ---------- Who it is for ---------- */
+
+export const audiences = [
+  { name: "Shops", body: "Answer customers, share new items and keep every enquiry in one list." },
+  { name: "Clinics", body: "Let patients book a time, and send them a reminder." },
+  { name: "Salons", body: "Fill the diary with bookings and remind people before they come." },
+  { name: "Restaurants", body: "Share your menu and offers, and answer the questions people ask every day." },
+  { name: "Clothing brands", body: "Post new designs, answer buyers and follow up with people who asked." },
+  { name: "Agencies", body: "Look after more than one business, each kept separate, from one place." },
+];
+
+/* ---------- Questions ---------- */
+
+export const productFaqs = [
+  {
+    q: "Do I need to be good with computers?",
+    a: "No. Autobytee is made for business owners, not experts. Every screen has one main button, the words are plain, and it works on your phone. If you can use WhatsApp, you can use this.",
+  },
+  {
+    q: "What does “Set it up for me” do?",
+    a: "It walks you through the set-up one small step at a time. It checks your website, connects what it can, and shows you exactly what is left. You press the final buttons yourself, so nothing is changed behind your back.",
+  },
+  {
+    q: "Is everything open today?",
+    a: "No, and we say so on every page. Your website connection, inbox, emails, bookings and deals are open to the businesses we invite. Posting for you, WhatsApp, ads and the AI studio are marked “Coming soon”. Join the waitlist and we will email you when your place opens.",
+  },
+  {
+    q: "Will it post on Facebook and Instagram for me?",
+    a: "Planning posts and getting caption ideas works today. Posting for you needs Meta, the company behind Facebook and Instagram, to approve our app. It is marked “Coming soon” until they do.",
+  },
+  {
+    q: "Do I need a WhatsApp Business number?",
+    a: "Yes, WhatsApp requires it. You connect your own number, so your customers keep talking to the number they already know. We will guide you, and it opens after Meta approves our app.",
+  },
+  {
+    q: "Will the ads get me sales?",
+    a: "We cannot promise that, and nobody honest can. What we promise is control: you set the daily amount, you always see the most the ad can cost, and nothing is shown until you press go.",
+  },
+  {
+    q: "What are AI credits?",
+    a: "Credits pay for things the AI makes for you, such as pictures, short reels and voice-overs. Before you press Make it, you see how many credits it will use and how many you have left. Your plan gives you new credits every month.",
+  },
+  {
+    q: "What does the free trial include?",
+    a: `${pricing.trialDays} days free, with no card needed. The trial starts when your place opens, not when you join the waitlist.`,
+  },
+  {
+    q: "Can I take my data with me?",
+    a: "Yes. You can export your contacts, and the owner can export the whole business, whenever you like. It is your data.",
+  },
+  {
+    q: "Who is behind Autobytee?",
+    a: "Autobytee is a small software team that builds software for businesses. You can write to us at contact@autobytee.com and a real person will reply.",
+  },
+];
+
+/* ---------- Waitlist form ---------- */
+
+export const waitlistForm = {
+  businessTypes: [
+    "Shop or store",
+    "Clinic or health",
+    "Salon or spa",
+    "Restaurant or cafe",
+    "Clothing brand",
+    "Agency",
+    "Something else",
+  ],
+};

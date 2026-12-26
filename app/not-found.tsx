@@ -16,7 +16,7 @@ export default function NotFound() {
           <Link href="/" className="btn btn-primary">
             Go to the home page
           </Link>
-          <a href="/#work" className="btn btn-ghost">
+          <a href="/studio#work" className="btn btn-ghost">
             See the work
           </a>
         </div>
