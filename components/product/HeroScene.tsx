@@ -1,101 +1,389 @@
 "use client";
 
-import { useId } from "react";
+import type { ReactNode } from "react";
 import { ProductIcon } from "./icons";
+import { Pic } from "./Pic";
 import { between, typed, useClock } from "./useClock";
 
 /**
- * The hero picture: the Autobytee app on a laptop-sized window, with a phone in
- * front, playing a 12-second story on a loop:
- *   1. the owner types "New summer dresses are here", a picture and caption
- *      appear and the post is scheduled;
- *   2. a customer message arrives and gets a reply;
+ * The hero picture: the Autobytee app in a large window, with a phone beside
+ * it, playing a 12-second story on a loop:
+ *   1. the owner types a post, pictures and a caption appear, it is scheduled;
+ *   2. a customer message arrives, the owner replies;
  *   3. a booking lands on the calendar.
- * It is drawn in HTML and SVG, so it is sharp at any size. The shop, the
- * names and the words are made up. It is hidden from screen readers; the
- * text just above it says what Autobytee does.
+ * It is drawn in HTML and SVG, so it is sharp at any size. The shop, names and
+ * words are made up, and the picture is hidden from screen readers.
+ *
+ * Scenes sit on top of each other and cross-fade, so the window is never
+ * empty: while one fades out the next is already fading in.
  */
 
-const PERIOD = 12000;
-const STILL = 4900; // the finished post, shown when nothing is animating
-const POST = "New summer dresses are here";
-const CAPTION = "Fresh colours for the season. Message us to hold yours.";
-const ASK = "Is the blue one in size M?";
-const REPLY = "Yes, size M is in stock. Shall I hold it for you?";
+const P = 12000;
+const F = 400; // cross-fade, ms
+const STILL = 4000; // frame shown when nothing moves: the finished post
+const scenes = {
+  posts: { s: 0, d: 4800 },
+  inbox: { s: 4800, d: 3600 },
+  bookings: { s: 8400, d: 3600 },
+};
+type SceneId = keyof typeof scenes;
 
-const tabs = [
-  { id: "posts", label: "Posts", icon: "posts" as const },
-  { id: "inbox", label: "Inbox", icon: "inbox" as const },
-  { id: "bookings", label: "Bookings", icon: "calendar" as const },
-  { id: "deals", label: "Deals", icon: "deals" as const },
-  { id: "ads", label: "Ads", icon: "ads" as const },
-];
+/** Local time and opacity of a scene at global time t. */
+function at(t: number, id: SceneId) {
+  const { s, d } = scenes[id];
+  const lt = ((((t - s + F) % P) + P) % P) - F;
+  // The scene that arrives fades in on top; the one leaving stays fully drawn underneath until it is covered.
+  const op = lt < 0 ? Math.max(0, (lt + F) / F) : lt <= d + F ? 1 : 0;
+  return { lt, op, z: lt < 0 ? 20 : 10 };
+}
 
-/** An original picture of a summer dress, drawn in SVG. */
-export function DressPicture({ className = "" }: { className?: string }) {
-  // Each picture needs its own gradient ids: a copy inside a hidden element would otherwise break the others.
-  const uid = useId().replace(/:/g, "");
-  const bg = `dp-bg-${uid}`;
-  const dress = `dp-dress-${uid}`;
+const hues = ["#ff9b7a", "#7bb7a6", "#e9b866", "#9db4e8", "#d99ad0", "#8fc7e0", "#c8a27c"];
+const Avatar = ({ name, i = 0, size = 32 }: { name: string; i?: number; size?: number }) => (
+  <span className="grid flex-none place-items-center rounded-full font-semibold text-[#17120e]" style={{ width: size, height: size, background: hues[i % hues.length], fontSize: size * 0.4 }}>
+    {name[0]}
+  </span>
+);
+
+const Layer = ({ sc, children, className = "" }: { sc: { op: number; z: number }; children: ReactNode; className?: string }) => (
+  <div className={`absolute inset-0 bg-white ${className}`} style={{ opacity: sc.op, zIndex: sc.z, visibility: sc.op > 0 ? "visible" : "hidden" }}>
+    {children}
+  </div>
+);
+
+const Soon = () => <span className="rounded-full border border-line-mid bg-fg/5 px-2 py-0.5 text-[0.62rem] font-medium text-soft">Coming soon</span>;
+
+const Bubble = ({ show, me, children }: { show: boolean; me?: boolean; children: ReactNode }) => (
+  <div
+    className={`max-w-[84%] rounded-2xl px-3 py-2 text-[0.8rem] leading-snug transition-all duration-300 ${me ? "self-end rounded-br-md bg-accent text-on-accent" : "self-start rounded-bl-md bg-raised text-fg"} ${
+      show ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"
+    }`}
+  >
+    {children}
+  </div>
+);
+
+/* ---------- The three scenes, large (laptop window) ---------- */
+
+const POST = "New summer collection is here";
+const CAPTION = "Light linen, fresh colours. Message us to hold your size.";
+
+function PostsLarge({ lt }: { lt: number }) {
+  const title = typed(POST, lt, -200, 900);
+  const typing = lt >= -200 && lt < 1000;
+  const scheduled = lt >= 2200;
+  const pressed = lt >= 1950 && lt < 2200;
+  const pics = [300, 500, 700];
   return (
-    <svg viewBox="0 0 160 160" className={className} role="presentation" aria-hidden="true">
-      <defs>
-        <linearGradient id={bg} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ffe7c9" />
-          <stop offset="1" stopColor="#ffb592" />
-        </linearGradient>
-        <linearGradient id={dress} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ff7a4d" />
-          <stop offset="1" stopColor="#e5481a" />
-        </linearGradient>
-      </defs>
-      <rect width="160" height="160" fill={`url(#${bg})`} />
-      <circle cx="122" cy="38" r="20" fill="#fff4dc" opacity="0.85" />
-      <path d="M62 28c4 8 12 8 18 8s14 0 18-8l8 6-6 20 8 6c-6 10-10 22-10 40l14 44H30l14-44c0-18-4-30-10-40l8-6-6-20 8-6Z" fill={`url(#${dress})`} />
-      <path d="M62 28c4 8 12 8 18 8s14 0 18-8" fill="none" stroke="#fff" strokeOpacity="0.55" strokeWidth="2" />
-      <path d="M52 112h56M48 126h64" stroke="#fff" strokeOpacity="0.35" strokeWidth="2" strokeLinecap="round" />
-      <ellipse cx="80" cy="150" rx="46" ry="5" fill="#8a2f10" opacity="0.18" />
-    </svg>
+    <div className="grid h-full grid-cols-[1.15fr_0.85fr] gap-5 p-6 pr-16 text-left">
+      <div className="flex min-w-0 flex-col gap-3">
+        <div className="flex items-center gap-2">
+          <p className="font-display text-[1.25rem] font-bold tracking-[-0.03em] text-fg">New post</p>
+          <Soon />
+        </div>
+        <div className="rounded-xl border border-line-mid bg-white p-3">
+          <p className="text-[0.65rem] font-semibold uppercase tracking-wide text-faint">What is it about?</p>
+          <p className="mt-1 min-h-[1.6rem] text-[1rem] font-medium text-fg">
+            {title}
+            {typing && <span className="pl-caret" />}
+          </p>
+        </div>
+        <div className="grid grid-cols-3 gap-2.5">
+          {pics.map((at, i) => (
+            <div key={i} className="aspect-[4/3] overflow-hidden rounded-xl border border-dashed border-line-mid bg-gradient-to-br from-[#fbf3e8] to-[#f1e4d3] transition-all duration-300" style={{ opacity: lt >= at ? 1 : 0.7, transform: lt >= at ? "none" : "scale(0.96)" }}>
+              {lt >= at && <Pic kind={i as 0 | 1 | 2} className="h-full w-full" />}
+            </div>
+          ))}
+        </div>
+        <div className={`rounded-xl border border-line-mid bg-white p-3 transition-opacity duration-300 ${lt >= 800 ? "opacity-100" : "opacity-40"}`}>
+          <p className="text-[0.65rem] font-semibold uppercase tracking-wide text-faint">Caption</p>
+          <p className="mt-1 text-[0.85rem] leading-snug text-soft">{lt >= 800 ? CAPTION : "Your caption appears here"}</p>
+        </div>
+        <div className="mt-auto flex flex-wrap items-center gap-2">
+          {["Facebook", "Instagram"].map((c) => (
+            <span key={c} className={`rounded-full border px-2.5 py-1 text-[0.7rem] font-medium transition-colors ${lt >= 1600 ? "border-accent/40 bg-accent/10 text-coral" : "border-line-mid text-soft"}`}>
+              {c}
+            </span>
+          ))}
+          <span className="rounded-full border border-line-mid px-2.5 py-1 text-[0.7rem] text-soft">Friday, 6:00 pm</span>
+          <span className={`ml-auto inline-flex rounded-lg px-4 py-2 text-[0.8rem] font-semibold transition-all duration-200 ${scheduled ? "bg-mint/15 text-mint" : "bg-accent text-on-accent"} ${pressed ? "scale-95" : ""}`}>
+            {scheduled ? "✓ Scheduled" : "Schedule"}
+          </span>
+        </div>
+      </div>
+      <div className="flex min-w-0 flex-col gap-3">
+        <p className="text-[0.7rem] font-semibold uppercase tracking-wide text-faint">How it will look</p>
+        <div className="overflow-hidden rounded-xl border border-line-mid bg-white shadow-sm">
+          <div className="flex items-center gap-2 px-3 py-2.5">
+            <Avatar name="Sunrise" i={0} size={26} />
+            <span className="text-[0.78rem] font-semibold text-fg">Sunrise Boutique</span>
+            <span className="ml-auto text-[0.65rem] text-faint">{scheduled ? "Friday 6 pm" : "Draft"}</span>
+          </div>
+          <div className="aspect-[5/4] bg-gradient-to-br from-[#fbf3e8] to-[#f1e4d3]">{lt >= 300 && <Pic kind={0} className="h-full w-full" />}</div>
+          <p className="px-3 py-2.5 text-[0.76rem] leading-snug text-soft">
+            <strong className="text-fg">{title || "…"}</strong> {lt >= 800 ? CAPTION : ""}
+          </p>
+        </div>
+        <p className="text-[0.7rem] font-semibold uppercase tracking-wide text-faint">Next up</p>
+        <ul className="space-y-1.5">
+          {[
+            ["Eid offer", "Sat, 10 am", 1],
+            ["Back in stock", "Mon, 6 pm", 2],
+          ].map(([n, w, k]) => (
+            <li key={n as string} className="flex items-center gap-2.5 rounded-lg border border-line bg-white px-2.5 py-1.5">
+              <span className="h-8 w-8 flex-none overflow-hidden rounded-md">
+                <Pic kind={k as 1 | 2} className="h-full w-full" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[0.76rem] font-semibold text-fg">{n}</span>
+                <span className="block text-[0.68rem] text-faint">{w}</span>
+              </span>
+              <span className="text-[0.65rem] text-mint">Scheduled</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
   );
 }
 
-const Fade = ({ show, children, className = "" }: { show: boolean; children: React.ReactNode; className?: string }) => (
-  <div className={`transition-all duration-500 ${show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-2 opacity-0"} ${className}`}>{children}</div>
-);
+const threadList = [
+  ["Amna K.", "Is the blue set in size M?", "9:41", true],
+  ["Bilal R.", "Thanks, I will collect today", "9:20", false],
+  ["Sana M.", "Booked for Thursday 2 pm", "8:55", false],
+  ["Hira A.", "Can you send the price list?", "Yesterday", true],
+  ["Omar F.", "Order 1042 has arrived", "Yesterday", false],
+  ["Zara Q.", "Do you ship to Karachi?", "Mon", false],
+  ["Daniyal S.", "Wedding collection, please", "Mon", false],
+] as const;
+
+function InboxLarge({ lt }: { lt: number }) {
+  const reply = "Yes, size M is in stock. I can have it ready by Thursday.";
+  const typedReply = typed(reply, lt, 1500, 2700);
+  const sent = lt >= 2900;
+  return (
+    <div className="grid h-full grid-cols-[13.5rem_1fr] text-left">
+      <div className="flex min-h-0 flex-col border-r border-line">
+        <div className="flex items-center justify-between px-4 pb-2 pt-5">
+          <p className="font-display text-[1.25rem] font-bold tracking-[-0.03em] text-fg">Inbox</p>
+          <span className="rounded-full bg-accent/15 px-2 py-0.5 text-[0.65rem] font-semibold text-coral">2 new</span>
+        </div>
+        <ul className="flex-1 divide-y divide-line overflow-hidden">
+          {threadList.map(([n, m, tm, unread], i) => (
+            <li key={n} className={`flex items-center gap-2.5 px-3 py-2.5 ${i === 0 ? "bg-accent/10" : ""}`}>
+              <Avatar name={n} i={i} size={30} />
+              <span className="min-w-0 flex-1">
+                <span className="flex items-baseline justify-between gap-1">
+                  <span className="truncate text-[0.78rem] font-semibold text-fg">{n}</span>
+                  <span className="text-[0.62rem] text-faint">{tm}</span>
+                </span>
+                <span className="block truncate text-[0.72rem] text-soft">{m}</span>
+              </span>
+              {(unread && (i > 0 || lt >= -300)) && !(i === 0 && sent) && <span className="h-2 w-2 flex-none rounded-full bg-accent" />}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="flex min-h-0 flex-col pr-14">
+        <div className="flex items-center gap-3 border-b border-line px-5 py-4">
+          <Avatar name="Amna" i={0} size={36} />
+          <span>
+            <span className="block text-[0.95rem] font-semibold text-fg">Amna K.</span>
+            <span className="block text-[0.72rem] text-faint">Website chat · Lahore</span>
+          </span>
+          <span className="ml-auto flex gap-1.5 text-[0.68rem]">
+            <span className="rounded-full border border-line-mid px-2 py-1 text-soft">2 past orders</span>
+            <span className="rounded-full border border-mint/30 bg-mint/10 px-2 py-1 text-mint">Repeat customer</span>
+          </span>
+        </div>
+        <div className="flex flex-1 flex-col gap-2.5 px-5 py-4">
+          <p className="self-center text-[0.65rem] text-faint">Yesterday</p>
+          <Bubble show me>Hello! Welcome to Sunrise Boutique. How can I help?</Bubble>
+          <Bubble show>Do you have the new linen sets yet?</Bubble>
+          <Bubble show me>Yes, they arrived this morning.</Bubble>
+          <p className="self-center text-[0.65rem] text-faint">Today</p>
+          <Bubble show={lt >= -300}>Hi! Is the blue linen set available in size M?</Bubble>
+          <Bubble show={lt >= 800}>I would need it by Friday if possible.</Bubble>
+          <Bubble me show={sent}>{reply}</Bubble>
+          <Bubble show={lt >= 3200}>Perfect, thank you!</Bubble>
+        </div>
+        <div className="mx-5 mb-5 flex min-h-[2.8rem] items-center gap-2 rounded-xl border border-line-mid bg-white px-3 text-[0.82rem] text-soft">
+          <span className="min-w-0 flex-1 truncate">
+            {sent ? "Write a reply" : typedReply || "Write a reply"}
+            {lt >= 1500 && !sent && <span className="pl-caret" />}
+          </span>
+          <span className={`rounded-lg px-3 py-1.5 text-[0.75rem] font-semibold ${lt >= 2700 ? "bg-accent text-on-accent" : "bg-fg/8 text-faint"}`}>Send</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const days = ["Mon 23", "Tue 24", "Wed 25", "Thu 26", "Fri 27", "Sat 28"];
+const hoursL = ["9", "10", "11", "12", "1", "2", "3", "4"];
+const blocks: [number, number, number, string][] = [
+  [0, 1, 1, "Alina · Fitting"],
+  [0, 4, 1, "Order pickup"],
+  [1, 0, 1, "Maha · Consult"],
+  [1, 3, 2, "Team lunch"],
+  [2, 2, 1, "Rida · Fitting"],
+  [2, 6, 1, "Delivery run"],
+  [3, 1, 1, "Noor · Pickup"],
+  [4, 0, 1, "Ayesha · Fitting"],
+  [4, 5, 1, "Samia · Consult"],
+  [5, 2, 2, "Bridal party"],
+];
+
+function BookingsLarge({ lt }: { lt: number }) {
+  const booked = lt >= 900;
+  return (
+    <div className="flex h-full flex-col p-6 pr-16 text-left">
+      <div className="flex items-center justify-between">
+        <p className="font-display text-[1.25rem] font-bold tracking-[-0.03em] text-fg">This week</p>
+        <span className={`rounded-full border border-mint/30 bg-mint/10 px-3 py-1 text-[0.72rem] font-medium text-mint transition-all duration-300 ${booked ? "opacity-100" : "opacity-0"}`}>New booking from your website</span>
+      </div>
+      <div className="relative mt-3 grid flex-1 grid-cols-[2rem_repeat(6,1fr)] grid-rows-[1.8rem_repeat(8,1fr)] overflow-hidden rounded-xl border border-line-mid bg-white">
+        <span />
+        {days.map((d) => (
+          <span key={d} className="border-b border-l border-line px-2 py-1.5 text-[0.68rem] font-semibold text-soft">
+            {d}
+          </span>
+        ))}
+        {hoursL.map((h, r) => (
+          <span key={h} className="col-start-1 border-t border-line pr-1 pt-1 text-right text-[0.6rem] text-faint" style={{ gridRow: r + 2 }}>
+            {h}
+          </span>
+        ))}
+        {hoursL.flatMap((h, r) => days.map((d, c) => <span key={h + d} className="border-l border-t border-line" style={{ gridColumn: c + 2, gridRow: r + 2 }} />))}
+        {blocks.map(([c, r, span, label]) => (
+          <span key={label} className="z-10 m-[2px] truncate rounded-md border-l-[3px] border-coral/70 bg-fg/[0.06] px-1.5 py-1 text-[0.66rem] font-medium text-fg" style={{ gridColumn: c + 2, gridRow: `${r + 2} / span ${span}` }}>
+            {label}
+          </span>
+        ))}
+        <span
+          className="z-20 m-[2px] truncate rounded-md bg-accent px-1.5 py-1 text-[0.68rem] font-semibold text-on-accent shadow-[0_0_0_3px_rgba(255,106,61,0.25)] transition-all duration-300"
+          style={{ gridColumn: 5, gridRow: "7 / span 1", opacity: booked ? 1 : 0, transform: booked ? "none" : "scale(0.85)" }}
+        >
+          Sana · Fitting
+        </span>
+      </div>
+      <p className={`mt-2 text-[0.72rem] text-mint transition-opacity duration-300 ${lt >= 2200 ? "opacity-100" : "opacity-0"}`}>✓ A reminder goes out to Sana an hour before.</p>
+    </div>
+  );
+}
+
+/* ---------- The same scenes on the phone ---------- */
+
+function PostsPhone({ lt }: { lt: number }) {
+  const title = typed(POST, lt, -200, 900);
+  const scheduled = lt >= 2200;
+  return (
+    <div className="flex h-full flex-col px-3 pt-2">
+      <div className="flex items-center gap-2 px-1 pb-2">
+        <Avatar name="Sunrise" size={26} />
+        <span className="text-[0.74rem] font-semibold text-fg">Sunrise Boutique</span>
+        <span className="ml-auto text-[0.62rem] text-faint">{scheduled ? "Friday 6 pm" : "Draft"}</span>
+      </div>
+      <div className="relative aspect-square overflow-hidden rounded-xl border border-line-mid bg-raised">{lt >= 300 && <Pic kind={0} className="h-full w-full" />}</div>
+      <div className="mt-2 flex gap-1.5">
+        {[1, 2].map((k, i) => (
+          <span key={k} className="h-10 w-10 overflow-hidden rounded-lg border border-line-mid bg-raised" style={{ opacity: lt >= 400 + i * 200 ? 1 : 0.3 }}>
+            {lt >= 400 + i * 200 && <Pic kind={k as 1 | 2} className="h-full w-full" />}
+          </span>
+        ))}
+      </div>
+      <p className="mt-2 px-1 text-[0.78rem] font-semibold text-fg">
+        {title || "Write your post"}
+        {lt >= -200 && lt < 1000 && <span className="pl-caret" />}
+      </p>
+      <p className="mt-1 min-h-[2.2rem] px-1 text-[0.7rem] leading-snug text-soft">{lt >= 800 ? CAPTION : ""}</p>
+      <div className="mt-auto pb-3">
+        <p className="mb-2 flex gap-1.5 px-1 text-[0.62rem] text-coral">{lt >= 1600 && <><span>Facebook</span><span>Instagram</span></>}</p>
+        <p className={`rounded-xl px-3 py-2.5 text-center text-[0.78rem] font-semibold transition-all ${scheduled ? "bg-mint/15 text-mint" : "bg-accent text-on-accent"}`}>{scheduled ? "✓ Scheduled for Friday" : "Schedule"}</p>
+      </div>
+    </div>
+  );
+}
+
+function InboxPhone({ lt }: { lt: number }) {
+  const reply = "Yes, size M is in stock. I can have it ready by Thursday.";
+  const sent = lt >= 2900;
+  return (
+    <div className="flex h-full flex-col px-3 pt-2">
+      <div className="flex items-center gap-2 border-b border-line px-1 pb-2">
+        <Avatar name="Amna" size={28} />
+        <span>
+          <span className="block text-[0.78rem] font-semibold text-fg">Amna K.</span>
+          <span className="block text-[0.62rem] text-faint">Website chat</span>
+        </span>
+      </div>
+      <div className="flex flex-1 flex-col gap-2 py-3">
+        <Bubble show me>Yes, the linen sets arrived this morning.</Bubble>
+        <Bubble show={lt >= -300}>Hi! Is the blue linen set available in size M?</Bubble>
+        <Bubble show={lt >= 800}>I would need it by Friday.</Bubble>
+        <Bubble me show={sent}>{reply}</Bubble>
+        <Bubble show={lt >= 3200}>Perfect, thank you!</Bubble>
+      </div>
+      <div className="mb-3 flex min-h-[2.4rem] items-center rounded-full border border-line-mid px-3 text-[0.72rem] text-soft">
+        <span className="truncate">{sent ? "Write a reply" : typed(reply, lt, 1500, 2700) || "Write a reply"}</span>
+      </div>
+    </div>
+  );
+}
+
+function BookingsPhone({ lt }: { lt: number }) {
+  const booked = lt >= 900;
+  const rows: [string, string][] = [["9:00", "Ayesha · Fitting"], ["10:00", ""], ["11:30", "Maha · Consult"], ["1:00", "Team lunch"], ["2:00", "Sana · Fitting"], ["4:00", "Delivery run"]];
+  return (
+    <div className="flex h-full flex-col px-3 pt-2">
+      <p className="px-1 pb-2 text-[0.82rem] font-semibold text-fg">Thursday 26</p>
+      <ul className="space-y-1.5">
+        {rows.map(([tm, label]) => {
+          const isNew = tm === "2:00";
+          return (
+            <li key={tm} className="flex min-h-[2.3rem] items-center gap-2 rounded-lg border border-line-mid px-2.5 py-1.5">
+              <span className="w-9 font-mono text-[0.64rem] text-faint">{tm}</span>
+              {isNew ? (
+                <span className="flex-1 rounded-md bg-accent px-2 py-1 text-[0.7rem] font-semibold text-on-accent transition-opacity" style={{ opacity: booked ? 1 : 0 }}>
+                  {label}
+                </span>
+              ) : (
+                label && <span className="flex-1 truncate rounded-md bg-fg/[0.06] px-2 py-1 text-[0.7rem] text-fg">{label}</span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      <p className={`mt-3 rounded-xl border border-mint/30 bg-mint/10 px-3 py-2 text-[0.7rem] text-mint transition-opacity ${lt >= 1200 ? "opacity-100" : "opacity-0"}`}>New booking from your website. A reminder goes out an hour before.</p>
+    </div>
+  );
+}
+
+const tabs: { id: SceneId; label: string; icon: "posts" | "inbox" | "calendar"; soon?: boolean }[] = [
+  { id: "posts", label: "Posts", icon: "posts", soon: true },
+  { id: "inbox", label: "Inbox", icon: "inbox" },
+  { id: "bookings", label: "Bookings", icon: "calendar" },
+];
 
 export function HeroScene() {
-  const { ref, t } = useClock(PERIOD, STILL);
-  const scene = t < 5400 ? "posts" : t < 9000 ? "inbox" : "bookings";
-
-  const typedPost = typed(POST, t, 300, 2300);
-  const typing = t >= 300 && t < 2400;
-  const hasPic = t >= 2700 && t < 5400;
-  const hasCaption = t >= 3500 && t < 5400;
-  const chips = t >= 4000 && t < 5400;
-  const pressed = t >= 4450 && t < 4700;
-  const scheduled = t >= 4800 && t < 5400;
-
-  const msgIn = t >= 5900 && t < 9000;
-  const typedReply = typed(REPLY, t, 6900, 8100);
-  const replySent = t >= 8300 && t < 9000;
-
-  const booked = t >= 9600;
-  const bookingPop = between(t, 9600, 9900);
+  const { ref, t } = useClock(P, STILL);
+  const sc = { posts: at(t, "posts"), inbox: at(t, "inbox"), bookings: at(t, "bookings") };
+  const active = (Object.keys(sc) as SceneId[]).reduce((a, k) => (sc[k].op > sc[a].op ? k : a), "posts" as SceneId);
+  void between;
 
   return (
-    <div ref={ref} className="pl-backdrop mx-auto max-w-[72rem] px-4 pt-8 sm:px-8 sm:pt-12 md:px-14" aria-hidden="true">
-      <div className="relative mx-auto max-w-[58rem] pb-0">
-        {/* Laptop-sized window (hidden on a phone: there the phone below is the scene) */}
-        <div className="pl-window hidden overflow-hidden sm:block">
+    <div ref={ref} className="pl-backdrop mx-auto max-w-[78rem] px-4 pb-12 pt-8 sm:px-8 xl:px-14 xl:pb-16 xl:pt-14" aria-hidden="true">
+      <div className="relative mx-auto">
+        {/* The app window */}
+        <div className="pl-window hidden overflow-hidden xl:mr-[12.5rem] xl:block">
           <div className="flex items-center gap-2 border-b border-line bg-[#faf6f0] px-4 py-2.5">
             <span className="h-2.5 w-2.5 rounded-full bg-[#ff8a6b]" />
             <span className="h-2.5 w-2.5 rounded-full bg-[#ffc06b]" />
             <span className="h-2.5 w-2.5 rounded-full bg-[#9bd6a8]" />
-            <span className="mx-auto rounded-md bg-white px-12 py-1 text-[0.68rem] text-faint">admin.autobytee.com</span>
+            <span className="mx-auto rounded-md bg-white px-14 py-1 text-[0.68rem] text-faint">admin.autobytee.com</span>
           </div>
-          <div className="grid h-[25.5rem] grid-cols-[10.5rem_1fr] md:h-[28rem]">
+          <div className="grid h-[36rem] grid-cols-[10.5rem_1fr]">
             <div className="flex flex-col gap-1 border-r border-line bg-[#fdfaf6] p-3">
-              <p className="mb-2 flex items-center gap-2 px-2 font-display text-[0.95rem] font-bold tracking-[-0.03em] text-fg">
+              <p className="mb-3 flex items-center gap-2 px-2 pt-1 font-display text-[1rem] font-bold tracking-[-0.03em] text-fg">
                 <span className="grid h-5 w-5 grid-cols-2 gap-[2px]">
                   <i className="rounded-[3px] bg-fg" />
                   <i className="rounded-[3px] bg-accent" />
@@ -105,181 +393,42 @@ export function HeroScene() {
                 autobytee
               </p>
               {tabs.map((tab) => (
-                <span
-                  key={tab.id}
-                  className={`flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[0.8rem] font-medium transition-colors duration-500 ${
-                    scene === tab.id ? "bg-accent/15 text-fg" : "text-soft"
-                  }`}
-                >
+                <span key={tab.id} className={`flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[0.82rem] font-medium transition-colors duration-300 ${active === tab.id ? "bg-accent/15 text-fg" : "text-soft"}`}>
                   <ProductIcon name={tab.icon} className="h-4 w-4 text-coral" />
                   {tab.label}
-                  {tab.id === "inbox" && msgIn && scene !== "inbox" && <span className="ml-auto h-2 w-2 rounded-full bg-accent" />}
                 </span>
               ))}
+              {["Deals", "Emails", "Website"].map((n, i) => (
+                <span key={n} className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[0.82rem] font-medium text-soft">
+                  <ProductIcon name={(["deals", "mail", "globe"] as const)[i]} className="h-4 w-4 text-coral" />
+                  {n}
+                </span>
+              ))}
+              <span className="mt-auto flex items-center gap-2 rounded-lg border border-line-mid bg-white px-2.5 py-2 text-[0.7rem] text-soft">
+                <Avatar name="Sunrise" size={22} />
+                Sunrise Boutique
+              </span>
             </div>
-
-            <div className="relative overflow-hidden p-5 text-left md:p-6">
-              {/* 1. Posts */}
-              <Fade show={scene === "posts"} className="absolute inset-0 p-5 md:p-6">
-                <p className="font-display text-[1.15rem] font-bold tracking-[-0.03em] text-fg">New post</p>
-                <div className="mt-3 grid grid-cols-[1fr_9.5rem] gap-4 md:grid-cols-[1fr_11rem]">
-                  <div className="space-y-3">
-                    <div className="rounded-xl border border-line-mid bg-white p-3">
-                      <p className="text-[0.68rem] font-semibold uppercase tracking-wide text-faint">What is it about?</p>
-                      <p className="mt-1 min-h-[1.5rem] text-[0.95rem] font-medium text-fg">
-                        {typedPost}
-                        {typing && <span className="pl-caret" />}
-                      </p>
-                    </div>
-                    <Fade show={hasCaption}>
-                      <div className="rounded-xl border border-line-mid bg-white p-3">
-                        <p className="text-[0.68rem] font-semibold uppercase tracking-wide text-faint">Caption</p>
-                        <p className="mt-1 text-[0.82rem] leading-snug text-soft">{CAPTION}</p>
-                      </div>
-                    </Fade>
-                    <Fade show={chips} className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-full border border-accent/40 bg-accent/10 px-2.5 py-1 text-[0.7rem] font-medium text-coral">Facebook</span>
-                      <span className="rounded-full border border-accent/40 bg-accent/10 px-2.5 py-1 text-[0.7rem] font-medium text-coral">Instagram</span>
-                      <span className="rounded-full border border-line-mid px-2.5 py-1 text-[0.7rem] text-soft">Friday, 6:00 pm</span>
-                    </Fade>
-                    <div className="flex items-center gap-3 pt-1">
-                      <span
-                        className={`inline-flex rounded-lg px-4 py-2 text-[0.8rem] font-semibold transition-all duration-200 ${
-                          scheduled ? "bg-mint/15 text-mint" : "bg-accent text-on-accent"
-                        } ${pressed ? "scale-95" : ""}`}
-                      >
-                        {scheduled ? "✓ Scheduled for Friday, 6:00 pm" : "Schedule"}
-                      </span>
-                    </div>
-                  </div>
-                  <Fade show={hasPic}>
-                    <div className="overflow-hidden rounded-xl border border-line-mid bg-white">
-                      <DressPicture className="aspect-square w-full" />
-                    </div>
-                  </Fade>
-                </div>
-              </Fade>
-
-              {/* 2. Inbox */}
-              <Fade show={scene === "inbox"} className="absolute inset-0 grid grid-cols-[0.85fr_1.15fr] gap-4 p-5 md:p-6">
-                <div>
-                  <p className="font-display text-[1.15rem] font-bold tracking-[-0.03em] text-fg">Inbox</p>
-                  <ul className="mt-3 divide-y divide-line rounded-xl border border-line-mid bg-white">
-                    <li className={`flex items-center gap-2.5 px-3 py-2.5 transition-all duration-500 ${msgIn ? "bg-accent/10 opacity-100" : "opacity-0"}`}>
-                      <span className="h-8 w-8 flex-none rounded-full bg-gradient-to-br from-accent to-coral" />
-                      <span className="min-w-0">
-                        <span className="block text-[0.8rem] font-semibold text-fg">Website chat</span>
-                        <span className="block truncate text-[0.74rem] text-soft">{ASK}</span>
-                      </span>
-                    </li>
-                    {["Email reply", "Booking form"].map((n) => (
-                      <li key={n} className="flex items-center gap-2.5 px-3 py-2.5">
-                        <span className="h-8 w-8 flex-none rounded-full bg-fg/10" />
-                        <span className="min-w-0">
-                          <span className="block text-[0.8rem] font-semibold text-fg">{n}</span>
-                          <span className="block text-[0.74rem] text-faint">Yesterday</span>
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="flex flex-col gap-2 rounded-xl border border-line-mid bg-white p-3">
-                  <Fade show={msgIn} className="max-w-[85%] self-start rounded-2xl rounded-bl-md bg-raised px-3 py-2 text-[0.82rem] text-fg">
-                    {ASK}
-                  </Fade>
-                  <Fade show={replySent} className="max-w-[88%] self-end rounded-2xl rounded-br-md bg-accent/90 px-3 py-2 text-[0.82rem] text-on-accent">
-                    {REPLY}
-                  </Fade>
-                  <div className="mt-auto flex min-h-[2.6rem] items-center rounded-lg border border-line-mid px-3 text-[0.8rem] text-soft">
-                    {replySent ? "Sent ✓" : typedReply || "Write a reply"}
-                    {t >= 6900 && !replySent && <span className="pl-caret" />}
-                  </div>
-                </div>
-              </Fade>
-
-              {/* 3. Bookings */}
-              <Fade show={scene === "bookings"} className="absolute inset-0 p-5 md:p-6">
-                <div className="flex items-center justify-between">
-                  <p className="font-display text-[1.15rem] font-bold tracking-[-0.03em] text-fg">Tomorrow</p>
-                  <span className={`rounded-full border border-mint/30 bg-mint/10 px-2.5 py-1 text-[0.7rem] font-medium text-mint transition-opacity ${booked ? "opacity-100" : "opacity-0"}`}>
-                    New booking
-                  </span>
-                </div>
-                <ul className="mt-3 divide-y divide-line rounded-xl border border-line-mid bg-white">
-                  {["10:00", "11:30", "2:00", "4:30", "5:30"].map((slot) => (
-                    <li key={slot} className="flex h-[3.15rem] items-center gap-3 px-3">
-                      <span className="w-10 font-mono text-[0.72rem] text-faint">{slot}</span>
-                      {slot === "11:30" && <span className="flex-1 rounded-lg bg-fg/[0.06] px-3 py-2 text-[0.78rem] text-soft">Booked</span>}
-                      {slot === "4:30" && booked && (
-                        <span
-                          className="flex-1 rounded-lg bg-accent px-3 py-2 text-[0.78rem] font-semibold text-on-accent"
-                          style={{ transform: `scale(${0.9 + bookingPop * 0.1})`, opacity: bookingPop, transformOrigin: "left" }}
-                        >
-                          Fitting · 4:30 pm
-                        </span>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </Fade>
+            <div className="relative overflow-hidden">
+              <Layer sc={sc.posts}><PostsLarge lt={sc.posts.lt} /></Layer>
+              <Layer sc={sc.inbox}><InboxLarge lt={sc.inbox.lt} /></Layer>
+              <Layer sc={sc.bookings}><BookingsLarge lt={sc.bookings.lt} /></Layer>
             </div>
           </div>
         </div>
 
-        {/* The phone: in front on a laptop, the whole scene on a phone */}
-        <div className="pl-phone relative z-10 mx-auto w-[15.5rem] sm:absolute sm:-bottom-8 sm:-right-6 sm:mx-0 sm:w-[13.5rem] md:-right-14 md:w-[14.5rem]">
-          <div className="relative h-[28rem] overflow-hidden rounded-[2rem] bg-[#fffcf8] text-left sm:h-[26rem]">
+        {/* The phone: beside the window on a big screen, the whole scene below that */}
+        <div className="pl-phone relative z-10 mx-auto w-[16rem] xl:absolute xl:bottom-[-0.5rem] xl:right-0 xl:mx-0 xl:w-[15rem]">
+          <div className="relative h-[30rem] overflow-hidden rounded-[2rem] bg-[#fffcf8] text-left xl:h-[28rem]">
             <div className="mx-auto mt-2 h-5 w-20 rounded-full bg-[#17120e]" />
-            <Fade show={scene === "posts"} className="absolute inset-x-0 top-9 px-3">
-              <div className="flex items-center gap-2 px-1 pb-2">
-                <span className="h-7 w-7 rounded-full bg-gradient-to-br from-accent to-coral" />
-                <span className="text-[0.74rem] font-semibold text-fg">Your shop</span>
-                <span className="ml-auto text-[0.65rem] text-faint">{scheduled ? "Scheduled" : "Draft"}</span>
-              </div>
-              <div className="overflow-hidden rounded-xl border border-line-mid">
-                {hasPic ? <DressPicture className="aspect-square w-full" /> : <div className="grid aspect-square place-items-center bg-raised text-[0.7rem] text-faint">Picture</div>}
-              </div>
-              <p className="mt-2 px-1 text-[0.78rem] font-semibold text-fg">
-                {typedPost || "Write your post"}
-                {typing && <span className="pl-caret" />}
-              </p>
-              <p className="mt-1 px-1 text-[0.72rem] leading-snug text-soft">{hasCaption ? CAPTION : ""}</p>
-              <p className={`mx-1 mt-3 rounded-lg px-3 py-2 text-center text-[0.74rem] font-semibold transition-all ${scheduled ? "bg-mint/15 text-mint" : "bg-accent text-on-accent"}`}>
-                {scheduled ? "✓ Scheduled for Friday" : "Schedule"}
-              </p>
-            </Fade>
-
-            <Fade show={scene === "inbox"} className="absolute inset-x-0 top-9 flex h-[calc(100%-2.5rem)] flex-col gap-2 px-3 pb-3">
-              <p className="px-1 pb-1 text-[0.78rem] font-semibold text-fg">Website chat</p>
-              <Fade show={msgIn} className="max-w-[86%] self-start rounded-2xl rounded-bl-md bg-raised px-3 py-2 text-[0.76rem] text-fg">
-                {ASK}
-              </Fade>
-              <Fade show={replySent} className="max-w-[88%] self-end rounded-2xl rounded-br-md bg-accent/90 px-3 py-2 text-[0.76rem] text-on-accent">
-                {REPLY}
-              </Fade>
-              <div className="mt-auto flex min-h-[2.4rem] items-center rounded-full border border-line-mid px-3 text-[0.72rem] text-soft">
-                {replySent ? "Sent ✓" : typedReply || "Write a reply"}
-              </div>
-            </Fade>
-
-            <Fade show={scene === "bookings"} className="absolute inset-x-0 top-9 px-3">
-              <p className="px-1 pb-2 text-[0.78rem] font-semibold text-fg">Tomorrow</p>
-              <div className="space-y-2">
-                {["10:00", "2:00", "4:30"].map((slot) => (
-                  <div key={slot} className="flex items-center gap-2 rounded-lg border border-line-mid px-3 py-2.5">
-                    <span className="font-mono text-[0.68rem] text-faint">{slot}</span>
-                    {slot === "4:30" && booked && <span className="ml-auto rounded-md bg-accent px-2.5 py-1 text-[0.7rem] font-semibold text-on-accent">Fitting</span>}
-                  </div>
-                ))}
-              </div>
-              <p className={`mt-4 rounded-xl border border-mint/30 bg-mint/10 px-3 py-2.5 text-[0.74rem] text-mint transition-opacity ${booked ? "opacity-100" : "opacity-0"}`}>
-                New booking added. A reminder goes out an hour before.
-              </p>
-            </Fade>
+            <div className="absolute inset-x-0 bottom-0 top-9">
+              <Layer sc={sc.posts}><PostsPhone lt={sc.posts.lt} /></Layer>
+              <Layer sc={sc.inbox}><InboxPhone lt={sc.inbox.lt} /></Layer>
+              <Layer sc={sc.bookings}><BookingsPhone lt={sc.bookings.lt} /></Layer>
+            </div>
           </div>
         </div>
       </div>
-      <div className="h-8 sm:h-14" />
     </div>
   );
 }

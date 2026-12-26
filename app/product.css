@@ -343,3 +343,22 @@ html:has(.theme-light) {
     radial-gradient(70% 80% at 50% 110%, #ff6a3d 0, transparent 60%),
     #ffc99a;
 }
+
+/* Scroll reveals on the product pages: content is always visible; it only
+   settles in with a very small, quick movement. */
+html[data-js] .theme-light [data-reveal] {
+  opacity: 1;
+  translate: 0 6px;
+  transition: translate 0.25s var(--ease);
+  transition-delay: 0ms;
+}
+html[data-js] .theme-light [data-reveal][data-in] {
+  translate: none;
+}
+@keyframes pl-sweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+.theme-light .pl-final .display .soft {
+  color: #7c5a45;
+}
