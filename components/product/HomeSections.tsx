@@ -441,7 +441,7 @@ export function PricingTeaser() {
         </Reveal>
         <div className="mt-12">
           <Reveal>
-            <PricingCards compact />
+            <PricingCards />
           </Reveal>
         </div>
         <p className="mt-8 text-center">

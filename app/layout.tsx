@@ -94,7 +94,7 @@ const jsonLd = {
       image: `${site.url}/og.jpg`,
       description,
       email: site.email,
-      sameAs: Object.values(site.links).filter(isSet),
+      sameAs: Object.entries(site.links).filter(([key, href]) => key !== "github" && isSet(href)).map(([, href]) => href),
       areaServed: "Worldwide",
       contactPoint: {
         "@type": "ContactPoint",

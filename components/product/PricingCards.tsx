@@ -1,11 +1,42 @@
-import { money, number, pricing, trialLine } from "@/data/product";
+import type { ReactNode } from "react";
+import { money, number, pricing, trialLine, type Plan } from "@/data/product";
 import { Check } from "../ui";
+
+const B = ({ children }: { children: ReactNode }) => <strong className="font-semibold">{children}</strong>;
+export const Soon = () => <span className="ml-2 whitespace-nowrap rounded-full border border-line-mid px-2 py-0.5 align-middle text-[0.68rem] font-medium text-soft">Coming soon</span>;
+
+/** The same lines, in the same order, on every card. Only limits the app really has. */
+function cardLines(plan: Plan) {
+  const l = plan.limits;
+  const c = pricing.creditCost;
+  const pictures = Math.floor(plan.credits / c.picture);
+  const reels = Math.floor(plan.credits / c.reel);
+  return [
+    { key: "team", node: <><B>{number(l.teamMembers)}</B> team {l.teamMembers === 1 ? "member" : "members"}</> },
+    { key: "emails", node: <><B>{number(l.emailsPerMonth)}</B> emails a month</> },
+    l.whatsappOffersPerMonth > 0
+      ? { key: "wa", node: <><B>{number(l.whatsappOffersPerMonth)}</B> WhatsApp offers a month</>, soon: true }
+      : { key: "wa", node: <><B>No</B> WhatsApp offers</>, off: true },
+    { key: "contacts", node: <><B>{number(l.contacts)}</B> contacts</> },
+    { key: "storage", node: <><B>{l.storageGb} GB</B> storage</> },
+    {
+      key: "ai",
+      node: <><B>{number(plan.credits)}</B> AI credits a month</>,
+      soon: true,
+      sub: `For example ${number(pictures)} pictures or ${number(reels)} short reels`,
+    },
+    l.ads
+      ? { key: "ads", node: <>Facebook and Instagram ads</>, soon: true }
+      : { key: "ads", node: <><B>No</B> Facebook and Instagram ads</>, off: true },
+    { key: "core", node: <>Inbox, bookings and deals</> },
+    { key: "trial", node: <>{trialLine}</> },
+  ] as { key: string; node: ReactNode; soon?: boolean; off?: boolean; sub?: string }[];
+}
 
 /**
  * The three plans. Everything comes from `pricing` in data/product.ts.
- * `compact` is the shorter version used as a teaser on the home page.
  */
-export function PricingCards({ compact = false }: { compact?: boolean }) {
+export function PricingCards() {
   const founding = pricing.foundingMember;
   return (
     <div className="grid gap-5 md:grid-cols-3">
@@ -31,29 +62,18 @@ export function PricingCards({ compact = false }: { compact?: boolean }) {
             {founding.enabled && founding.label && <p className="mt-2 text-sm font-semibold text-coral">{founding.label}</p>}
 
             <ul className="mt-6 space-y-3 text-[0.98rem]">
-              <li className="flex items-start gap-3">
-                <span className="tick mt-0.5">
-                  <Check className="h-3 w-3" />
-                </span>
-                <span>
-                  <strong className="font-semibold">{number(plan.credits)} AI credits</strong> every month
-                </span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="tick mt-0.5">
-                  <Check className="h-3 w-3" />
-                </span>
-                <span>{trialLine}</span>
-              </li>
-              {!compact &&
-                plan.limits.map((line) => (
-                  <li key={line} className="flex items-start gap-3">
-                    <span className="tick mt-0.5">
-                      <Check className="h-3 w-3" />
-                    </span>
-                    <span>{line}</span>
-                  </li>
-                ))}
+              {cardLines(plan).map((line) => (
+                <li key={line.key} className="flex items-start gap-3">
+                  <span className={`tick mt-0.5 ${line.off ? "opacity-40" : ""}`}>
+                    <Check className="h-3 w-3" />
+                  </span>
+                  <span className={line.off ? "text-soft" : undefined}>
+                    {line.node}
+                    {line.soon && <Soon />}
+                    {line.sub && <span className="block text-[0.82rem] text-faint">{line.sub}</span>}
+                  </span>
+                </li>
+              ))}
             </ul>
 
             <div className="mt-auto pt-8">

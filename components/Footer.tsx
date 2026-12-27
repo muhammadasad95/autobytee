@@ -16,7 +16,6 @@ export function Footer() {
     { label: "LinkedIn", href: site.links.linkedin },
     { label: "Instagram", href: site.links.instagram },
     { label: "Facebook", href: site.links.facebook },
-    { label: "GitHub", href: site.links.github },
   ].filter((item) => isSet(item.href));
 
   const column = "space-y-3 text-[0.95rem] text-soft";
@@ -102,11 +101,10 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-line pt-7 text-sm text-soft sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 border-t border-line pt-7 text-sm text-soft">
           <p>
             © {site.copyrightYear} {site.name}. All rights reserved.
           </p>
-          <p>Remote team, working with clients worldwide.</p>
         </div>
       </Container>
     </footer>

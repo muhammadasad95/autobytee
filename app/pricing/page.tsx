@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
+import { PlanTable } from "@/components/product/PlanTable";
 import { PricingCards } from "@/components/product/PricingCards";
 import { ProductFaq } from "@/components/product/ProductFaq";
 import { Reveal } from "@/components/Reveal";
 import { ArrowRight, Container } from "@/components/ui";
 import { money, number, pricing, trialLine } from "@/data/product";
+
+const t = pricing.trialLimits;
+const pack = pricing.creditPack;
 import { site } from "@/data/site";
 
 const title = "Pricing";
-const description = `Autobytee plans from ${money(pricing.plans[0].price)} a month in US dollars, with ${pricing.trialDays} days free and no card needed. Plans include monthly AI credits.`;
+const description = `Autobytee plans from ${money(pricing.plans[0].price)} a month in US dollars, with ${pricing.trialDays} days free and no card needed. Every plan lists its emails, contacts, team members, storage and AI credits.`;
 
 export const metadata: Metadata = {
   title,
@@ -84,19 +88,40 @@ export default function PricingPage() {
             <PricingCards />
           </Reveal>
 
-          <div className="mt-10 grid gap-5 md:grid-cols-2">
+          <div className="mt-16">
+            <h2 className="display text-[clamp(1.8rem,3.6vw,2.6rem)]">What is in each plan</h2>
+            <p className="mt-3 max-w-2xl text-soft">Every number below is what the app enforces. Things marked Coming soon are added to your plan when they open, at no extra price.</p>
+            <div className="mt-8">
+              <PlanTable />
+            </div>
+          </div>
+
+          <div className="mt-14 grid gap-5 md:grid-cols-2">
             <div className="card p-6 md:p-7">
-              <h2 className="display text-[1.4rem]">Included in every plan</h2>
+              <h2 className="display text-[1.4rem]">The free trial</h2>
               <p className="mt-3 leading-relaxed text-soft">
-                The same parts for everyone: your website connection, one inbox, emails, bookings, deals and contacts, reviews and a weekly summary. Plans differ in the monthly AI
-                credits, from {number(pricing.plans[0].credits)} to {number(pricing.plans[2].credits)}.
+                {pricing.trialDays} days free, no card. The limits are smaller while you try: {number(t.teamMembers)} team member, {number(t.emailsPerMonth)} emails, {number(t.contacts)} contacts and {t.aiCredits} AI
+                credits, and no WhatsApp offers. You can prepare an ad but not start one. Pick a plan any time to lift the limits.
               </p>
             </div>
             <div className="card p-6 md:p-7">
-              <h2 className="display text-[1.4rem]">Still being finished</h2>
+              <h2 className="display text-[1.4rem]">When you reach a limit</h2>
               <p className="mt-3 leading-relaxed text-soft">
-                Plan limits, such as team members and emails each month, are being finalised and will be written here before you ever pay. Posting for you, WhatsApp, ads and the AI
-                studio are Coming soon.
+                Sending pauses and you see a plain message. You are never charged extra. Move up a plan, or wait for the new month. If a payment fails, everything keeps working for {pricing.graceDays} days. After that you can
+                still see and download everything.
+              </p>
+            </div>
+            <div className="card p-6 md:p-7">
+              <h2 className="display text-[1.4rem]">More AI credits</h2>
+              <p className="mt-3 leading-relaxed text-soft">
+                A picture costs {pricing.creditCost.picture} credits, a voice-over {pricing.creditCost.voiceOver} and a short reel {pricing.creditCost.reel}. You see the cost before you press Make it. Unused monthly credits end with the
+                month. Need more? Buy a pack of {number(pack.credits)} credits for {money(pack.price)}; bought credits last {pack.validMonths} months.
+              </p>
+            </div>
+            <div className="card p-6 md:p-7">
+              <h2 className="display text-[1.4rem]">Paid to Meta, not to us</h2>
+              <p className="mt-3 leading-relaxed text-soft">
+                WhatsApp needs your own WhatsApp Business number. Meta bills its own message fees, and your ad money, to your own account with Meta. We add nothing on top.
               </p>
             </div>
           </div>

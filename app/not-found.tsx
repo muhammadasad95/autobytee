@@ -10,15 +10,15 @@ export default function NotFound() {
           That page is <em>not here.</em>
         </h1>
         <p className="mt-6 max-w-lg text-lg leading-relaxed text-soft">
-          The link may be old, or the page may have moved. The home page has everything we do.
+          The link may be old, or the page may have moved. The home page shows what Autobytee does.
         </p>
         <div className="mt-9 flex flex-wrap gap-3">
           <Link href="/" className="btn btn-primary">
             Go to the home page
           </Link>
-          <a href="/studio#work" className="btn btn-ghost">
-            See the work
-          </a>
+          <Link href="/pricing" className="btn btn-ghost">
+            See the pricing
+          </Link>
         </div>
       </Container>
     </section>
