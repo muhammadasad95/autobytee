@@ -1,3 +1,4 @@
+import { waitlistCta } from "@/data/site";
 import { Reveal } from "../Reveal";
 import { Heading, Plus, Section } from "../ui";
 
@@ -23,10 +24,10 @@ export function ProductFaq({
         <Reveal className="lg:sticky lg:top-28 lg:self-start">
           <p className="kicker">{kicker}</p>
           <Heading className="mt-5">{title}</Heading>
-          <p className="mt-6 max-w-md text-lg leading-relaxed text-soft">{intro}</p>
-          <div className="mt-8">
-            <a href="/#waitlist" className="btn btn-primary">
-              Join the waitlist
+          <p className="mt-4 max-w-md text-lg leading-relaxed text-soft md:mt-6">{intro}</p>
+          <div className="mt-5 hidden md:mt-8 md:block">
+            <a href={waitlistCta.href} className="btn btn-primary">
+              {waitlistCta.label}
             </a>
           </div>
         </Reveal>
@@ -34,7 +35,7 @@ export function ProductFaq({
         <div className="space-y-3">
           {items.map((item, i) => (
             <Reveal key={item.q} index={Math.min(i, 4)}>
-              <details name={`${id}-q`} open={i === 0} className="faq faq-card">
+              <details name={`${id}-q`} open={i === 0 && id !== "faq"} className="faq faq-card">
                 <summary className="flex items-center justify-between gap-6 px-5 py-5 md:px-7">
                   <h3 className="display text-lg md:text-[1.3rem]">{item.q}</h3>
                   <span className="mark grid h-10 w-10 flex-none place-items-center rounded-xl border border-line-strong">

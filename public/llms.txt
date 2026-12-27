@@ -1,8 +1,13 @@
 # Autobytee
 
-> Autobytee is also an online app for your business: one app for a website connection, Facebook and Instagram posts, WhatsApp, inbox, emails, bookings, deals and ads, with no expert needed. Plans are $15, $39 and $99 a month with a 7-day free trial; places open from a waitlist at https://autobytee.com. Pricing: https://autobytee.com/pricing. Some parts are marked "Coming soon" on the site. The studio description below covers the company's custom software services.
+> Autobytee is an online app that helps any business find, answer and keep its customers. You connect the website you already have, press "Set it up for me", and use only the parts you want. It is made for people who are not technical, so nobody needs an expert to run it. Plans are $15 (Starter), $39 (Growth) and $99 (Pro) a month, with a 7-day free trial and no card needed. Places open from a waitlist at https://autobytee.com. Pricing and the full list of limits: https://autobytee.com/pricing.
 
-> Autobytee is a three-partner, AI-first software studio. It builds custom AI agents for chat and voice, workflow automation, web and mobile apps, SaaS and B2B portals, business websites and online stores, SEO and AI search (GEO), UGC video ads and enterprise systems, with identity and access management (Keycloak, single sign-on) as its security practice. Remote team, working with clients worldwide. Fixed scope, billed by milestone, and the client owns the code.
+What is open today: website connection and a plain-words website check-up, one inbox, a chat button for your website, bookings, emails and offers, automatic follow-ups, review requests, a deals board, contact import and export, forms and offer pages, team access, and weekly results. An online store (optional) is included on an autobytee.com address.
+Coming soon, not open yet: posting for you on Facebook and Instagram, ads, WhatsApp, the Google profile check, the Google Search connection, and the AI studio (pictures, short videos and voice-overs, paid for with monthly credits). Meta's own WhatsApp and ad fees are paid to Meta. Help is by email and WhatsApp, in English: contact@autobytee.com.
+
+The studio side of the company, described below, builds custom software for clients under separate written agreements.
+
+> Autobytee also runs a three-partner software studio. It builds custom AI agents for chat and voice, workflow automation, web and mobile apps, SaaS and B2B portals, business websites and online stores, SEO and AI search (GEO), UGC video ads and enterprise systems, with identity and access management (Keycloak, single sign-on) as its security practice. Remote team, working with clients worldwide. Fixed scope, billed by milestone, and the client owns the code.
 
 Key facts: the partners run an identity platform with millions of users and more than 1 million logins a day, serving a company in 150 countries. Around 300 websites built. Own products: Cyrren PSX, Sara (AI agents) and Smart School. Contact: contact@autobytee.com. Book a call: https://calendly.com/autobytee/30min
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Audiences, WhatIs, BeforeAfter, Bento, FinalCta, HomeFaq, PricingTeaser, ProductHero, SetupScene } from "@/components/product/HomeSections";
-import { pricing, product, productFaqs } from "@/data/product";
+import { BeforeAfter, FinalCta, HomeFaq, PricingTeaser, ProductHero, SetupScene } from "@/components/product/HomeSections";
+import { AiStudioSection, Control, FindAnswerKeep, KindSwitcher, WhoBehind } from "@/components/product/HomeV3";
+import { homeFaqs, pricing, product } from "@/data/product";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -43,7 +44,7 @@ const productLd = {
     },
     {
       "@type": "FAQPage",
-      mainEntity: productFaqs.map((item) => ({
+      mainEntity: homeFaqs.map((item) => ({
         "@type": "Question",
         name: item.q,
         acceptedAnswer: { "@type": "Answer", text: item.a },
@@ -52,16 +53,18 @@ const productLd = {
   ],
 };
 
-/** Promise + waitlist → what it does → a day with it → how it works → who → price → questions → ask. */
+/** Promise → set-up → find, answer, keep → your kind of business → AI studio → control → who → one login → price → questions → ask. */
 export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productLd) }} />
       <ProductHero />
-      <WhatIs />
-      <Audiences />
-      <Bento />
       <SetupScene />
+      <FindAnswerKeep />
+      <KindSwitcher />
+      <AiStudioSection />
+      <Control />
+      <WhoBehind />
       <BeforeAfter />
       <PricingTeaser />
       <HomeFaq />

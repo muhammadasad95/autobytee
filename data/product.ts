@@ -107,7 +107,7 @@ export const product = {
   /** Search and share text. */
   title: "Autobytee | One online app to find, answer and keep your customers",
   description:
-    "Autobytee is an online app for your business. Plan posts, reply to messages, take bookings and send offers, all in one login. Works with your website. Join the waitlist.",
+    "Autobytee is an online app that helps your business find, answer and keep its customers. Connect your website, press one button and we set it up for you. No expert needed. Plans from $15 a month.",
 };
 
 /* ---------- What it does ---------- */
@@ -304,6 +304,17 @@ export const productFaqs = [
     a: "Not really. Those are big systems for running a company from the inside. Autobytee is simpler: one app to answer customers, take bookings, send offers and keep in touch. It does not do your wages or accounts.",
   },
 ];
+
+/** The questions shown on the home page. The structured data lists exactly these. */
+export const homeFaqs = [
+  "What is Autobytee?",
+  "What does “Set it up for me” do?",
+  "Is everything open today?",
+  "Do I need a website?",
+  "What happens when I reach a limit?",
+  "Is it safe to connect my Facebook?",
+  "Is this a CRM or an ERP?",
+].map((q) => productFaqs.find((f) => f.q === q)!);
 
 /* ---------- Waitlist form ---------- */
 

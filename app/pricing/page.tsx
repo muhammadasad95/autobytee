@@ -8,7 +8,7 @@ import { money, number, pricing, trialLine } from "@/data/product";
 
 const t = pricing.trialLimits;
 const pack = pricing.creditPack;
-import { site } from "@/data/site";
+import { site, waitlistCta } from "@/data/site";
 
 const title = "Pricing";
 const description = `Autobytee plans from ${money(pricing.plans[0].price)} a month in US dollars, with ${pricing.trialDays} days free and no card needed. Every plan lists its emails, contacts, team members, storage and AI credits.`;
@@ -40,6 +40,14 @@ const faqs = [
   {
     q: "Can I change plan or cancel?",
     a: "Yes. You can move to another plan or cancel at any time. Our Refund Policy explains what happens to money you have already paid.",
+  },
+  {
+    q: "Can one login run more than one business?",
+    a: "That is the plan for Growth (up to 3 businesses) and Pro (up to 5), and it is Coming soon. Monthly limits and AI credits are shared across the businesses on one plan, not multiplied. Starter is for one business.",
+  },
+  {
+    q: "Is the online store included?",
+    a: "Yes, as one optional part of every plan, on an autobytee.com address. Using your own web address for the store is not included.",
   },
   {
     q: "Are there other fees?",
@@ -127,8 +135,8 @@ export default function PricingPage() {
           </div>
 
           <p className="mt-8">
-            <a href="/#waitlist" className="btn btn-primary">
-              Join the waitlist
+            <a href={waitlistCta.href} className="btn btn-primary">
+              {waitlistCta.label}
               <ArrowRight />
             </a>
           </p>

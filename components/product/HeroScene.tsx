@@ -23,11 +23,11 @@ const DESIGN_W = 1130; // size the window + phone are drawn at on a laptop scree
 const DESIGN_H = 640;
 const P = 12000;
 const F = 350; // wipe, ms
-const STILL = 4000; // frame shown when nothing moves: the finished post
+const STILL = 3000; // frame shown when nothing moves: the answered message
 const scenes = {
-  posts: { s: 0, d: 4800 },
-  inbox: { s: 4800, d: 3600 },
-  bookings: { s: 8400, d: 3600 },
+  inbox: { s: 0, d: 3600 },
+  bookings: { s: 3600, d: 3600 },
+  posts: { s: 7200, d: 4800 },
 };
 type SceneId = keyof typeof scenes;
 

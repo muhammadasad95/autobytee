@@ -1,15 +1,16 @@
 "use client";
 
+import { waitlistCta } from "@/data/site";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { pricing, productFaqs, trialLine } from "@/data/product";
+import { homeFaqs, pricing, trialLine } from "@/data/product";
 import { Reveal } from "../Reveal";
 import { ArrowRight, Check, Container } from "../ui";
 import { Panel } from "./AppWindow";
 import { preload } from "react-dom";
 import { HeroScene, HERO_SIZES } from "./HeroScene";
 import { ProductIcon } from "./icons";
-import { PricingCards } from "./PricingCards";
+import { PricingMini } from "./HomeV3";
 import { ProductFaq } from "./ProductFaq";
 import { AudienceArt, AudiencePhoto, audiencePhotos, type AudienceKind } from "./AudienceArt";
 import { AdsScene, BookingsScene, DealsScene, InboxScene, PlayWhenVisible, PostsScene, StudioScene, WebsiteScene } from "./Scenes";
@@ -29,15 +30,15 @@ export function ProductHero() {
             One app to <em>find, answer</em> and keep your customers.
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-balance text-lg leading-snug text-soft md:text-[1.2rem]">
-            Plan posts, reply to messages, take bookings and send offers, all in one login. Works with the website you already have.
+            Connect your website, press one button, and we set it up for you. No expert needed.
           </p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-            <a href="#waitlist" className="btn btn-primary">
-              Join the waitlist
+            <a href={waitlistCta.href} className="btn btn-primary">
+              {waitlistCta.label}
               <ArrowRight />
             </a>
             <a href="#how" className="btn btn-ghost">
-              See how it works
+              See how set-up works
             </a>
           </div>
         </div>
@@ -247,9 +248,9 @@ export function Bento() {
 /* ---------- Set it up for me: three steps, each with its own picture ---------- */
 
 const setupSteps = [
-  { title: "Tell us about your business", body: "Your name and your website. That is all we ask." },
-  { title: "Press “Set it up for me”", body: "We check your website, connect what we can, and show what is left." },
-  { title: "Open your list for today", body: "New messages, bookings and posts. Do the next thing." },
+  { title: "Tell us your business and website", body: "Your name, your website and what you sell. It takes a minute." },
+  { title: "Sign in yourself", body: "You sign in to Google, and to Facebook when it opens. We never see your password." },
+  { title: "We connect what we can", body: "Press “Set it up for me”. We check your website, connect what we can and show what is left." },
 ];
 
 function SetupVisual({ step }: { step: number }) {
@@ -324,11 +325,11 @@ export function SetupScene() {
   }, [visible, touched]);
 
   return (
-    <section id="how" className="pl-final py-20 md:py-28">
+    <section id="how" className="pl-final py-12 md:py-28">
       <Container>
         <Reveal>
           <h2 className="display max-w-3xl text-[clamp(2rem,4.6vw,3.6rem)]">
-            Get set up in minutes. <span className="soft">From your phone.</span>
+            Press “Set it up for me”. <span className="soft">No expert needed.</span>
           </h2>
         </Reveal>
         <div ref={ref} className="mt-12 grid items-stretch gap-6 lg:grid-cols-[0.9fr_1.1fr]">
@@ -357,7 +358,7 @@ export function SetupScene() {
               </li>
             ))}
           </ol>
-          <div className="pl-window min-h-[24rem] p-5 text-left sm:p-8" aria-live="off">
+          <div className="pl-window min-h-[19rem] p-5 text-left sm:min-h-[24rem] sm:p-8" aria-live="off">
             <SetupVisual step={step} />
           </div>
         </div>
@@ -379,14 +380,14 @@ const apps: { n: string; icon: Parameters<typeof ProductIcon>[0]["name"]; c: str
 
 export function BeforeAfter() {
   return (
-    <section className="bg-surface py-20 md:py-32">
+    <section className="hidden bg-surface py-14 md:block md:py-32">
       <Container>
         <Reveal>
           <h2 className="display mx-auto max-w-4xl text-center text-[clamp(2.4rem,6vw,4.8rem)] leading-[1.02]">
             Stop switching between six apps. <span className="soft">Use one login.</span>
           </h2>
         </Reveal>
-        <div className="mt-14 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-[0.85fr_auto_1.15fr] [&>*]:min-w-0">
+        <div className="mt-8 grid grid-cols-1 items-stretch gap-4 md:mt-14 lg:grid-cols-[0.85fr_auto_1.15fr] [&>*]:min-w-0">
           <div className="flex flex-col">
             <p className="mb-3 text-sm font-semibold text-faint">Before</p>
             <div className="grid flex-1 grid-cols-2 content-center gap-4 rounded-[1.6rem] border border-line-mid bg-white/60 p-6 sm:grid-cols-3 lg:grid-cols-2" aria-label="Before: separate apps, each with its own messages">
@@ -407,7 +408,8 @@ export function BeforeAfter() {
           </span>
           <div className="flex flex-col">
             <p className="mb-3 text-sm font-semibold text-coral">With Autobytee</p>
-            <div className="pl-backdrop flex-1 p-4 sm:p-8">
+            <p className="rounded-2xl bg-[var(--ember-tint)] p-5 font-display text-lg font-bold sm:hidden">One login. One list for today.</p>
+            <div className="pl-backdrop hidden flex-1 p-4 sm:block sm:p-8">
               <div className="pl-window p-5 text-left sm:p-7">
                 <p className="mb-4 flex items-center gap-2 font-display text-lg font-bold tracking-[-0.03em]">
                   <span className="grid h-5 w-5 grid-cols-2 gap-[2px]">
@@ -432,7 +434,7 @@ export function BeforeAfter() {
 
 export function PricingTeaser() {
   return (
-    <section id="pricing" className="py-20 md:py-28">
+    <section id="pricing" className="py-12 md:py-28">
       <Container>
         <Reveal>
           <h2 className="display mx-auto max-w-3xl text-center text-[clamp(2rem,4.6vw,3.6rem)]">
@@ -441,12 +443,12 @@ export function PricingTeaser() {
         </Reveal>
         <div className="mt-12">
           <Reveal>
-            <PricingCards />
+            <PricingMini />
           </Reveal>
         </div>
         <p className="mt-8 text-center">
           <Link href="/pricing" className="link-line">
-            See what is in each plan
+            See every limit and the full table
             <ArrowRight />
           </Link>
         </p>
@@ -456,7 +458,7 @@ export function PricingTeaser() {
 }
 
 export function HomeFaq() {
-  const pick = [10, 0, 2, 3, 5, 7].map((i) => productFaqs[i]);
+  const pick = homeFaqs;
   return (
     <ProductFaq
       kicker="Questions"
@@ -486,9 +488,17 @@ export function FinalCta() {
           <div className="mx-auto mt-9 max-w-xl">
             <WaitlistForm id="waitlist" quick />
             <p className="mt-4 text-sm text-fg/70">
-              We only use your details to tell you when your place opens. See our{" "}
+              We only use your details to tell you when your place opens. Read our{" "}
               <Link href="/privacy" className="underline underline-offset-2 hover:text-fg">
                 Privacy Policy
+              </Link>
+              ,{" "}
+              <Link href="/terms" className="underline underline-offset-2 hover:text-fg">
+                Terms
+              </Link>{" "}
+              and{" "}
+              <Link href="/refund" className="underline underline-offset-2 hover:text-fg">
+                Refund Policy
               </Link>
               .
             </p>

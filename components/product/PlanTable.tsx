@@ -60,7 +60,10 @@ const groups: Group[] = [
   {
     title: "Team and storage",
     rows: [
+      { label: "Businesses", cells: [starter, growth, pro].map((p) => ({ v: p.limits.businesses > 1 ? `Up to ${p.limits.businesses}` : "1", soon: p.limits.businesses > 1 })) as [Cell, Cell, Cell] },
+      { label: "Limits and credits across businesses", cells: each("Shared, not multiplied") },
       { label: "Team members", cells: num((p) => p.limits.teamMembers) },
+      { label: "Online store on an autobytee.com address", cells: each(yes) },
       { label: "Storage", cells: [starter, growth, pro].map((p) => ({ v: `${p.limits.storageGb} GB` })) as [Cell, Cell, Cell] },
     ],
   },

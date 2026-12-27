@@ -83,6 +83,8 @@ export function WaitlistForm({ id = "waitlist", compact = false, quick = false }
       if (message) return form.current?.querySelector<HTMLElement>('[name="email"]')?.focus();
       setOpen(true);
       window.setTimeout(() => form.current?.querySelector<HTMLElement>('[name="name"]')?.focus(), 60);
+      // Save the email at once, so it is kept even if the visitor stops here. Nothing is shown if it fails.
+      fetch("/api/waitlist", { method: "POST", headers: { "content-type": "application/json", accept: "application/json" }, body: JSON.stringify({ step: "email", email: text("email"), website: text("website"), elapsed: Date.now() - opened.current }) }).catch(() => undefined);
       return;
     }
 

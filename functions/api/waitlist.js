@@ -11,6 +11,12 @@ import { EMAIL, clean, handle, methodNotAllowed } from "../_shared/lead.js";
 const BUSINESS_TYPES = ["Shop or store", "Clinic or health", "Salon or spa", "Restaurant or cafe", "Clothing brand", "Agency", "Something else"];
 
 function validate(input) {
+  // First step of the form: only the email, so a sign-up is never lost if the visitor stops there.
+  if (input.step === "email") {
+    const only = clean(input.email, 200);
+    const errors = EMAIL.test(only) ? {} : { email: "Enter a valid email address." };
+    return { errors, lead: { replyTo: only, rows: { Email: only, Step: "Email only. The other details may follow in a second message." }, name: only, emailOnly: true } };
+  }
   const name = clean(input.name, 120);
   const email = clean(input.email, 200);
   const whatsapp = clean(input.whatsapp, 40);
@@ -37,7 +43,7 @@ function validate(input) {
 export const onRequestPost = (context) =>
   handle(context, {
     validate,
-    subject: (lead) => `Waitlist: ${lead.name}`,
+    subject: (lead) => (lead.emailOnly ? `Waitlist (email only): ${lead.name}` : `Waitlist: ${lead.name}`),
     doneMessage: "You are on the list. We will email you when your place opens.",
   });
 

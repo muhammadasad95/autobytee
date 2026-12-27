@@ -1,3 +1,4 @@
+import { waitlistCta } from "@/data/site";
 import type { ReactNode } from "react";
 import { money, number, pricing, trialLine, type Plan } from "@/data/product";
 import { Check } from "../ui";
@@ -12,6 +13,9 @@ function cardLines(plan: Plan) {
   const pictures = Math.floor(plan.credits / c.picture);
   const reels = Math.floor(plan.credits / c.reel);
   return [
+    l.businesses > 1
+      ? { key: "biz", node: <><B>Up to {l.businesses}</B> businesses</>, soon: true, sub: "Limits and credits are shared across them" }
+      : { key: "biz", node: <><B>1</B> business</> },
     { key: "team", node: <><B>{number(l.teamMembers)}</B> team {l.teamMembers === 1 ? "member" : "members"}</> },
     { key: "emails", node: <><B>{number(l.emailsPerMonth)}</B> emails a month</> },
     l.whatsappOffersPerMonth > 0
@@ -29,6 +33,7 @@ function cardLines(plan: Plan) {
       ? { key: "ads", node: <>Facebook and Instagram ads</>, soon: true }
       : { key: "ads", node: <><B>No</B> Facebook and Instagram ads</>, off: true },
     { key: "core", node: <>Inbox, bookings and deals</> },
+    { key: "store", node: <>Online store on an autobytee.com address</> },
     { key: "trial", node: <>{trialLine}</> },
   ] as { key: string; node: ReactNode; soon?: boolean; off?: boolean; sub?: string }[];
 }
@@ -84,8 +89,8 @@ export function PricingCards() {
             </ul>
 
             <div className="mt-auto pt-8">
-              <a href="/#waitlist" className={`btn w-full ${featured ? "btn-primary" : "btn-ghost"}`}>
-                Join the waitlist
+              <a href={waitlistCta.href} className={`btn w-full ${featured ? "btn-primary" : "btn-ghost"}`}>
+                {waitlistCta.label}
               </a>
             </div>
           </div>

@@ -6,6 +6,7 @@ import { ReturnScroll } from "@/components/ReturnScroll";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { ThemeShell } from "@/components/ThemeShell";
 import { isSet, site } from "@/data/site";
+import { product } from "@/data/product";
 import "./globals.css";
 import "./product.css";
 
@@ -48,9 +49,8 @@ const mono = localFont({
   preload: false,
 });
 
-const title = `${site.name} | AI Agents, Automation & Keycloak SSO Studio`;
-const description =
-  "AI-first software studio: AI agents, voice agents and workflow automation, with Keycloak SSO built in. Fixed scope, billed by milestone, you own the code.";
+const title = product.title;
+const description = product.description;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -101,18 +101,7 @@ const jsonLd = {
         contactType: "sales",
         email: site.email,
       },
-      knowsAbout: [
-        "AI agents",
-        "AI voice agents",
-        "Workflow automation",
-        "Identity and access management",
-        "Keycloak",
-        "Single sign-on",
-        "OpenID Connect",
-        "SAML 2.0",
-        "SaaS development",
-        "Web and mobile applications",
-      ],
+      knowsAbout: ["Customer inbox", "Online bookings", "Email offers", "Follow-ups and reviews", "Facebook and Instagram posts and ads", "WhatsApp for business", "AI pictures, video and voice for marketing", "Search and AI visibility for small websites"],
     },
     {
       "@type": "WebSite",
