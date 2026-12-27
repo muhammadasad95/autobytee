@@ -11,7 +11,7 @@ const pack = pricing.creditPack;
 import { site } from "@/data/site";
 
 const title = "Pricing";
-const description = `Autobytee plans from ${money(pricing.plans[0].price)} a month in US dollars, with ${pricing.trialDays} days free and no card needed. Every plan lists its emails, contacts, team members, storage and AI credits.`;
+const description = `Autobytee plans from ${money(pricing.plans[0].price)} a month in US dollars, with ${pricing.trialDays} days free and no card needed. Every plan lists its businesses, emails, contacts, storage and AI credits.`;
 
 export const metadata: Metadata = {
   title,
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "What is an AI credit?",
-    a: "A credit is what the AI studio spends when it makes something for you, such as a picture, a short reel or a voice-over. Before you press Make it, you see how many credits it will use and how many you have left. The AI studio is Coming soon.",
+    a: "A credit is what the AI studio spends when it makes something for you, such as a picture, a short reel or a voice-over. Before you press Make it, you see how many credits it will use and how many you have left. The AI studio is not open yet.",
   },
   {
     q: "When does my free trial start?",
@@ -35,7 +35,7 @@ const faqs = [
   },
   {
     q: "What do the prices include?",
-    a: "Prices are in US dollars, per month. Each plan lists its own limits, so you can see what you get before you pay. Anything marked Coming soon is not open yet.",
+    a: "Prices are in US dollars, per month. Each plan lists its own limits, so you can see what you get before you pay. Autobytee is not open yet.",
   },
   {
     q: "Can I change plan or cancel?",
@@ -86,13 +86,15 @@ export default function PricingPage() {
         <Container>
           <Reveal>
             <PricingCards />
+            <p className="mt-6 text-center text-soft">Autobytee is not open yet. Join the waitlist and we will tell you when it opens and which parts are ready on day one.</p>
           </Reveal>
 
           <div className="mt-16">
             <h2 className="display text-[clamp(1.8rem,3.6vw,2.6rem)]">What is in each plan</h2>
-            <p className="mt-3 max-w-2xl text-soft">Things marked Coming soon are not open yet.</p>
+            <p className="mt-3 max-w-2xl text-soft">Every number is per month unless it says otherwise.</p>
             <div className="mt-8">
               <PlanTable />
+              <p className="mt-6 text-soft">The monthly limits are shared across the businesses on one plan, not multiplied.</p>
             </div>
           </div>
 
@@ -100,7 +102,7 @@ export default function PricingPage() {
             <div className="card p-6 md:p-7">
               <h2 className="display text-[1.4rem]">The free trial</h2>
               <p className="mt-3 leading-relaxed text-soft">
-                {pricing.trialDays} days free, no card. The limits are smaller while you try: {number(t.teamMembers)} team member, {number(t.emailsPerMonth)} emails, {number(t.contacts)} contacts and {t.aiCredits} AI
+                {pricing.trialDays} days free, no card. The limits are smaller while you try: {number(t.emailsPerMonth)} emails, {number(t.contacts)} contacts and {t.aiCredits} AI
                 credits, and no WhatsApp offers. You can prepare an ad but not start one. Pick a plan any time to lift the limits.
               </p>
             </div>

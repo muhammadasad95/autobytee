@@ -45,7 +45,7 @@ export function ProductHero() {
       <Container className="mt-9 md:mt-11">
         <HeroScene />
         <p className="mx-auto mt-3 max-w-2xl pb-2 text-center text-xs text-faint">
-          A picture of Autobytee with a made-up shop, not real customers. Posting for you and WhatsApp are coming soon. <span className="whitespace-nowrap">{trialLine[0].toUpperCase() + trialLine.slice(1, trialLine.indexOf("day") + 3)}</span>{trialLine.slice(trialLine.indexOf("day") + 3)}.
+          A picture of Autobytee with a made-up shop, not real customers. <span className="whitespace-nowrap">{trialLine[0].toUpperCase() + trialLine.slice(1, trialLine.indexOf("day") + 3)}</span>{trialLine.slice(trialLine.indexOf("day") + 3)}.
         </p>
       </Container>
     </section>
@@ -175,22 +175,16 @@ export function Audiences() {
 
 /* ---------- Bento: each tile is a small moving scene ---------- */
 
-const Soon = ({ dark = false }: { dark?: boolean }) => (
-  <span className={`whitespace-nowrap rounded-full border px-2.5 py-1 text-[0.68rem] font-medium ${dark ? "border-white/25 text-white/75" : "border-line-mid bg-white/70 text-soft"}`}>Coming soon</span>
-);
-
 function Tile({
   title,
   className = "",
   tone,
-  soon,
   note,
   children,
 }: {
   title: string;
   className?: string;
   tone?: "warm" | "peach" | "ink";
-  soon?: boolean;
   note?: string;
   children: React.ReactNode;
 }) {
@@ -198,7 +192,6 @@ function Tile({
     <article className={`pl-tile flex flex-col p-6 md:p-7 ${className}`} data-tone={tone}>
       <div className="flex items-start justify-between gap-3">
         <h3 className="display min-w-0 text-[1.35rem] leading-tight md:text-[1.6rem]">{title}</h3>
-        {soon && <Soon dark={tone === "ink"} />}
       </div>
       {note && <p className="pl-sub mt-1.5 text-sm text-faint">{note}</p>}
       <div className="mt-6 flex flex-1 flex-col [&>*]:flex-1">{children}</div>
@@ -216,7 +209,7 @@ export function Bento() {
           </h2>
         </Reveal>
         <PlayWhenVisible className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          <Tile title="Plan posts in minutes" className="lg:col-span-2" tone="warm" soon note="Planning works today. Posting for you is next.">
+          <Tile title="Plan posts in minutes" className="lg:col-span-2" tone="warm" note="Plan your posts and see what is ready to post each day.">
             <PostsScene />
           </Tile>
           <Tile title="Every message, one inbox" className="lg:col-span-2">
@@ -225,20 +218,20 @@ export function Bento() {
           <Tile title="Customers book themselves">
             <BookingsScene />
           </Tile>
-          <Tile title="Run ads without an expert" className="lg:col-span-2" tone="peach" soon note="Set a daily limit. You always see the most it can cost.">
+          <Tile title="Run ads without an expert" className="lg:col-span-2" tone="peach" note="Set a daily limit. You always see the most it can cost.">
             <AdsScene />
           </Tile>
           <Tile title="Your website, checked">
             <WebsiteScene />
           </Tile>
-          <Tile title="From idea to picture" tone="ink" soon>
+          <Tile title="From idea to picture" tone="ink">
             <StudioScene />
           </Tile>
           <Tile title="Every enquiry on one board" className="md:col-span-2 lg:col-span-3">
             <DealsScene />
           </Tile>
         </PlayWhenVisible>
-        <p className="mt-6 text-sm text-faint">WhatsApp joins the inbox soon, once Meta approves our app. Reviews and a weekly summary are included.</p>
+        <p className="mt-6 text-sm text-faint">Reviews and a weekly summary are included.</p>
       </Container>
     </section>
   );

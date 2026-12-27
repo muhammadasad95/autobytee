@@ -4,8 +4,9 @@
  *
  * Rules for the words here (see README, "Product site"):
  *  - Plain words a shop owner would use. Benefit first. No jargon.
- *  - Only describe what exists. Anything that is not open to strangers yet is
- *    marked "Coming soon" (`status: "soon"`).
+ *  - Only describe what exists. Do not say a part is usable today unless it is
+ *    open on the live app. No "Coming soon" chips: the site says once that it is
+ *    not open yet.
  *  - No promises about sales, rankings or ad results. No made-up numbers,
  *    customers, logos or quotes.
  */
@@ -24,7 +25,8 @@
  */
 
 export type PlanLimits = {
-  teamMembers: number;
+  /** Businesses one login can run. */
+  businesses: number;
   contacts: number;
   emailsPerMonth: number;
   /** WhatsApp offers (messages to people who said yes) each month. 0 = not included. */
@@ -60,9 +62,9 @@ export const pricing = {
   trialDays: 7,
   trialNeedsCard: false,
   plans: [
-    { id: "starter", name: "Starter", price: 15, credits: 100, suits: "Just you, getting started.", limits: { teamMembers: 1, contacts: 500, emailsPerMonth: 1000, whatsappOffersPerMonth: 0, storageGb: 1, ads: false } },
-    { id: "growth", name: "Growth", price: 39, credits: 400, suits: "A growing business with a team.", badge: "Recommended", limits: { teamMembers: 3, contacts: 5000, emailsPerMonth: 10000, whatsappOffersPerMonth: 500, storageGb: 10, ads: true } },
-    { id: "pro", name: "Pro", price: 99, credits: 1500, suits: "A busy business with a bigger team.", limits: { teamMembers: 10, contacts: 50000, emailsPerMonth: 50000, whatsappOffersPerMonth: 5000, storageGb: 50, ads: true } },
+    { id: "starter", name: "Starter", price: 15, credits: 100, suits: "One business, getting started.", limits: { businesses: 1, contacts: 500, emailsPerMonth: 1000, whatsappOffersPerMonth: 0, storageGb: 1, ads: false } },
+    { id: "growth", name: "Growth", price: 39, credits: 400, suits: "For up to 3 businesses.", badge: "Recommended", limits: { businesses: 3, contacts: 5000, emailsPerMonth: 10000, whatsappOffersPerMonth: 500, storageGb: 10, ads: true } },
+    { id: "pro", name: "Pro", price: 99, credits: 1500, suits: "For up to 5 businesses.", limits: { businesses: 5, contacts: 50000, emailsPerMonth: 50000, whatsappOffersPerMonth: 5000, storageGb: 50, ads: true } },
   ] satisfies Plan[],
 
   /**
@@ -77,7 +79,7 @@ export const pricing = {
    */
   foundingMember: { enabled: false, label: "", note: "" },
   /** The free trial has smaller limits (app: platform setting billing:trial). */
-  trialLimits: { teamMembers: 1, contacts: 100, emailsPerMonth: 100, aiCredits: 20, whatsappOffers: 0 },
+  trialLimits: { contacts: 100, emailsPerMonth: 100, aiCredits: 20, whatsappOffers: 0 },
   /** One pack of extra credits (app: platform setting billing:topups). Bought credits last 12 months. */
   creditPack: { credits: 500, price: 15, validMonths: 12 },
   /** Credits one thing costs (app: src/lib/ai/config.ts, default prices). */
@@ -232,15 +234,15 @@ export const productFaqs = [
   },
   {
     q: "Is everything open today?",
-    a: "No, and we say so on every page. Your website connection, inbox, emails, bookings and deals are open to the businesses we invite. Posting for you, WhatsApp, ads and the AI studio are marked “Coming soon”. Join the waitlist and we will email you when your place opens.",
+    a: "Autobytee is not open yet. Join the waitlist and we will tell you when it opens and which parts are ready on day one.",
   },
   {
     q: "Will it post on Facebook and Instagram for me?",
-    a: "Planning posts and getting caption ideas works today. Posting for you needs Meta, the company behind Facebook and Instagram, to approve our app. It is marked “Coming soon” until they do.",
+    a: "Some parts open after the first day. We will tell the waitlist which are ready.",
   },
   {
     q: "Do I need a WhatsApp Business number?",
-    a: "Yes, WhatsApp requires it. You connect your own number, so your customers keep talking to the number they already know. We will guide you, and it opens after Meta approves our app.",
+    a: "Yes, WhatsApp requires it. You connect your own number, so your customers keep talking to the number they already know. We will guide you. Meta charges its own message fees to your WhatsApp account, and we add nothing on top. Some parts open after the first day, and we will tell the waitlist which are ready.",
   },
   {
     q: "Will the ads get me sales?",
