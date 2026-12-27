@@ -8,5 +8,6 @@ const productPaths = new Set(["/", "/pricing", "/contact", "/refund"]);
 
 export function ThemeShell({ children }: { children: ReactNode }) {
   const path = (usePathname() || "/").replace(/\/$/, "") || "/";
-  return <div className={productPaths.has(path) ? "theme-light" : undefined}>{children}</div>;
+  const light = productPaths.has(path) || path.startsWith("/features/") || path.startsWith("/for/");
+  return <div className={light ? "theme-light" : undefined}>{children}</div>;
 }

@@ -1,3 +1,4 @@
+import { businessPages, featurePages, pagePath } from "@/data/sitePages";
 import Link from "next/link";
 import { isSet, nav, site, waitlistCta } from "@/data/site";
 import { ArrowUpRight, Container, Wordmark } from "./ui";
@@ -52,6 +53,32 @@ export function Footer() {
                   {waitlistCta.label}
                 </a>
               </li>
+            </ul>
+          </nav>
+
+          <nav aria-label="Features">
+            <h2 className="font-semibold">Features</h2>
+            <ul className={`mt-5 ${column}`}>
+              {featurePages.map((f) => (
+                <li key={f.slug}>
+                  <Link href={pagePath(f)} className={link}>
+                    {f.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="For your business">
+            <h2 className="font-semibold">For your business</h2>
+            <ul className={`mt-5 ${column}`}>
+              {businessPages.map((f) => (
+                <li key={f.slug}>
+                  <Link href={pagePath(f)} className={link}>
+                    {f.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </nav>
 

@@ -42,9 +42,9 @@ function OfferScene() {
 }
 
 type Item = { icon: Icon; t: string; d: string };
-const bands: { key: string; title: string; heading: string; lead: string; items: Item[]; scene: "find" | "answer" | "keep"; bg: string }[] = [
+const bands: { key: string; title: string; heading: string; lead: string; items: Item[]; scene: "find" | "answer" | "keep"; bg: string; more: string }[] = [
   {
-    key: "find", title: "Find", scene: "find", bg: "",
+    key: "find", title: "Find", scene: "find", bg: "", more: "/features/get-found",
     heading: "Be easy to find.",
     lead: "See what is missing on your website, in words you understand, and what to do next.",
     items: [
@@ -55,7 +55,7 @@ const bands: { key: string; title: string; heading: string; lead: string; items:
     ],
   },
   {
-    key: "answer", title: "Answer", scene: "answer", bg: "bg-surface",
+    key: "answer", title: "Answer", scene: "answer", bg: "bg-surface", more: "/features/inbox",
     heading: "Answer everyone who writes.",
     lead: "Every message from your website, chat button and email lands in one inbox, so nobody is forgotten.",
     items: [
@@ -66,7 +66,7 @@ const bands: { key: string; title: string; heading: string; lead: string; items:
     ],
   },
   {
-    key: "keep", title: "Keep", scene: "keep", bg: "",
+    key: "keep", title: "Keep", scene: "keep", bg: "", more: "/features/follow-ups-and-offers",
     heading: "Keep the customers you win.",
     lead: "Stay in touch with people who already know you. Each follow-up is a ready switch.",
     items: [
@@ -110,6 +110,7 @@ export function FindAnswerKeep() {
                     </li>
                   ))}
                 </ul>
+                <p className="mt-5"><a href={b.more} className="font-semibold text-coral underline-offset-4 hover:underline">See everything in {b.title} →</a></p>
               </Reveal>
               <Reveal className="order-first lg:order-none">
                 <PlayWhenVisible>
@@ -145,12 +146,12 @@ export function FindAnswerKeep() {
 /* ---------- Your kind of business: a photo for each ---------- */
 
 const kinds = [
-  { name: "Shop", photo: "shop", alt: "A boutique owner holding a tablet beside clothing rails", pos: "50% 30%", ask: "Do you have this in blue?", reply: "Yes, one left. Want me to hold it for you?", book: "Pick-up · Saturday 11:00", offer: "New stock is in this week. Show this message for a small gift." },
-  { name: "Salon", photo: "salon", alt: "A hair stylist cutting a client's hair", pos: "50% 35%", ask: "Can I come after work on Friday?", reply: "Yes, Friday 6:00 pm is free. Shall I book it?", book: "Haircut · Friday 6:00 pm", offer: "Bring a friend this month and you both get a free hair treatment." },
-  { name: "Clinic", photo: "clinic", alt: "A doctor listening to a patient at her desk", pos: "50% 30%", ask: "Do you see children?", reply: "Yes. Pick a time that suits you.", book: "Check-up · Tuesday 10:00", offer: "A reminder: it is time for your yearly check-up. Book a time here." },
-  { name: "Restaurant", photo: "restaurant", alt: "A chef cooking vegetables in a pan in a restaurant kitchen", pos: "50% 30%", ask: "Is there a table for six tonight?", reply: "Yes, at 8:00 pm. Shall I hold it?", book: "Table for 6 · 8:00 pm", offer: "Try our new lunch plate this week." },
-  { name: "Clothing brand", photo: "clothing", alt: "A model in a blue embroidered outfit and shawl", pos: "50% 25%", ask: "Is the green kurta back in stock?", reply: "Yes, in sizes M and L. Want the link?", book: "Fitting · Saturday 4:00 pm", offer: "The new collection is here. Be the first to see it." },
-  { name: "Agency", photo: "agency", alt: "Three colleagues reviewing a printout beside their laptops", pos: "50% 25%", ask: "Can you take on a new client in March?", reply: "Yes. Let us set up a short call.", book: "Intro call · Monday 2:00 pm", offer: "A free website check for new enquiries this month." },
+  { name: "Shop", page: "shops", photo: "shop", alt: "A boutique owner holding a tablet beside clothing rails", pos: "50% 30%", ask: "Do you have this in blue?", reply: "Yes, one left. Want me to hold it for you?", book: "Pick-up · Saturday 11:00", offer: "New stock is in this week. Show this message for a small gift." },
+  { name: "Salon", page: "salons", photo: "salon", alt: "A hair stylist cutting a client's hair", pos: "50% 35%", ask: "Can I come after work on Friday?", reply: "Yes, Friday 6:00 pm is free. Shall I book it?", book: "Haircut · Friday 6:00 pm", offer: "Bring a friend this month and you both get a free hair treatment." },
+  { name: "Clinic", page: "clinics", photo: "clinic", alt: "A doctor listening to a patient at her desk", pos: "50% 30%", ask: "Do you see children?", reply: "Yes. Pick a time that suits you.", book: "Check-up · Tuesday 10:00", offer: "A reminder: it is time for your yearly check-up. Book a time here." },
+  { name: "Restaurant", page: "restaurants", photo: "restaurant", alt: "A chef cooking vegetables in a pan in a restaurant kitchen", pos: "50% 30%", ask: "Is there a table for six tonight?", reply: "Yes, at 8:00 pm. Shall I hold it?", book: "Table for 6 · 8:00 pm", offer: "Try our new lunch plate this week." },
+  { name: "Clothing brand", page: "clothing-brands", photo: "clothing", alt: "A model in a blue embroidered outfit and shawl", pos: "50% 25%", ask: "Is the green kurta back in stock?", reply: "Yes, in sizes M and L. Want the link?", book: "Fitting · Saturday 4:00 pm", offer: "The new collection is here. Be the first to see it." },
+  { name: "Agency", page: "agencies", photo: "agency", alt: "Three colleagues reviewing a printout beside their laptops", pos: "50% 25%", ask: "Can you take on a new client in March?", reply: "Yes. Let us set up a short call.", book: "Intro call · Monday 2:00 pm", offer: "A free website check for new enquiries this month." },
 ] as const;
 
 export function KindSwitcher() {
@@ -210,6 +211,7 @@ export function KindSwitcher() {
             </div>
           </div>
         </div>
+        <p className="mt-5 text-center"><a href={`/for/${k.page}`} className="font-semibold text-coral underline-offset-4 hover:underline">More for a {k.name.toLowerCase()} →</a></p>
       </Container>
     </section>
   );
