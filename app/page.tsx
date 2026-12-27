@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { BeforeAfter, FinalCta, HomeFaq, PricingTeaser, ProductHero, SetupScene } from "@/components/product/HomeSections";
-import { AiStudioSection, Control, FindAnswerKeep, KindSwitcher, WhoBehind } from "@/components/product/HomeV3";
+import { Control } from "@/components/product/HomeV3";
+import { AiStudioSection, FindAnswerKeep, KindSwitcher, WhoBehind } from "@/components/product/HomeV4";
 import { homeFaqs, pricing, product } from "@/data/product";
 import { site } from "@/data/site";
 
