@@ -24,6 +24,8 @@
  */
 
 export type PlanLimits = {
+  /** Businesses one login can run. Owner's decision; the app does not enforce it yet, so it is shown as Coming soon above 1. */
+  businesses: number;
   teamMembers: number;
   contacts: number;
   emailsPerMonth: number;
@@ -60,9 +62,9 @@ export const pricing = {
   trialDays: 7,
   trialNeedsCard: false,
   plans: [
-    { id: "starter", name: "Starter", price: 15, credits: 100, suits: "Just you, getting started.", limits: { teamMembers: 1, contacts: 500, emailsPerMonth: 1000, whatsappOffersPerMonth: 0, storageGb: 1, ads: false } },
-    { id: "growth", name: "Growth", price: 39, credits: 400, suits: "A growing business with a team.", badge: "Recommended", limits: { teamMembers: 3, contacts: 5000, emailsPerMonth: 10000, whatsappOffersPerMonth: 500, storageGb: 10, ads: true } },
-    { id: "pro", name: "Pro", price: 99, credits: 1500, suits: "A busy business with a bigger team.", limits: { teamMembers: 10, contacts: 50000, emailsPerMonth: 50000, whatsappOffersPerMonth: 5000, storageGb: 50, ads: true } },
+    { id: "starter", name: "Starter", price: 15, credits: 100, suits: "Just you, getting started.", limits: { businesses: 1, teamMembers: 1, contacts: 500, emailsPerMonth: 1000, whatsappOffersPerMonth: 0, storageGb: 1, ads: false } },
+    { id: "growth", name: "Growth", price: 39, credits: 400, suits: "A growing business with a team.", badge: "Recommended", limits: { businesses: 3, teamMembers: 3, contacts: 5000, emailsPerMonth: 10000, whatsappOffersPerMonth: 500, storageGb: 10, ads: true } },
+    { id: "pro", name: "Pro", price: 99, credits: 1500, suits: "A busy business with a bigger team.", limits: { businesses: 5, teamMembers: 10, contacts: 50000, emailsPerMonth: 50000, whatsappOffersPerMonth: 5000, storageGb: 50, ads: true } },
   ] satisfies Plan[],
 
   /**
@@ -99,6 +101,9 @@ export const product = {
   /** The one sentence the whole site is built on. */
   promise: "An online app to find, answer and keep your customers.",
   promiseTail: "No expert needed.",
+  /** The one paragraph every page, llms.txt and the structured data repeat. */
+  whatIs:
+    "Autobytee is an online app that helps any business find, answer and keep its customers. You connect the website you already have, press “Set it up for me”, and use only the parts you want: one inbox, bookings, emails and offers, follow-ups, reviews and a simple results page, with posts, ads, WhatsApp and an AI studio coming soon. It is made for people who are not technical, so nobody needs an expert to run it. Plans start at $15 a month, with a 7-day free trial and no card needed.",
   /** Search and share text. */
   title: "Autobytee | One online app to find, answer and keep your customers",
   description:
@@ -223,24 +228,52 @@ export const audiences = [
 
 export const productFaqs = [
   {
+    q: "What is Autobytee?",
+    a: product.whatIs,
+  },
+  {
     q: "Do I need to be good with computers?",
-    a: "No. Autobytee is made for business owners, not experts. Every screen has one main button, the words are plain, and it works on your phone. If you can use WhatsApp, you can use this.",
+    a: "No. Autobytee is made for business owners, not experts. Every screen has one main button, the words are plain, and it works in the browser on any phone. If you can use WhatsApp, you can use this.",
   },
   {
     q: "What does “Set it up for me” do?",
-    a: "It walks you through the set-up one small step at a time. It checks your website, connects what it can, and shows you exactly what is left. You press the final buttons yourself, so nothing is changed behind your back.",
+    a: "It walks you through the set-up one small step at a time. You tell us your business and website, you sign in to Google and Facebook yourself (we never see your password), and Autobytee connects what it can and shows you exactly what is left. You press the final buttons yourself, so nothing is changed behind your back.",
   },
   {
     q: "Is everything open today?",
-    a: "No, and we say so on every page. Your website connection, inbox, emails, bookings and deals are open to the businesses we invite. Posting for you, WhatsApp, ads and the AI studio are marked “Coming soon”. Join the waitlist and we will email you when your place opens.",
+    a: "No, and we say so on every page. Your website connection, inbox, chat button, bookings, emails, follow-ups, review requests, deals and weekly results are open to the businesses we invite. Posting for you, WhatsApp, ads, the Google profile and the AI studio are marked “Coming soon”. Join the waitlist and we will email you when your place opens.",
+  },
+  {
+    q: "Do I need a website?",
+    a: "No. A business without a website can start with a booking page and a form or offer page, each with its own link you can share on WhatsApp, on social media or as a QR code. If you do have a website, connect it and Autobytee works with it.",
+  },
+  {
+    q: "Can I bring my customer list?",
+    a: "Yes. Import your contacts from a spreadsheet saved as CSV. You see what will happen before anything is saved, and imported people are never signed up to your emails by the import.",
+  },
+  {
+    q: "Who owns my information?",
+    a: "You do. Each business sees only its own information. You can export your contacts at any time, and the owner can export everything in the business.",
+  },
+  {
+    q: "What happens when I reach a limit?",
+    a: "The part that hit the limit pauses, and you see a plain message. You are never charged extra. You can move up a plan or wait for the new month. If a payment fails, everything keeps working for 7 days, and after that you can still see and download everything.",
+  },
+  {
+    q: "Is it safe to connect my Facebook?",
+    a: "You sign in to Facebook yourself, and we never see your Facebook or Google password. Ads are always made paused and nothing is spent until you press go. A second code from an authenticator app protects every login, and each business sees only its own information. You can disconnect at any time.",
+  },
+  {
+    q: "Can my staff use it?",
+    a: "Yes. You invite people by email and choose what each one may see and do. How many people you can invite depends on your plan.",
   },
   {
     q: "Will it post on Facebook and Instagram for me?",
-    a: "Planning posts and getting caption ideas works today. Posting for you needs Meta, the company behind Facebook and Instagram, to approve our app. It is marked “Coming soon” until they do.",
+    a: "Planning posts and getting caption ideas works today. Posting for you needs Meta, the company behind Facebook and Instagram, to review our app for it. It is marked “Coming soon” until then.",
   },
   {
     q: "Do I need a WhatsApp Business number?",
-    a: "Yes, WhatsApp requires it. You connect your own number, so your customers keep talking to the number they already know. We will guide you, and it opens after Meta approves our app.",
+    a: "Yes, WhatsApp requires it. You use your own number, so your customers keep talking to the number they already know. WhatsApp is marked “Coming soon” until it opens in the app. Meta charges its own message fees directly to your WhatsApp account, and we add nothing on top.",
   },
   {
     q: "Will the ads get me sales?",
@@ -248,23 +281,27 @@ export const productFaqs = [
   },
   {
     q: "What are AI credits?",
-    a: "Credits pay for things the AI makes for you, such as pictures, short reels and voice-overs. Before you press Make it, you see how many credits it will use and how many you have left. Your plan gives you new credits every month.",
+    a: `Credits pay for things the AI makes for you: a picture uses ${pricing.creditCost.picture} (best quality 4), a voice-over ${pricing.creditCost.voiceOver} and a short video ${pricing.creditCost.reel}. Before you press Make it, you see how many credits it will use and how many you have left, and credits come back if something fails. Your plan gives you new credits every month. The AI studio is Coming soon.`,
   },
   {
     q: "What does the free trial include?",
-    a: `${pricing.trialDays} days free, with no card needed. The trial starts when your place opens, not when you join the waitlist.`,
+    a: `${pricing.trialDays} days free, with no card needed. The limits are smaller while you try: ${pricing.trialLimits.teamMembers} team member, ${pricing.trialLimits.emailsPerMonth} emails, ${pricing.trialLimits.contacts} contacts and ${pricing.trialLimits.aiCredits} AI credits, and no WhatsApp offers. You can prepare an ad but not start it. The trial starts when your place opens, not when you join the waitlist.`,
+  },
+  {
+    q: "Is there an online store?",
+    a: "Yes, as one optional part. A business that sells products can have an online store with products, orders and order emails, on an autobytee.com address, included in every plan. Using your own web address for the store is not included.",
   },
   {
     q: "Can I take my data with me?",
     a: "Yes. You can export your contacts, and the owner can export the whole business, whenever you like. It is your data.",
   },
   {
-    q: "Who is behind Autobytee?",
-    a: "Autobytee is a small software team that builds software for businesses. You can write to us at contact@autobytee.com and a real person will reply.",
+    q: "How do I get help?",
+    a: "Help is by email and WhatsApp, in English. Write to contact@autobytee.com and a real person will reply.",
   },
   {
     q: "Is this a CRM or an ERP?",
-    a: "Not really. Those are big systems for running a company from the inside. Autobytee is simpler: one app to answer customers, take bookings, plan posts and send offers. It does not do your wages or accounts.",
+    a: "Not really. Those are big systems for running a company from the inside. Autobytee is simpler: one app to answer customers, take bookings, send offers and keep in touch. It does not do your wages or accounts.",
   },
 ];
 
