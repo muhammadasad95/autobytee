@@ -5,7 +5,7 @@ import { site } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "The Autobytee platform",
-  description: "What the Autobytee platform does for a small business, and how it uses Google data, in plain words.",
+  description: "What the Autobytee platform does for a business, and how it uses Google data, in plain words.",
   alternates: { canonical: "/platform" },
 };
 
@@ -20,7 +20,7 @@ export default function Platform() {
       updated="27 December 2026"
     >
       <p>
-        One simple place for a small business to be found, to take enquiries, bookings and payments, and to talk to customers. It is built for people who run a business from their phone, not for IT teams. Businesses sign in at <a href="https://admin.autobytee.com">admin.autobytee.com</a>.
+        One simple place for a business to be found, to take enquiries, bookings and payments, and to talk to customers. It is built for people who run a business from their phone, not for IT teams. Businesses sign in at <a href="https://admin.autobytee.com">admin.autobytee.com</a>.
       </p>
 
       <h2>What it does</h2>

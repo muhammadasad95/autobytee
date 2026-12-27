@@ -196,7 +196,7 @@ export const featurePages: SitePage[] = [
       { t: "Drafts", d: "Save a draft and finish later.", icon: "posts" },
       { t: "Pictures ready", d: "Download the pictures with one press and post them yourself.", icon: "posts" },
       { t: "Your time zone", d: "The reminder follows your business time zone, not your phone's.", icon: "calendar" },
-      { t: "Not open yet", d: "Posting for you, straight to your pages, and caption ideas are not open yet.", icon: "wand" },
+      { t: "Labels, nothing sent", d: "Tick Facebook, Instagram, WhatsApp status or Other so you remember where it goes. Autobytee sends nothing.", icon: "whatsapp" },
     ],
     faqs: [
       { q: "Does Autobytee post for me?", a: "Not yet. It plans your posts and reminds you with everything ready to copy. " },
@@ -282,7 +282,7 @@ export const featurePages: SitePage[] = [
       { t: "You stay the owner", d: "Google asks the owner to do some things personally, such as proving the business is theirs. We show the exact steps and links.", icon: "globe" },
       { t: "Replies written for you", d: "Nothing is sent until you say yes.", icon: "mail" },
       { t: "Honest", d: "We never buy, invent, hide or filter reviews, and we do not promise a higher place on Google Maps.", icon: "deals" },
-      { t: "Not open yet", d: "The Google profile check is not open yet.", icon: "wand" },
+      { t: "Before and after", d: "A short to-do list of what is missing, then the same list again after you have fixed it.", icon: "deals" },
     ],
     faqs: [
       { q: "Will this make me rank higher on Google Maps?", a: "We cannot promise a higher place. We show what is missing so your profile is complete." },

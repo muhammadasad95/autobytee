@@ -4,6 +4,8 @@ import { Panel } from "./AppWindow";
 import { Reveal } from "../Reveal";
 import { ArrowRight, Container } from "../ui";
 import { allPages, kindData, NOT_OPEN, pagePath, type SitePage } from "@/data/sitePages";
+import { FollowUpsArt, ReviewsArt } from "./FeatureArt";
+import { ProductIcon } from "./icons";
 import { site, waitlistCta } from "@/data/site";
 import { ConsentStep, DishPoster, SalonCard, VideoFrame, VoiceWave } from "./StudioArt";
 
@@ -47,97 +49,103 @@ function StudioPictures() {
   );
 }
 
-export function SitePageView({ page: p }: { page: SitePage }) {
+function Picture({ p }: { p: SitePage }) {
   const kind = p.group === "for" ? kindData.find((k) => k.slug === p.slug) : undefined;
   const photo = photoFor[p.slug];
+  if (p.slug === "ai-studio") return <div className="pl-backdrop p-4 sm:p-6"><div className="pl-window p-3"><StudioPictures /><p className="mt-2 text-sm text-faint">Drawn examples, not results from the studio.</p></div></div>;
+  if (p.view) return <div className="pl-backdrop p-4 sm:p-6"><div className="pl-window overflow-hidden p-3 text-[0.8rem]" aria-hidden="true"><Panel view={p.view} /></div><p className="sr-only">A picture of the {p.name} screen, with made-up names.</p></div>;
+  if (p.slug === "follow-ups-and-offers") return <div className="pl-backdrop p-4 sm:p-6"><div className="pl-window p-3"><FollowUpsArt /></div></div>;
+  if (p.slug === "reviews") return <div className="pl-backdrop p-4 sm:p-6"><div className="pl-window p-3"><ReviewsArt /><p className="mt-2 text-sm text-faint">Drawn example with made-up names.</p></div></div>;
+  if (p.sample) return (
+    <div className="pl-backdrop p-4 sm:p-6">
+      <div className="pl-window p-4">
+        <p className="font-display text-[1.15rem] font-bold">{p.sample.title}</p>
+        <ul className="mt-3 space-y-2">{p.sample.lines.map((l) => (<li key={l} className="rounded-lg border border-line-mid bg-white px-3 py-2.5 text-base">{l}</li>))}</ul>
+        <p className="mt-3 text-sm text-faint">{p.sample.note}</p>
+      </div>
+    </div>
+  );
+  if (kind && photo) return (
+    <div className="grid gap-3">
+      <figure className="relative aspect-[16/10] overflow-hidden rounded-3xl bg-raised">
+        <picture>
+          <source type="image/avif" srcSet={`/photos/${photo.name}-400.avif 400w, /photos/${photo.name}-640.avif 640w`} sizes="(min-width: 1024px) 45vw, 92vw" />
+          <source type="image/webp" srcSet={`/photos/${photo.name}-400.webp 400w, /photos/${photo.name}-640.webp 640w`} sizes="(min-width: 1024px) 45vw, 92vw" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`/photos/${photo.name}-640.webp`} alt={photo.alt} width={640} height={800} loading="eager" decoding="async" className="h-full w-full object-cover" style={{ objectPosition: photo.pos }} />
+        </picture>
+      </figure>
+      <div className="card p-4">
+        <p className="text-sm font-semibold uppercase tracking-wide text-faint">A day, with made-up messages</p>
+        <p className="mt-2 w-fit max-w-[90%] rounded-2xl rounded-bl-md bg-raised px-3.5 py-2.5 text-base">{kind.day.ask}</p>
+        <p className="ml-auto mt-2 w-fit max-w-[90%] rounded-2xl rounded-br-md bg-accent px-3.5 py-2.5 text-base text-on-accent">{kind.day.reply}</p>
+        <p className="mt-3 rounded-xl bg-[var(--ember-tint)] px-3.5 py-2.5 font-display text-[1.1rem] font-bold">{kind.day.book}</p>
+        <p className="mt-2 rounded-xl bg-raised px-3.5 py-2.5 text-base">{kind.day.offer}</p>
+      </div>
+    </div>
+  );
+  return null;
+}
+
+export function SitePageView({ page: p }: { page: SitePage }) {
+  const kind = p.group === "for" ? kindData.find((k) => k.slug === p.slug) : undefined;
   const related = p.related.map((s) => allPages.find((x) => x.slug === s)).filter(Boolean) as SitePage[];
   return (
     <article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ldFor(p)) }} />
-      <header className="hero pb-8 pt-32 md:pt-40">
+      <header className="hero pb-10 pt-28 md:pt-36">
         <Container>
-          <nav aria-label="Breadcrumb" className="mb-4 text-sm text-soft">
-            <Link href="/" className="hover:text-fg">Autobytee</Link> <span aria-hidden="true">/</span> <span>{p.group === "features" ? "Features" : "For your business"}</span> <span aria-hidden="true">/</span> <span className="text-fg">{p.name}</span>
-          </nav>
-          <p className="kicker">{p.question}</p>
-          <h1 className="display mt-5 max-w-4xl text-[clamp(2.2rem,5vw,4rem)]">{p.h1}</h1>
-          <p className="mt-6 max-w-3xl text-xl leading-relaxed text-soft">{p.answer}</p>
-          {p.notOpen && <p className="mt-4 max-w-3xl rounded-xl bg-[var(--ember-tint)] px-4 py-3 text-base text-fg">{NOT_OPEN}</p>}
-          <p className="mt-7 flex flex-wrap gap-3">
-            <a href={waitlistCta.href} className="btn btn-primary">{waitlistCta.label}<ArrowRight /></a>
-            <Link href="/pricing" className="btn btn-ghost">See prices</Link>
-          </p>
+          <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
+            <div>
+              <nav aria-label="Breadcrumb" className="mb-4 text-base text-soft">
+                <Link href="/" className="hover:text-fg">Autobytee</Link> <span aria-hidden="true">/</span> <span>{p.group === "features" ? "Features" : "For your business"}</span> <span aria-hidden="true">/</span> <span className="text-fg">{p.name}</span>
+              </nav>
+              <p className="kicker">{p.question}</p>
+              <h1 className="display mt-4 text-[clamp(2.2rem,4.6vw,3.8rem)]">{p.h1}</h1>
+              <p className="mt-5 text-[1.15rem] leading-relaxed text-soft md:text-xl">{p.answer}</p>
+              <p className="mt-6 flex flex-wrap gap-3">
+                <a href={waitlistCta.href} className="btn btn-primary">{waitlistCta.label}<ArrowRight /></a>
+                <Link href="/pricing" className="btn btn-ghost">See prices</Link>
+              </p>
+              {p.notOpen && <p className="mt-4 text-base text-soft">{NOT_OPEN}</p>}
+            </div>
+            <Picture p={p} />
+          </div>
         </Container>
       </header>
 
       <section className="py-10 md:py-16">
         <Container>
-          <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-14">
-            <Reveal>
-              <h2 className="display text-[clamp(1.6rem,3vw,2.3rem)]">{p.group === "features" ? "How it works" : "What helps"}</h2>
-              <ol className="mt-5 space-y-4">
-                {p.steps.map((s, i) => (
-                  <li key={s.t} className="flex gap-4">
-                    <span className="grid h-9 w-9 flex-none place-items-center rounded-full bg-accent font-display font-bold text-on-accent" aria-hidden="true">{i + 1}</span>
-                    <span className="text-[1.05rem] leading-snug">
-                      <strong className="font-semibold">{s.t}</strong>
-                      <span className="mt-0.5 block text-soft">{s.d}</span>
-                      {kind && (() => { const u = kind.uses[i]; return u ? <Link href={`/features/${u.to}`} className="mt-1 inline-block font-semibold text-coral">Read about it</Link> : null; })()}
-                    </span>
-                  </li>
-                ))}
-              </ol>
-            </Reveal>
-            <Reveal>
-              {p.slug === "ai-studio" ? (
-                <div className="pl-backdrop p-4 sm:p-6"><div className="pl-window p-3"><StudioPictures /><p className="mt-2 text-xs text-faint">Drawn examples, not results from the studio.</p></div></div>
-              ) : p.view ? (
-                <div className="pl-backdrop p-4 sm:p-6">
-                  <div className="pl-window overflow-hidden p-3 text-[0.8rem]" aria-hidden="true"><Panel view={p.view} /></div>
-                  <p className="sr-only">A picture of the {p.name} screen, with made-up names.</p>
-                </div>
-              ) : p.sample ? (
-                <div className="pl-backdrop p-4 sm:p-6">
-                  <div className="pl-window p-4">
-                    <p className="font-display text-[1.1rem] font-bold">{p.sample.title}</p>
-                    <ul className="mt-3 space-y-2">
-                      {p.sample.lines.map((l) => (<li key={l} className="rounded-lg border border-line-mid bg-white px-3 py-2.5 text-base">{l}</li>))}
-                    </ul>
-                    <p className="mt-3 text-xs text-faint">{p.sample.note}</p>
-                  </div>
-                </div>
-              ) : kind && photo ? (
-                <div className="grid gap-3">
-                  <figure className="relative aspect-[16/10] overflow-hidden rounded-3xl bg-raised">
-                    <picture>
-                      <source type="image/avif" srcSet={`/photos/${photo.name}-400.avif 400w, /photos/${photo.name}-640.avif 640w`} sizes="(min-width: 1024px) 45vw, 92vw" />
-                      <source type="image/webp" srcSet={`/photos/${photo.name}-400.webp 400w, /photos/${photo.name}-640.webp 640w`} sizes="(min-width: 1024px) 45vw, 92vw" />
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={`/photos/${photo.name}-640.webp`} alt={photo.alt} width={640} height={800} loading="lazy" decoding="async" className="h-full w-full object-cover" style={{ objectPosition: photo.pos }} />
-                    </picture>
-                    <figcaption className="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-fg">Example photo, not a customer</figcaption>
-                  </figure>
-                  <div className="card p-4">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-faint">A day, with made-up messages</p>
-                    <p className="mt-2 w-fit max-w-[90%] rounded-2xl rounded-bl-md bg-raised px-3.5 py-2.5">{kind.day.ask}</p>
-                    <p className="ml-auto mt-2 w-fit max-w-[90%] rounded-2xl rounded-br-md bg-accent px-3.5 py-2.5 text-on-accent">{kind.day.reply}</p>
-                    <p className="mt-3 rounded-xl bg-[var(--ember-tint)] px-3.5 py-2.5 font-display font-bold">{kind.day.book}</p>
-                    <p className="mt-2 rounded-xl bg-raised px-3.5 py-2.5">{kind.day.offer}</p>
-                  </div>
-                </div>
-              ) : null}
-            </Reveal>
-          </div>
+          <h2 className="display text-[clamp(1.7rem,3.2vw,2.5rem)]">{p.group === "features" ? "How it works" : "What helps"}</h2>
+          <ol className="mt-6 grid gap-4 md:grid-cols-3">
+            {p.steps.map((s, i) => {
+              const u = kind?.uses[i];
+              return (
+                <li key={s.t} className="card p-5 md:p-6">
+                  <span className="grid h-10 w-10 place-items-center rounded-full bg-accent font-display text-lg font-bold text-on-accent" aria-hidden="true">{i + 1}</span>
+                  <p className="mt-3 font-display text-[1.25rem] font-bold leading-snug">{s.t}</p>
+                  <p className="mt-1.5 text-[1.02rem] leading-snug text-soft">{s.d}</p>
+                  {u && <Link href={`/features/${u.to}`} className="mt-3 inline-block text-base font-semibold text-coral">Read about it →</Link>}
+                </li>
+              );
+            })}
+          </ol>
         </Container>
       </section>
 
       {p.good.length > 0 && (
         <section className="bg-surface py-10 md:py-16">
           <Container>
-            <h2 className="display text-[clamp(1.6rem,3vw,2.3rem)]">Good to know</h2>
-            <ul className="mt-5 grid gap-3 md:grid-cols-2">
-              {p.good.map((g) => (
-                <li key={g} className="card p-4 text-[1.02rem] leading-snug text-soft">{g}</li>
+            <h2 className="display text-[clamp(1.7rem,3.2vw,2.5rem)]">Good to know</h2>
+            <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+              {p.good.slice(0, 4).map((g) => (
+                <li key={g.t} className="card flex items-start gap-4 p-5">
+                  <span className="grid h-11 w-11 flex-none place-items-center rounded-xl bg-[var(--ember-tint)] text-coral"><ProductIcon name={g.icon} className="h-5 w-5" /></span>
+                  <span>
+                    <strong className="block font-display text-[1.15rem] font-bold leading-snug">{g.t}</strong>
+                    <span className="mt-1 block text-[1.02rem] leading-snug text-soft">{g.d}</span>
+                  </span>
+                </li>
               ))}
             </ul>
           </Container>
@@ -148,7 +156,7 @@ export function SitePageView({ page: p }: { page: SitePage }) {
 
       <section className="py-10 md:py-14">
         <Container>
-          <h2 className="display text-[1.5rem]">Keep reading</h2>
+          <h2 className="display text-[1.6rem]">Keep reading</h2>
           <ul className="mt-4 flex flex-wrap gap-3">
             {related.map((r) => (
               <li key={r.slug}><Link href={pagePath(r)} className="btn btn-ghost">{r.name}</Link></li>

@@ -191,7 +191,6 @@ export function KindSwitcher() {
                 <img src={`/photos/${x.photo}-640.webp`} alt={n === i ? x.alt : ""} width={640} height={800} loading={n === 0 ? "eager" : "lazy"} decoding="async" className="h-full w-full object-cover" style={{ objectPosition: x.pos }} />
               </picture>
             ))}
-            <figcaption className="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-fg">Example photo, not a customer</figcaption>
           </figure>
           <div className="grid gap-3 sm:gap-4">
             <div className="card flex flex-col gap-1.5 p-3.5 sm:gap-2 sm:p-5">

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { nav, site, waitlistCta } from "@/data/site";
+import { businessPages, featurePages, pagePath } from "@/data/sitePages";
 import { Close, Menu, Wordmark } from "./ui";
 
 /**
@@ -49,16 +50,42 @@ export function Navbar() {
         </Link>
 
         <nav aria-label="Main" className="ml-4 hidden items-center gap-7 lg:flex">
-          {nav.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="nav-link"
-              aria-current={item.href === pathname || (item.href.includes("#") && pathname === "/" && current === item.href.split("#")[1]) ? "true" : undefined}
-            >
-              {item.label}
-            </a>
-          ))}
+          {nav.map((item) =>
+            item.label === "Features" ? (
+              <div key={item.href} className="group relative">
+                <a href={item.href} className="nav-link" aria-haspopup="true">{item.label}</a>
+                <div className="invisible absolute left-1/2 top-full z-50 w-[34rem] -translate-x-1/2 pt-4 opacity-0 transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                  <div className="grid grid-cols-2 gap-6 rounded-2xl border border-line-mid bg-white p-5 shadow-xl">
+                    <div>
+                      <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-faint">Features</p>
+                      <ul className="space-y-1">
+                        {featurePages.map((f) => (
+                          <li key={f.slug}><Link href={pagePath(f)} className="block rounded-lg px-2 py-1.5 text-base hover:bg-raised">{f.name}</Link></li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div>
+                      <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-faint">For your business</p>
+                      <ul className="space-y-1">
+                        {businessPages.map((f) => (
+                          <li key={f.slug}><Link href={pagePath(f)} className="block rounded-lg px-2 py-1.5 text-base hover:bg-raised">{f.name}</Link></li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <a
+                key={item.href}
+                href={item.href}
+                className="nav-link"
+                aria-current={item.href === pathname || (item.href.includes("#") && pathname === "/" && current === item.href.split("#")[1]) ? "true" : undefined}
+              >
+                {item.label}
+              </a>
+            ),
+          )}
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
@@ -85,7 +112,7 @@ export function Navbar() {
             <Close />
           </button>
         </div>
-        <nav aria-label="Menu" className="flex flex-1 flex-col justify-center gap-1 overflow-y-auto px-6">
+        <nav aria-label="Menu" className="flex flex-1 flex-col justify-start gap-1 overflow-y-auto px-6 pt-2">
           {nav.map((item) => (
             <a
               key={item.href}
@@ -96,6 +123,18 @@ export function Navbar() {
               {item.label}
             </a>
           ))}
+          <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-faint">Features</p>
+          <ul className="grid grid-cols-2 gap-x-4">
+            {featurePages.map((f) => (
+              <li key={f.slug}><Link href={pagePath(f)} onClick={close} className="block py-1.5 text-base">{f.name}</Link></li>
+            ))}
+          </ul>
+          <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-faint">For your business</p>
+          <ul className="grid grid-cols-2 gap-x-4">
+            {businessPages.map((f) => (
+              <li key={f.slug}><Link href={pagePath(f)} onClick={close} className="block py-1.5 text-base">{f.name}</Link></li>
+            ))}
+          </ul>
         </nav>
         <div className="flex flex-none flex-col gap-3 px-6 pb-8 pt-6">
           <a href={waitlistCta.href} onClick={close} className="btn btn-primary">
