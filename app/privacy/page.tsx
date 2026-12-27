@@ -16,7 +16,7 @@ export default function Privacy() {
           Privacy <em>Policy</em>
         </>
       }
-      updated="26 December 2026"
+      updated="27 December 2026"
     >
       <p>
         This policy explains what personal information {site.name} (&ldquo;we&rdquo;, &ldquo;us&rdquo;) collects through {site.url.replace("https://", "")}, why we collect it and what you can ask us to do with it.
@@ -99,6 +99,12 @@ export default function Privacy() {
       </p>
       <p>
         <strong>How we protect and use it.</strong> Access keys are stored encrypted. Each business sees only its own information. We use the information only to provide the platform. We do not sell it or use it for our own advertising.
+      </p>
+      <p id="google-user-data">
+        <strong>Google user data.</strong> The Autobytee platform uses Google in two ways. (1) Sign in: people who run a business on Autobytee can sign in with their Google account, and we receive their Google email address and name to identify them. (2) Google Search Console: if a business owner chooses to connect it, we ask Google for permission to manage that business&rsquo;s website in Search Console and to verify ownership of it. We use this only to add the website, send its sitemap and show the owner how their website appears in Google Search, when the owner asks us to. We do not use Google user data for advertising, we do not sell it, and we do not let people read it except as needed to provide these features, for security, or to follow the law. We store the access key for the connection encrypted, and we do not copy the owner&rsquo;s Search Console data into other products. The owner can disconnect at any time on the Connections page: we then revoke the key with Google and delete it. You can also remove Autobytee&rsquo;s access at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. To ask us to delete data, write to <a href={`mailto:${site.email}`}>{site.email}</a>; we answer within 30 days.
+      </p>
+      <p>
+        Autobytee&rsquo;s use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.
       </p>
       <p>
         <strong>Who helps us process it.</strong> Vercel (hosting), Neon (database), Cloudflare (files and network) and Brevo (email). Meta, Google and GitHub process information under their own terms when a business connects them.
