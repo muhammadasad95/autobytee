@@ -64,10 +64,17 @@ export function PricingCards() {
             <ul className="mt-6 space-y-3 text-[0.98rem]">
               {cardLines(plan).map((line) => (
                 <li key={line.key} className="flex items-start gap-3">
-                  <span className={`tick mt-0.5 ${line.off ? "opacity-40" : ""}`}>
-                    <Check className="h-3 w-3" />
-                  </span>
+                  {line.off ? (
+                    <span aria-hidden="true" className="mt-0.5 grid h-[1.15rem] w-[1.15rem] flex-none place-items-center rounded-full bg-black/[0.06]">
+                      <span className="block h-[2px] w-2 rounded bg-faint" />
+                    </span>
+                  ) : (
+                    <span className="tick mt-0.5">
+                      <Check className="h-3 w-3" />
+                    </span>
+                  )}
                   <span className={line.off ? "text-soft" : undefined}>
+                    {line.off && <span className="sr-only">Not included: </span>}
                     {line.node}
                     {line.soon && <Soon />}
                     {line.sub && <span className="block text-[0.82rem] text-faint">{line.sub}</span>}

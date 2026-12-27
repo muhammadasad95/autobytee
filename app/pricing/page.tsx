@@ -90,7 +90,7 @@ export default function PricingPage() {
 
           <div className="mt-16">
             <h2 className="display text-[clamp(1.8rem,3.6vw,2.6rem)]">What is in each plan</h2>
-            <p className="mt-3 max-w-2xl text-soft">Every number below is what the app enforces. Things marked Coming soon are not open yet.</p>
+            <p className="mt-3 max-w-2xl text-soft">Things marked Coming soon are not open yet.</p>
             <div className="mt-8">
               <PlanTable />
             </div>
