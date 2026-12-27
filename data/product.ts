@@ -70,7 +70,7 @@ export const trialLine = `${pricing.trialDays}-day free trial${pricing.trialNeed
 export const product = {
   name: "Autobytee",
   /** The one sentence the whole site is built on. */
-  promise: "Your website, posts, WhatsApp and ads in one simple place.",
+  promise: "An online app to find, answer and keep your customers.",
   promiseTail: "No expert needed.",
   /** Search and share text. */
   title: "Autobytee | One online app to find, answer and keep your customers",

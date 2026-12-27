@@ -31,7 +31,7 @@ export function Footer() {
               <Wordmark />
             </Link>
             <p className="mt-5 max-w-sm leading-relaxed text-soft">
-              Your website, posts, WhatsApp and ads in one simple place. No expert needed.
+              An online app to find, answer and keep your customers.
             </p>
             <a href={waitlistCta.href} className="btn btn-sm btn-primary mt-7">
               {waitlistCta.label}
