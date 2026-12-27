@@ -6,7 +6,8 @@ import { pricing, productFaqs, trialLine } from "@/data/product";
 import { Reveal } from "../Reveal";
 import { ArrowRight, Check, Container } from "../ui";
 import { Panel } from "./AppWindow";
-import { HeroScene } from "./HeroScene";
+import { preload } from "react-dom";
+import { HeroScene, HERO_SIZES } from "./HeroScene";
 import { ProductIcon } from "./icons";
 import { PricingCards } from "./PricingCards";
 import { ProductFaq } from "./ProductFaq";
@@ -17,6 +18,7 @@ import { WaitlistForm } from "./WaitlistForm";
 /* ---------- Hero: short headline, one line, two buttons, the product ---------- */
 
 export function ProductHero() {
+  preload("/photos/dress-640.avif", { as: "image", type: "image/avif", fetchPriority: "high", imageSrcSet: "/photos/dress-320.avif 320w, /photos/dress-640.avif 640w", imageSizes: HERO_SIZES });
   return (
     <section className="pl-hero !pt-[6.25rem] md:!pt-[6.75rem]">
       <div aria-hidden="true" className="pl-grid-lines pointer-events-none absolute inset-x-0 top-0 -z-10 h-[30rem]" />

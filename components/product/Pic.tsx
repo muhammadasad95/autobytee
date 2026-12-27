@@ -16,17 +16,17 @@ export const photos: Record<0 | 1 | 2, { name: string; alt: string }> = {
 export type PicKind = 0 | 1 | 2;
 
 /** `drawn` forces the drawing, for places that must not show a photograph (the "made by AI" tile). */
-export function Pic({ kind, className = "", drawn = false, eager = false }: { kind: PicKind; className?: string; drawn?: boolean; eager?: boolean }) {
+export function Pic({ kind, className = "", drawn = false, priority = false, sizes = "(min-width: 768px) 320px, 50vw" }: { kind: PicKind; className?: string; drawn?: boolean; priority?: boolean; sizes?: string }) {
   const photo = drawn ? undefined : photos[kind];
   const u = useId().replace(/:/g, "");
   if (photo) {
     const b = `/photos/${photo.name}`;
     return (
       <picture>
-        <source type="image/avif" srcSet={`${b}-320.avif 320w, ${b}-640.avif 640w`} sizes="(min-width: 768px) 320px, 50vw" />
-        <source type="image/webp" srcSet={`${b}-320.webp 320w, ${b}-640.webp 640w`} sizes="(min-width: 768px) 320px, 50vw" />
+        <source type="image/avif" srcSet={`${b}-320.avif 320w, ${b}-640.avif 640w`} sizes={sizes} />
+        <source type="image/webp" srcSet={`${b}-320.webp 320w, ${b}-640.webp 640w`} sizes={sizes} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`${b}-640.webp`} alt={photo.alt} width={640} height={640} className={`object-cover ${className}`} loading={eager ? "eager" : "lazy"} decoding="async" />
+        <img src={`${b}-640.webp`} alt={photo.alt} width={640} height={640} className={`object-cover ${className}`} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : undefined} decoding="async" />
       </picture>
     );
   }

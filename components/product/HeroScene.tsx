@@ -18,6 +18,7 @@ import { between, typed, useClock } from "./useClock";
  * empty: while one fades out the next is already fading in.
  */
 
+export const HERO_SIZES = "(min-width: 1024px) 400px, 260px";
 const DESIGN_W = 1130; // size the window + phone are drawn at on a laptop screen
 const DESIGN_H = 640;
 const P = 12000;
@@ -91,7 +92,7 @@ function PostsLarge({ lt }: { lt: number }) {
         <div className="grid grid-cols-3 gap-2.5">
           {pics.map((at, i) => (
             <div key={i} className="aspect-[4/3] overflow-hidden rounded-xl border border-dashed border-line-mid bg-gradient-to-br from-[#fbf3e8] to-[#f1e4d3] transition-all duration-300" style={{ opacity: lt >= at ? 1 : 0.7, transform: lt >= at ? "none" : "scale(0.96)" }}>
-              {lt >= at && <Pic kind={i as 0 | 1 | 2} className="h-full w-full" />}
+              {lt >= at && <Pic kind={i as 0 | 1 | 2} priority={i === 0} sizes={HERO_SIZES} className="h-full w-full" />}
             </div>
           ))}
         </div>
@@ -119,7 +120,7 @@ function PostsLarge({ lt }: { lt: number }) {
             <span className="whitespace-nowrap text-[0.78rem] font-semibold text-fg">Sunrise Boutique</span>
             <span className="ml-auto whitespace-nowrap text-[0.65rem] text-faint">{scheduled ? "Friday 6 pm" : "Draft"}</span>
           </div>
-          <div className="aspect-[5/4] bg-gradient-to-br from-[#fbf3e8] to-[#f1e4d3]">{lt >= -250 && <Pic kind={0} className="h-full w-full" />}</div>
+          <div className="aspect-[5/4] bg-gradient-to-br from-[#fbf3e8] to-[#f1e4d3]">{lt >= -250 && <Pic kind={0} priority sizes={HERO_SIZES} className="h-full w-full" />}</div>
           <p className="px-3 py-2.5 text-[0.76rem] leading-snug text-soft">
             <strong className="text-fg">{title || "…"}</strong> {lt >= -100 ? CAPTION : ""}
           </p>
@@ -284,7 +285,7 @@ function PostsPhone({ lt }: { lt: number }) {
         <span className="whitespace-nowrap text-[0.72rem] font-semibold text-fg">Sunrise Boutique</span>
         <span className="ml-auto whitespace-nowrap text-[0.6rem] text-faint">{scheduled ? "Fri 6 pm" : "Draft"}</span>
       </div>
-      <div className="relative aspect-square overflow-hidden rounded-xl border border-line-mid bg-raised">{lt >= -250 && <Pic kind={0} className="h-full w-full" />}</div>
+      <div className="relative aspect-square overflow-hidden rounded-xl border border-line-mid bg-raised">{lt >= -250 && <Pic kind={0} priority sizes={HERO_SIZES} className="h-full w-full" />}</div>
       <div className="mt-2 flex gap-1.5">
         {[1, 2].map((k, i) => (
           <span key={k} className="h-10 w-10 overflow-hidden rounded-lg border border-line-mid bg-raised" style={{ opacity: lt >= -250 + i * 150 ? 1 : 0.3 }}>
