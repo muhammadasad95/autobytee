@@ -318,7 +318,7 @@ export function SetupScene() {
   }, [visible, touched]);
 
   return (
-    <section id="how" className="pl-final py-12 md:py-28">
+    <section id="how" className="pl-final py-10 md:py-28">
       <Container>
         <Reveal>
           <h2 className="display max-w-3xl text-[clamp(2rem,4.6vw,3.6rem)]">
@@ -427,7 +427,7 @@ export function BeforeAfter() {
 
 export function PricingTeaser() {
   return (
-    <section id="pricing" className="py-12 md:py-28">
+    <section id="pricing" className="py-10 md:py-28">
       <Container>
         <Reveal>
           <h2 className="display mx-auto max-w-3xl text-center text-[clamp(2rem,4.6vw,3.6rem)]">

@@ -177,7 +177,7 @@ const makes = [
 export function AiStudioSection() {
   const c = pricing.creditCost;
   return (
-    <section id="studio" className="pl-final py-12 md:py-24">
+    <section id="studio" className="pl-final py-10 md:py-24">
       <Container>
         <Reveal>
           <p className="kicker mb-3">AI studio</p>
@@ -238,7 +238,7 @@ const control = [
 
 export function Control() {
   return (
-    <section id="control" className="py-12 md:py-24">
+    <section id="control" className="py-10 md:py-24">
       <Container>
         <Reveal>
           <h2 className="display max-w-3xl text-[clamp(2rem,4.6vw,3.6rem)]">
@@ -262,7 +262,7 @@ export function Control() {
 
 export function WhoBehind() {
   return (
-    <section id="who-is-behind" className="bg-surface py-14 md:py-20">
+    <section id="who-is-behind" className="bg-surface py-9 md:py-20">
       <Container>
         <Reveal>
           <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 text-center sm:flex-row sm:text-left">
