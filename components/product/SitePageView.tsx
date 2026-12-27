@@ -7,15 +7,20 @@ import { allPages, kindData, NOT_OPEN, pagePath, type SitePage } from "@/data/si
 import { FollowUpsArt, ReviewsArt } from "./FeatureArt";
 import { ProductIcon } from "./icons";
 import { site, waitlistCta } from "@/data/site";
-import { ConsentStep, DishPoster, SalonCard, VideoFrame, VoiceWave } from "./StudioArt";
+import { Clip } from "./Clip";
 
 const photoFor: Record<string, { name: string; alt: string; pos: string }> = {
-  shops: { name: "shop", alt: "A boutique owner holding a tablet beside clothing rails", pos: "50% 30%" },
-  salons: { name: "salon", alt: "A hair stylist cutting a client's hair", pos: "50% 35%" },
-  clinics: { name: "clinic", alt: "A doctor listening to a patient at her desk", pos: "50% 30%" },
-  restaurants: { name: "restaurant", alt: "A chef cooking vegetables in a pan in a restaurant kitchen", pos: "50% 30%" },
-  "clothing-brands": { name: "clothing", alt: "A model in a blue embroidered outfit and shawl", pos: "50% 25%" },
-  agencies: { name: "agency", alt: "Three colleagues reviewing a printout beside their laptops", pos: "50% 25%" },
+  shops: { name: "shop", alt: "A shop owner smiling as she hands a customer a paper bag", pos: "50% 40%" },
+  salons: { name: "salon", alt: "A hairdresser styling a client's hair in a salon", pos: "50% 40%" },
+  clinics: { name: "clinic", alt: "A doctor in a white coat talking with a patient at a table", pos: "50% 25%" },
+  restaurants: { name: "restaurant", alt: "A chef placing a plate of food on the kitchen counter", pos: "50% 45%" },
+  "clothing-brands": { name: "clothing", alt: "A designer adjusting an orange garment on a stand in her studio", pos: "50% 35%" },
+  agencies: { name: "agency", alt: "Three colleagues talking at a table with two laptops", pos: "50% 40%" },
+};
+
+const clipFor: Record<string, { name: string; w: number; h: number; alt: string; narrow?: boolean }> = {
+  shops: { name: "shop", w: 1280, h: 720, alt: "A shop owner smiling as she hands a customer a paper bag" },
+  "clothing-brands": { name: "walk", w: 720, h: 1280, alt: "A woman in an orange linen dress walking along a sunlit wall", narrow: true },
 };
 
 export function ldFor(p: SitePage) {
@@ -38,13 +43,31 @@ export function ldFor(p: SitePage) {
 }
 
 function StudioPictures() {
+  const img = (n: string, alt: string) => (
+    <picture>
+      <source type="image/avif" srcSet={`/photos/${n}-320.avif 320w, /photos/${n}-640.avif 640w`} sizes="(min-width: 1024px) 18vw, 40vw" />
+      <source type="image/webp" srcSet={`/photos/${n}-320.webp 320w, /photos/${n}-640.webp 640w`} sizes="(min-width: 1024px) 18vw, 40vw" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={`/photos/${n}-640.webp`} alt={alt} width={640} height={640} loading="eager" decoding="async" className="aspect-square w-full rounded-xl object-cover" />
+    </picture>
+  );
   return (
-    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-      <DishPoster className="aspect-square w-full rounded-xl" />
-      <SalonCard className="aspect-square w-full rounded-xl" />
-      <VideoFrame className="aspect-square w-full rounded-xl" />
-      <VoiceWave className="aspect-square w-full rounded-xl" />
-      <ConsentStep className="aspect-square w-full rounded-xl" />
+    <div className="grid grid-cols-2 gap-2">
+      <Clip name="walk" width={720} height={1280} alt="A woman in an orange linen dress walking along a sunlit wall" className="row-span-2 h-full rounded-xl" />
+      {img("restaurant", "A chef placing a plate of food on the kitchen counter")}
+      {img("salon-card", "An offer card for a hair salon: Bring a friend, you both get a treatment")}
+    </div>
+  );
+}
+
+function DayCard({ kind }: { kind: (typeof kindData)[number] }) {
+  return (
+    <div className="card p-4">
+      <p className="text-sm font-semibold uppercase tracking-wide text-faint">A day, with made-up messages</p>
+      <p className="mt-2 w-fit max-w-[90%] rounded-2xl rounded-bl-md bg-raised px-3.5 py-2.5 text-base">{kind.day.ask}</p>
+      <p className="ml-auto mt-2 w-fit max-w-[90%] rounded-2xl rounded-br-md bg-accent px-3.5 py-2.5 text-base text-on-accent">{kind.day.reply}</p>
+      <p className="mt-3 rounded-xl bg-[var(--ember-tint)] px-3.5 py-2.5 font-display text-[1.1rem] font-bold">{kind.day.book}</p>
+      <p className="mt-2 rounded-xl bg-raised px-3.5 py-2.5 text-base">{kind.day.offer}</p>
     </div>
   );
 }
@@ -52,36 +75,37 @@ function StudioPictures() {
 function Picture({ p }: { p: SitePage }) {
   const kind = p.group === "for" ? kindData.find((k) => k.slug === p.slug) : undefined;
   const photo = photoFor[p.slug];
-  if (p.slug === "ai-studio") return <div className="pl-backdrop p-4 sm:p-6"><div className="pl-window p-3"><StudioPictures /><p className="mt-2 text-sm text-faint">Drawn examples, not results from the studio.</p></div></div>;
-  if (p.view) return <div className="pl-backdrop p-4 sm:p-6"><div className="pl-window overflow-hidden p-3 text-[0.8rem]" aria-hidden="true"><Panel view={p.view} /></div><p className="sr-only">A picture of the {p.name} screen, with made-up names.</p></div>;
+  if (p.slug === "ai-studio") return <div className="pl-backdrop p-4 sm:p-6"><div className="pl-window p-3"><StudioPictures /><p className="mt-2 text-sm text-fg/70">Examples made with AI.</p></div></div>;
+  if (p.view) return <div className="pl-backdrop p-4 sm:p-6"><div className="pl-window overflow-hidden p-3 sm:p-5" aria-hidden="true"><Panel view={p.view} /></div><p className="sr-only">A picture of the {p.name} screen, with made-up names.</p></div>;
   if (p.slug === "follow-ups-and-offers") return <div className="pl-backdrop p-4 sm:p-6"><div className="pl-window p-3"><FollowUpsArt /></div></div>;
   if (p.slug === "reviews") return <div className="pl-backdrop p-4 sm:p-6"><div className="pl-window p-3"><ReviewsArt /><p className="mt-2 text-sm text-faint">Drawn example with made-up names.</p></div></div>;
   if (p.sample) return (
-    <div className="pl-backdrop p-4 sm:p-6">
-      <div className="pl-window p-4">
-        <p className="font-display text-[1.15rem] font-bold">{p.sample.title}</p>
-        <ul className="mt-3 space-y-2">{p.sample.lines.map((l) => (<li key={l} className="rounded-lg border border-line-mid bg-white px-3 py-2.5 text-base">{l}</li>))}</ul>
-        <p className="mt-3 text-sm text-faint">{p.sample.note}</p>
+    <div className="pl-backdrop p-4 sm:p-8">
+      <div className="pl-window p-5 sm:p-7">
+        <p className="font-display text-[1.4rem] font-bold sm:text-[1.55rem]">{p.sample.title}</p>
+        <ul className="mt-4 space-y-3">{p.sample.lines.map((l) => (<li key={l} className="rounded-xl border border-line-mid bg-white px-4 py-3.5 text-[1.05rem] sm:py-4 sm:text-[1.15rem]">{l}</li>))}</ul>
+        <p className="mt-4 text-[0.95rem] text-faint">{p.sample.note}</p>
       </div>
+    </div>
+  );
+  const clip = clipFor[p.slug];
+  if (kind && photo && clip) return (
+    <div className="grid gap-3">
+      <Clip name={clip.name} width={clip.w} height={clip.h} alt={clip.alt} className={clip.narrow ? "mx-auto w-full max-w-[17rem] rounded-3xl" : "rounded-3xl"} />
+      <DayCard kind={kind} />
     </div>
   );
   if (kind && photo) return (
     <div className="grid gap-3">
-      <figure className="relative aspect-[16/10] overflow-hidden rounded-3xl bg-raised">
+      <figure className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-raised">
         <picture>
-          <source type="image/avif" srcSet={`/photos/${photo.name}-400.avif 400w, /photos/${photo.name}-640.avif 640w`} sizes="(min-width: 1024px) 45vw, 92vw" />
-          <source type="image/webp" srcSet={`/photos/${photo.name}-400.webp 400w, /photos/${photo.name}-640.webp 640w`} sizes="(min-width: 1024px) 45vw, 92vw" />
+          <source type="image/avif" srcSet={`/photos/${photo.name}-640.avif 640w, /photos/${photo.name}-1000.avif 1000w`} sizes="(min-width: 1024px) 45vw, 92vw" />
+          <source type="image/webp" srcSet={`/photos/${photo.name}-640.webp 640w, /photos/${photo.name}-1000.webp 1000w`} sizes="(min-width: 1024px) 45vw, 92vw" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`/photos/${photo.name}-640.webp`} alt={photo.alt} width={640} height={800} loading="eager" decoding="async" className="h-full w-full object-cover" style={{ objectPosition: photo.pos }} />
+          <img src={`/photos/${photo.name}-640.webp`} alt={photo.alt} width={640} height={480} loading="eager" decoding="async" className="h-full w-full object-cover" style={{ objectPosition: photo.pos }} />
         </picture>
       </figure>
-      <div className="card p-4">
-        <p className="text-sm font-semibold uppercase tracking-wide text-faint">A day, with made-up messages</p>
-        <p className="mt-2 w-fit max-w-[90%] rounded-2xl rounded-bl-md bg-raised px-3.5 py-2.5 text-base">{kind.day.ask}</p>
-        <p className="ml-auto mt-2 w-fit max-w-[90%] rounded-2xl rounded-br-md bg-accent px-3.5 py-2.5 text-base text-on-accent">{kind.day.reply}</p>
-        <p className="mt-3 rounded-xl bg-[var(--ember-tint)] px-3.5 py-2.5 font-display text-[1.1rem] font-bold">{kind.day.book}</p>
-        <p className="mt-2 rounded-xl bg-raised px-3.5 py-2.5 text-base">{kind.day.offer}</p>
-      </div>
+      <DayCard kind={kind} />
     </div>
   );
   return null;

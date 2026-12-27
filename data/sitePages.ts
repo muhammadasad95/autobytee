@@ -56,7 +56,7 @@ export const featurePages: SitePage[] = [
       { t: "You answer", d: "Choose how to reply, write your answer or start from a quick reply, and press Send. Give a conversation to a teammate with Assign to." },
     ],
     good: [
-      { t: "Quick replies", d: "Ready answers you edit once and use again. Write {{name}} and it becomes the person's first name.", icon: "mail" },
+      { t: "Quick replies", d: "Ready answers you write once and use again. They can greet each person by first name.", icon: "mail" },
       { t: "Every enquiry is a card", d: "A new enquiry also becomes a card on your deals board, so you can follow it until it is won or lost.", icon: "deals" },
       { t: "Share the work", d: "Give a conversation to a teammate with Assign to. They find it under Mine.", icon: "inbox" },
       { t: "No surprise charges", d: "When a limit is reached, sending pauses and you see a plain message.", icon: "whatsapp" },
@@ -110,7 +110,7 @@ export const featurePages: SitePage[] = [
     },
     steps: [
       { t: "Connect your website", d: "You paste one line into your own website, or use the website Autobytee gives you." },
-      { t: "Read the check-up", d: "The page lists what is fine and what is missing, in words a shop owner understands." },
+      { t: "Read the check-up", d: "The page lists what is fine and what is missing, in plain words." },
       { t: "Fix the next thing", d: "Each line says what to change. Fix them one at a time." },
     ],
     good: [

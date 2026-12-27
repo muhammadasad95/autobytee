@@ -6,7 +6,8 @@ import { Reveal } from "../Reveal";
 import { Container } from "../ui";
 import { ProductIcon } from "./icons";
 import { InboxScene, PlayWhenVisible, WebsiteScene, loop } from "./Scenes";
-import { ConsentStep, DishPoster, SalonCard, VideoFrame, VoiceWave } from "./StudioArt";
+import { ConsentStep, SalonCard, VoiceWave } from "./StudioArt";
+import { Clip } from "./Clip";
 
 type Icon = Parameters<typeof ProductIcon>[0]["name"];
 
@@ -146,12 +147,12 @@ export function FindAnswerKeep() {
 /* ---------- Your kind of business: a photo for each ---------- */
 
 const kinds = [
-  { name: "Shop", page: "shops", photo: "shop", alt: "A boutique owner holding a tablet beside clothing rails", pos: "50% 30%", ask: "Do you have this in blue?", reply: "Yes, one left. Want me to hold it for you?", book: "Pick-up · Saturday 11:00", offer: "New stock is in this week. Show this message for a small gift." },
-  { name: "Salon", page: "salons", photo: "salon", alt: "A hair stylist cutting a client's hair", pos: "50% 35%", ask: "Can I come after work on Friday?", reply: "Yes, Friday 6:00 pm is free. Shall I book it?", book: "Haircut · Friday 6:00 pm", offer: "Bring a friend this month and you both get a free hair treatment." },
-  { name: "Clinic", page: "clinics", photo: "clinic", alt: "A doctor listening to a patient at her desk", pos: "50% 30%", ask: "Do you see children?", reply: "Yes. Pick a time that suits you.", book: "Check-up · Tuesday 10:00", offer: "A reminder: it is time for your yearly check-up. Book a time here." },
-  { name: "Restaurant", page: "restaurants", photo: "restaurant", alt: "A chef cooking vegetables in a pan in a restaurant kitchen", pos: "50% 30%", ask: "Is there a table for six tonight?", reply: "Yes, at 8:00 pm. Shall I hold it?", book: "Table for 6 · 8:00 pm", offer: "Try our new lunch plate this week." },
-  { name: "Clothing brand", page: "clothing-brands", photo: "clothing", alt: "A model in a blue embroidered outfit and shawl", pos: "50% 25%", ask: "Is the green kurta back in stock?", reply: "Yes, in sizes M and L. Want the link?", book: "Fitting · Saturday 4:00 pm", offer: "The new collection is here. Be the first to see it." },
-  { name: "Agency", page: "agencies", photo: "agency", alt: "Three colleagues reviewing a printout beside their laptops", pos: "50% 25%", ask: "Can you take on a new client in March?", reply: "Yes. Let us set up a short call.", book: "Intro call · Monday 2:00 pm", offer: "A free website check for new enquiries this month." },
+  { name: "Shop", page: "shops", photo: "shop", alt: "A shop owner smiling as she hands a customer a paper bag", pos: "50% 40%", ask: "Do you have this in blue?", reply: "Yes, one left. Want me to hold it for you?", book: "Pick-up · Saturday 11:00", offer: "New stock is in this week. Show this message for a small gift." },
+  { name: "Salon", page: "salons", photo: "salon", alt: "A hairdresser styling a client's hair in a salon", pos: "50% 40%", ask: "Can I come after work on Friday?", reply: "Yes, Friday 6:00 pm is free. Shall I book it?", book: "Haircut · Friday 6:00 pm", offer: "Bring a friend this month and you both get a free hair treatment." },
+  { name: "Clinic", page: "clinics", photo: "clinic", alt: "A doctor in a white coat talking with a patient at a table", pos: "50% 25%", ask: "Do you see children?", reply: "Yes. Pick a time that suits you.", book: "Check-up · Tuesday 10:00", offer: "A reminder: it is time for your yearly check-up. Book a time here." },
+  { name: "Restaurant", page: "restaurants", photo: "restaurant", alt: "A chef placing a plate of food on the kitchen counter", pos: "50% 45%", ask: "Is there a table for six tonight?", reply: "Yes, at 8:00 pm. Shall I hold it?", book: "Table for 6 · 8:00 pm", offer: "Try our new lunch plate this week." },
+  { name: "Clothing brand", page: "clothing-brands", photo: "clothing", alt: "A designer adjusting an orange garment on a stand in her studio", pos: "50% 35%", ask: "Is the green kurta back in stock?", reply: "Yes, in sizes M and L. Want the link?", book: "Fitting · Saturday 4:00 pm", offer: "The new collection is here. Be the first to see it." },
+  { name: "Agency", page: "agencies", photo: "agency", alt: "Three colleagues talking at a table with two laptops", pos: "50% 40%", ask: "Can you take on a new client in March?", reply: "Yes. Let us set up a short call.", book: "Intro call · Monday 2:00 pm", offer: "A free website check for new enquiries this month." },
 ] as const;
 
 export function KindSwitcher() {
@@ -182,7 +183,7 @@ export function KindSwitcher() {
           ))}
         </div>
         <div id="kind-panel" role="tabpanel" aria-labelledby={`kind-${i}`} className="mx-auto mt-6 grid max-w-5xl gap-4 md:grid-cols-[0.85fr_1.15fr] md:gap-6">
-          <figure className="relative aspect-[16/9] overflow-hidden rounded-3xl bg-raised md:aspect-auto md:min-h-[26rem]">
+          <figure className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-raised md:aspect-auto md:min-h-[26rem]">
             {kinds.map((x, n) => (
               <picture key={x.name} className={`absolute inset-0 transition-opacity duration-300 ${n === i ? "opacity-100" : "opacity-0"}`} aria-hidden={n !== i}>
                 <source type="image/avif" srcSet={`/photos/${x.photo}-400.avif 400w, /photos/${x.photo}-640.avif 640w`} sizes="(min-width: 768px) 40vw, 92vw" />
@@ -218,8 +219,8 @@ export function KindSwitcher() {
 
 /* ---------- AI studio: drawn pictures and one moving picture ---------- */
 
-function Tag() {
-  return <span className="rounded-full bg-fg/5 px-2 py-0.5 text-[0.7rem] font-semibold text-fg/70">Drawn example</span>;
+function Tag({ ai = false, one = false }: { ai?: boolean; one?: boolean }) {
+  return <span className="rounded-full bg-fg/5 px-2 py-0.5 text-[0.75rem] font-semibold text-fg/70">{ai ? (one ? "Example made with AI" : "Examples made with AI") : "Drawn example"}</span>;
 }
 
 function StudioFlow() {
@@ -271,16 +272,25 @@ export function AiStudioSection() {
             <li className="col-span-2 rounded-2xl border border-white/60 bg-white/75 p-3 sm:p-4">
               <p className="font-display text-[1.25rem] font-bold">Picture</p>
               <div className="mt-2 grid grid-cols-2 gap-2">
-                <DishPoster className="aspect-square w-full rounded-xl" />
-                <SalonCard className="aspect-square w-full rounded-xl" />
+                {[["restaurant", "A chef placing a plate of food on the kitchen counter"], ["salon-card", "An offer card for a hair salon: Bring a friend, you both get a treatment"]].map(([n, a]) => (
+                  <picture key={n}>
+                    <source type="image/avif" srcSet={`/photos/${n}-320.avif 320w, /photos/${n}-640.avif 640w`} sizes="(min-width: 1024px) 20vw, 44vw" />
+                    <source type="image/webp" srcSet={`/photos/${n}-320.webp 320w, /photos/${n}-640.webp 640w`} sizes="(min-width: 1024px) 20vw, 44vw" />
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={`/photos/${n}-640.webp`} alt={a} width={640} height={640} loading="lazy" decoding="async" className="aspect-square w-full rounded-xl object-cover" />
+                  </picture>
+                ))}
               </div>
-              <p className="mt-2 flex items-start justify-between gap-2 text-base text-soft">For posts and ads, with your logo and colours. <Tag /></p>
+              <p className="mt-2 text-base text-soft">For posts and ads, with your logo and colours.</p>
+              <p className="mt-2"><Tag ai /></p>
             </li>
-            <li className="rounded-2xl border border-white/60 bg-white/75 p-3 sm:p-4">
-              <p className="font-display text-[1.15rem] font-bold">Short video</p>
-              <VideoFrame className="mt-2 aspect-square w-full rounded-xl" />
-              <p className="mt-2 text-[0.95rem] leading-snug text-soft">6 seconds, for Reels and Stories.</p>
-              <p className="mt-2"><Tag /></p>
+            <li className="col-span-2 grid grid-cols-[6.5rem_1fr] items-center gap-3 rounded-2xl border border-white/60 bg-white/75 p-3 sm:grid-cols-[8rem_1fr] sm:p-4">
+              <Clip name="walk" width={720} height={1280} alt="A woman in an orange linen dress walking along a sunlit wall" className="w-full rounded-xl" />
+              <div>
+                <p className="font-display text-[1.15rem] font-bold">Short video</p>
+                <p className="mt-1 text-base leading-snug text-soft">6 seconds, for Reels and Stories.</p>
+                <p className="mt-2"><Tag ai one /></p>
+              </div>
             </li>
             <li className="rounded-2xl border border-white/60 bg-white/75 p-3 sm:p-4">
               <p className="font-display text-[1.15rem] font-bold">Voice-over</p>
