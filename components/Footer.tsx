@@ -25,8 +25,8 @@ export function Footer() {
   return (
     <footer className="border-t border-line bg-ground pb-10 pt-14 md:pt-16">
       <Container>
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
-          <div>
+        <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-[0.8fr_1.5fr_1fr_0.9fr_1.3fr] lg:gap-6 xl:grid-cols-[1.25fr_0.8fr_1.3fr_1fr_0.9fr_1.3fr] xl:gap-8">
+          <div className="sm:col-span-2 md:col-span-3 lg:col-span-5 xl:col-span-1">
             <Link href="/" prefetch={false} aria-label={`${site.name} home`} className="inline-block rounded-lg">
               <Wordmark />
             </Link>
@@ -61,7 +61,7 @@ export function Footer() {
             <ul className={`mt-5 ${column}`}>
               {featurePages.map((f) => (
                 <li key={f.slug}>
-                  <Link href={pagePath(f)} className={link}>
+                  <Link href={pagePath(f)} className={`${link} xl:whitespace-nowrap`}>
                     {f.name}
                   </Link>
                 </li>
@@ -74,7 +74,7 @@ export function Footer() {
             <ul className={`mt-5 ${column}`}>
               {businessPages.map((f) => (
                 <li key={f.slug}>
-                  <Link href={pagePath(f)} className={link}>
+                  <Link href={pagePath(f)} className={`${link} xl:whitespace-nowrap`}>
                     {f.name}
                   </Link>
                 </li>
@@ -112,7 +112,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <a href={`mailto:${site.email}`} className={link}>
+                <a href={`mailto:${site.email}`} className={`whitespace-nowrap ${link}`}>
                   {site.email}
                 </a>
               </li>
