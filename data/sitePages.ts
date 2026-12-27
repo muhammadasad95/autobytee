@@ -10,6 +10,7 @@ import type { ViewId } from "@/components/product/AppWindow";
 
 export type Faq = { q: string; a: string };
 export type Step = { t: string; d: string };
+export type Good = { t: string; d: string; icon: "globe" | "posts" | "ads" | "mail" | "inbox" | "whatsapp" | "calendar" | "deals" | "wand" };
 
 export type SitePage = {
   group: "features" | "for";
@@ -28,7 +29,7 @@ export type SitePage = {
   /** Optional plain line when the part is not open yet. */
   notOpen?: boolean;
   steps: Step[];
-  good: string[];
+  good: Good[];
   /** Picture: a real screen of the app, or a drawn sample card. */
   view?: ViewId;
   sample?: { title: string; lines: string[]; note: string };
@@ -55,10 +56,10 @@ export const featurePages: SitePage[] = [
       { t: "You answer", d: "Choose how to reply, write your answer or start from a quick reply, and press Send. Give a conversation to a teammate with Assign to." },
     ],
     good: [
-      "Quick replies are ready answers you edit once and use again. Write {{name}} in one and it becomes the person's first name.",
-      "Every new enquiry also becomes a card on your deals board, so you can follow it until it is won or lost.",
-      "More message sources, such as WhatsApp on your own number, join the same list when you connect them.",
-      "You are never charged extra when a limit is reached. Sending pauses and you see a plain message.",
+      { t: "Quick replies", d: "Ready answers you edit once and use again. Write {{name}} and it becomes the person's first name.", icon: "mail" },
+      { t: "Every enquiry is a card", d: "A new enquiry also becomes a card on your deals board, so you can follow it until it is won or lost.", icon: "deals" },
+      { t: "Share the work", d: "Give a conversation to a teammate with Assign to. They find it under Mine.", icon: "inbox" },
+      { t: "No surprise charges", d: "When a limit is reached, sending pauses and you see a plain message.", icon: "whatsapp" },
     ],
     faqs: [
       { q: "What messages come into the inbox?", a: "People who fill in a form on your website, people who use the chat button, and people who reply to an email you sent from Autobytee. WhatsApp joins when you connect your own number." },
@@ -82,10 +83,10 @@ export const featurePages: SitePage[] = [
       { t: "See your day", d: "Every booking appears in a Day or Week calendar. Mark it done, mark a no-show, move it or cancel it." },
     ],
     good: [
-      "Customers get a confirmation page with Add to calendar and a link to change or cancel.",
-      "You set a break between bookings, how far ahead people can book and the shortest notice.",
-      "Block time keeps a break, a holiday or a day off free. Nobody can book during it, and nobody can book on top of another booking.",
-      "A booking made online also appears in your inbox and in that person's card in Contacts.",
+      { t: "Confirmation page", d: "Customers get Add to calendar and a link to change or cancel.", icon: "calendar" },
+      { t: "Your rules", d: "Set a break between bookings, how far ahead people can book and the shortest notice.", icon: "calendar" },
+      { t: "Time off", d: "Block time keeps a break, a holiday or a day off free. Nobody can double-book.", icon: "calendar" },
+      { t: "Also in your inbox", d: "A booking made online appears in your inbox and in that person's card.", icon: "inbox" },
     ],
     faqs: [
       { q: "Do customers need an account?", a: "No. They choose a service, a day and a time, type a name and a phone number or an email, and they are booked." },
@@ -113,10 +114,10 @@ export const featurePages: SitePage[] = [
       { t: "Fix the next thing", d: "Each line says what to change. Fix them one at a time." },
     ],
     good: [
-      "With the line on your website, Autobytee also counts visits that came from search and from AI assistants.",
-      "A business with an online store from Autobytee gets more: a score from 0 to 100 with a to-do list, an automatic sitemap, product data for Google, a guide file for AI assistants and a switch to let AI assistants read the site or not.",
-      "The Google Search connection, which shows clicks, views and popular searches, is not open yet.",
-      "SEO means helping Google find your pages. GEO means making your site easy for AI assistants to read.",
+      { t: "Plain words", d: "Each line says what is missing and what to change, not a score you cannot read.", icon: "globe" },
+      { t: "More for an online store", d: "A score from 0 to 100, a to-do list, an automatic sitemap, product data for Google and a guide file for AI assistants, with a switch to turn AI reading off.", icon: "globe" },
+      { t: "Counts visits", d: "With the one line on your website, Autobytee also counts visits that came from search and from AI assistants.", icon: "deals" },
+      { t: "SEO and GEO", d: "SEO means helping Google find your pages. GEO means making your site easy for AI assistants to read.", icon: "wand" },
     ],
     faqs: [
       { q: "Will this put my website first on Google?", a: "No. Nobody can promise first place or a number of visitors. The check-up shows what is missing so your site is easy for Google and AI assistants to understand." },
@@ -139,11 +140,10 @@ export const featurePages: SitePage[] = [
       { t: "Check and send", d: "Send yourself a test first. You see how many people it will go to and how many emails you can still send today." },
     ],
     good: [
-      "Four ready follow-ups: thank new enquiries, remind you about enquiries nobody answered, check in again, and ask for a review.",
-      "One message per person per day, and quiet hours you set, so nobody is bothered at night.",
-      "One switch, Pause all, stops every follow-up at once.",
-      "Form and offer pages give you a link or a QR code for an enquiry, a quote request or an offer, and people who send them appear in your inbox.",
-      "WhatsApp offers, for people who agreed to them, use your own WhatsApp number and a message WhatsApp has approved. Meta charges its own fees.",
+      { t: "Four ready follow-ups", d: "Thank new enquiries, remind you about waiting enquiries, check in again, ask for a review.", icon: "mail" },
+      { t: "Kind to people", d: "One message per person per day, and quiet hours you set. One switch, Pause all, stops everything.", icon: "inbox" },
+      { t: "Forms and offer pages", d: "One link or a QR code for an enquiry, a quote request or an offer. People who send them appear in your inbox.", icon: "deals" },
+      { t: "WhatsApp offers", d: "For people who agreed, from your own WhatsApp number. Meta charges its own fees.", icon: "whatsapp" },
     ],
     faqs: [
       { q: "Who can I send offers to?", a: "Only people who agreed: people who ticked the box on your form and people who signed up to your newsletter. Imported contacts are never signed up by the import." },
@@ -166,10 +166,10 @@ export const featurePages: SitePage[] = [
       { t: "Keep your reviews", d: "Add the reviews you receive exactly as written. Show one on your website only after the customer agreed." },
     ],
     good: [
-      "Everyone gets the same message and the same link. There is no way to ask only the happy customers, and there will not be.",
-      "Nobody is asked more than once in 30 days.",
-      "Your website shows only a first name and the first letter of the last name, the stars, the words and where it came from.",
-      "We never buy, invent, hide or filter reviews.",
+      { t: "The same ask for everyone", d: "There is no way to ask only the happy customers, and there will not be.", icon: "mail" },
+      { t: "Not too often", d: "Nobody is asked more than once in 30 days.", icon: "calendar" },
+      { t: "Privacy on your website", d: "Only a first name and the first letter of the last name, the stars, the words and where it came from.", icon: "globe" },
+      { t: "Honest by design", d: "We never buy, invent, hide or filter reviews.", icon: "deals" },
     ],
     faqs: [
       { q: "Can I ask only my happy customers?", a: "No. Asking only the happy ones is not fair to your customers or to the people who read the reviews. Everyone gets the same message." },
@@ -193,12 +193,13 @@ export const featurePages: SitePage[] = [
       { t: "Post it", d: "Copy the caption, download the pictures, post on Facebook or Instagram, and mark it as posted." },
     ],
     good: [
-      "Posting for you, straight from Autobytee to your pages, is not open yet. " + NOT_OPEN,
-      "Drafts let you finish later.",
-      "Caption ideas for posts are not open yet.",
+      { t: "Drafts", d: "Save a draft and finish later.", icon: "posts" },
+      { t: "Pictures ready", d: "Download the pictures with one press and post them yourself.", icon: "posts" },
+      { t: "Your time zone", d: "The reminder follows your business time zone, not your phone's.", icon: "calendar" },
+      { t: "Not open yet", d: "Posting for you, straight to your pages, and caption ideas are not open yet.", icon: "wand" },
     ],
     faqs: [
-      { q: "Does Autobytee post for me?", a: "Not yet. It plans your posts and reminds you with everything ready to copy. " + NOT_OPEN },
+      { q: "Does Autobytee post for me?", a: "Not yet. It plans your posts and reminds you with everything ready to copy. " },
       { q: "Can I plan posts for WhatsApp status too?", a: "You can tick WhatsApp status as a label so you remember where it goes. Nothing is sent." },
       { q: "Which time zone is used?", a: "Your business time zone, even if your phone shows another." },
     ],
@@ -220,9 +221,10 @@ export const featurePages: SitePage[] = [
       { t: "Make it, then start it", d: "The ad is made paused. Only the business owner can start it, with a two-step code and by typing the most it can cost." },
     ],
     good: [
-      NOT_OPEN,
-      "Meta charges for ads directly to your own account with Meta. Autobytee adds nothing and takes no share of your ad money.",
-      "Headline, text and picture are already written for you, and you can change any of it.",
+      { t: "You set the limit", d: "A plain line shows the most it can ever cost before anything runs.", icon: "ads" },
+      { t: "Paid to Meta", d: "Meta charges for ads to your own account with Meta. Autobytee adds nothing and takes no share.", icon: "whatsapp" },
+      { t: "Words ready", d: "Headline, text and picture are already written, and you can change any of it.", icon: "posts" },
+      { t: "Stop any time", d: "Pause or finish a campaign with one press.", icon: "ads" },
     ],
     faqs: [
       { q: "Will the ads get me sales?", a: "We cannot promise that, and nobody honest can. What we promise is control: you set the amount, you see the most it can cost, and nothing is shown until you press go." },
@@ -246,11 +248,10 @@ export const featurePages: SitePage[] = [
       { t: "Use it", d: "Post it or use it in an ad from the same app." },
     ],
     good: [
-      NOT_OPEN,
-      "Every plan includes monthly credits: 100, 400 or 1,500. For example 100 credits is up to 50 pictures or 2 short videos. A pack of 500 extra credits is $15.",
-      "Videos and voices are marked Made with AI. We never make pictures, videos or voices of real people without their permission.",
-      "My voice, a voice that sounds like you, uses only your own voice after you record your consent. It opens later than the rest.",
-      "The pictures on this site are drawn examples, not results from the studio.",
+      { t: "Credits in every plan", d: "Monthly credits: 100, 400 or 1,500. For example 100 credits is up to 50 pictures or 2 short videos.", icon: "wand" },
+      { t: "More when you need it", d: "A pack of 500 extra credits is $15 and lasts 12 months.", icon: "wand" },
+      { t: "Made with AI", d: "Videos and voices are marked. We never make pictures, videos or voices of real people without their permission.", icon: "inbox" },
+      { t: "My voice", d: "A voice that sounds like you, only after you record your consent. It opens later than the rest.", icon: "whatsapp" },
     ],
     faqs: [
       { q: "What is a credit?", a: "A credit is what the studio spends when it makes something. You see the cost before you press Make it." },
@@ -278,9 +279,10 @@ export const featurePages: SitePage[] = [
       { t: "You say yes once", d: "We fix what Google lets us change. Review replies are written for you and sent only after you say yes." },
     ],
     good: [
-      NOT_OPEN,
-      "Google asks the owner to do some things personally, such as proving the business is theirs. We show the exact steps and links.",
-      "We never buy, invent, hide or filter reviews, and we do not promise a higher place on Google Maps.",
+      { t: "You stay the owner", d: "Google asks the owner to do some things personally, such as proving the business is theirs. We show the exact steps and links.", icon: "globe" },
+      { t: "Replies written for you", d: "Nothing is sent until you say yes.", icon: "mail" },
+      { t: "Honest", d: "We never buy, invent, hide or filter reviews, and we do not promise a higher place on Google Maps.", icon: "deals" },
+      { t: "Not open yet", d: "The Google profile check is not open yet.", icon: "wand" },
     ],
     faqs: [
       { q: "Will this make me rank higher on Google Maps?", a: "We cannot promise a higher place. We show what is missing so your profile is complete." },
@@ -299,7 +301,7 @@ const kinds: Kind[] = [
   {
     slug: "shops", name: "Shops", plural: "a shop",
     h1: "Answer customers and keep them coming back to your shop",
-    question: "What is the easiest way to answer customers and promote a small shop?",
+    question: "What is the easiest way to answer customers and promote a shop?",
     answer: "Autobytee gives your shop one inbox for the questions customers ask, an email you can send when new stock arrives, and a simple page for enquiries. An online store with products, orders and order emails is one optional part, on an autobytee.com address.",
     day: { ask: "Do you have this in blue?", reply: "Yes, one left. Want me to hold it for you?", book: "Pick-up · Saturday 11:00", offer: "New stock is in this week. Show this message for a small gift." },
     uses: [
