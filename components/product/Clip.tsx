@@ -15,10 +15,12 @@ export function Clip({ name, width, height, alt, className = "", position = "50%
   const [calm, setCalm] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [held, setHeld] = useState(false); // the visitor pressed pause
+  const [big, setBig] = useState(false); // screens 768 px and wider get the sharper file
 
   useEffect(() => {
     const m = window.matchMedia("(prefers-reduced-motion: reduce)");
     setCalm(m.matches);
+    setBig(window.matchMedia("(min-width: 768px)").matches);
     const on = () => setCalm(m.matches);
     m.addEventListener("change", on);
     return () => m.removeEventListener("change", on);
@@ -57,6 +59,8 @@ export function Clip({ name, width, height, alt, className = "", position = "50%
   return (
     <div ref={box} className={`relative overflow-hidden bg-raised ${className}`} style={{ aspectRatio: `${width} / ${height}` }}>
       <picture>
+        <source media="(min-width: 768px)" type="image/avif" srcSet={`/videos/${name}-poster-hd.avif`} />
+        <source media="(min-width: 768px)" type="image/webp" srcSet={`/videos/${name}-poster-hd.webp`} />
         <source type="image/avif" srcSet={`/videos/${name}-poster.avif`} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={`/videos/${name}-poster.webp`} alt={alt} width={width} height={height} decoding="async" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: position }} />
@@ -67,12 +71,13 @@ export function Clip({ name, width, height, alt, className = "", position = "50%
             ref={vid}
             className="absolute inset-0 h-full w-full object-cover"
             style={{ objectPosition: position }}
-            src={`/videos/${name}.mp4`}
-            poster={`/videos/${name}-poster.webp`}
+            src={`/videos/${name}${big ? "-hd" : ""}.mp4`}
+            poster={`/videos/${name}-poster${big ? "-hd" : ""}.webp`}
             muted
             loop
             playsInline
             autoPlay
+            key={big ? "hd" : "sd"}
             preload="metadata"
             aria-hidden="true"
             onPlay={() => setPlaying(true)}

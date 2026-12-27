@@ -188,7 +188,7 @@ function InboxLarge({ lt }: { lt: number }) {
           <Avatar name="Amna" i={0} size={36} />
           <span>
             <span className="block text-[0.95rem] font-semibold text-fg">Amna K.</span>
-            <span className="block text-[0.72rem] text-faint">Website chat · Lahore</span>
+            <span className="block text-[0.72rem] text-faint">Website chat</span>
           </span>
           <span className="ml-auto flex gap-1.5 text-[0.68rem]">
             <span className="rounded-full border border-line-mid px-2 py-1 text-soft">2 past orders</span>

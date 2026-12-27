@@ -1,16 +1,16 @@
 import { useId } from "react";
 
 /**
- * Product pictures for the drawn scenes. Three different original
- * compositions (a dress, folded linen, a sun hat), so no post repeats a picture.
+ * Product pictures for the drawn scenes. Three AI-made pictures (a woman in a
+ * linen shirt, a green linen dress, a straw hat), so no post repeats a picture.
  *
  * To use real photographs, put the files in /public/photos and list them in
  * `photos` below. Every tile that shows a Pic then shows the photograph.
  */
-export const photos: Record<0 | 1 | 2, { name: string; alt: string }> = {
-  0: { name: "dress", alt: "Summer dresses hanging on a line in the sun" },
-  1: { name: "linen", alt: "A stack of folded linen clothes in warm colours" },
-  2: { name: "hat", alt: "A woven straw sun hat resting on grass" },
+export const photos: Record<0 | 1 | 2, { name: string; alt: string; pos: string }> = {
+  0: { name: "dress", alt: "A woman in a cream linen shirt standing by a sunlit window", pos: "50% 14%" },
+  1: { name: "linen", alt: "A sage green linen dress hanging on a wall", pos: "50% 40%" },
+  2: { name: "hat", alt: "A straw hat resting on a folded linen shirt on a wooden stool", pos: "50% 55%" },
 };
 
 export type PicKind = 0 | 1 | 2;
@@ -26,7 +26,7 @@ export function Pic({ kind, className = "", drawn = false, priority = false, siz
         <source type="image/avif" srcSet={`${b}-320.avif 320w, ${b}-640.avif 640w`} sizes={sizes} />
         <source type="image/webp" srcSet={`${b}-320.webp 320w, ${b}-640.webp 640w`} sizes={sizes} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`${b}-640.webp`} alt={photo.alt} width={640} height={640} className={`object-cover ${className}`} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : undefined} decoding="async" />
+        <img src={`${b}-640.webp`} alt={photo.alt} width={640} height={640} className={`object-cover ${className}`} style={{ objectPosition: photo.pos }} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : undefined} decoding="async" />
       </picture>
     );
   }

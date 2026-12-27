@@ -164,7 +164,7 @@ export function AdsScene() {
           <span className="ml-auto text-[0.6rem] text-faint">Ad</span>
         </div>
         <Pic kind={1} className="aspect-[5/4] w-full" />
-        <p className="px-3 py-2 text-[0.72rem] text-soft"><strong className="text-fg">Linen sets, from $24.</strong> Message us to order.</p>
+        <p className="px-3 py-2 text-[0.72rem] text-soft"><strong className="text-fg">Linen dresses, from $24.</strong> Message us to order.</p>
       </div>
     </div>
   );

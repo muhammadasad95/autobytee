@@ -54,7 +54,7 @@ function StudioPictures() {
   return (
     <div className="grid grid-cols-2 gap-2">
       <Clip name="walk" width={720} height={1280} alt="A woman in an orange linen dress walking along a sunlit wall" className="row-span-2 h-full rounded-xl" />
-      {img("restaurant", "A chef placing a plate of food on the kitchen counter")}
+      {img("food", "A steaming lunch bowl with vegetables and egg on an orange cloth")}
       {img("salon-card", "An offer card for a hair salon: Bring a friend, you both get a treatment")}
     </div>
   );

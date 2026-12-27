@@ -106,7 +106,7 @@ function Posts() {
     <div className="grid gap-3 sm:grid-cols-[0.85fr_1.15fr]">
       <div className="grid grid-cols-2 gap-2">
         {[
-          ["/photos/restaurant-320.webp", "A chef placing a plate of food"],
+          ["/photos/food-320.webp", "A lunch bowl on an orange cloth"],
           ["/videos/walk-poster.webp", "A woman in an orange linen dress"],
           ["/photos/salon-card-320.webp", "A salon offer card"],
           ["/photos/shop-320.webp", "A shop owner handing over a paper bag"],

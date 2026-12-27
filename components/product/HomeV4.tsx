@@ -272,7 +272,7 @@ export function AiStudioSection() {
             <li className="col-span-2 rounded-2xl border border-white/60 bg-white/75 p-3 sm:p-4">
               <p className="font-display text-[1.25rem] font-bold">Picture</p>
               <div className="mt-2 grid grid-cols-2 gap-2">
-                {[["restaurant", "A chef placing a plate of food on the kitchen counter"], ["salon-card", "An offer card for a hair salon: Bring a friend, you both get a treatment"]].map(([n, a]) => (
+                {[["food", "A steaming lunch bowl with vegetables and egg on an orange cloth"], ["salon-card", "An offer card for a hair salon: Bring a friend, you both get a treatment"]].map(([n, a]) => (
                   <picture key={n}>
                     <source type="image/avif" srcSet={`/photos/${n}-320.avif 320w, /photos/${n}-640.avif 640w`} sizes="(min-width: 1024px) 20vw, 44vw" />
                     <source type="image/webp" srcSet={`/photos/${n}-320.webp 320w, /photos/${n}-640.webp 640w`} sizes="(min-width: 1024px) 20vw, 44vw" />
