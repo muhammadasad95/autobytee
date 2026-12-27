@@ -339,7 +339,7 @@ export function WhoBehind() {
             </picture>
             <div>
               <h2 className="display text-[1.8rem] md:text-[2.4rem]">Who is behind Autobytee</h2>
-              <p className="mt-1 text-lg font-semibold">Muhammad Asad, Founder<span className="block whitespace-nowrap font-normal text-soft">Karachi, Pakistan</span></p>
+              <p className="mt-1 text-lg font-semibold">Muhammad Asad, Founder</p>
               <p className="mt-3 text-[1.05rem] leading-relaxed text-soft">
                 Muhammad Asad is a software engineer who builds secure software for businesses. Autobytee exists because business owners should not need an expert to run their own tools. Write to contact@autobytee.com.
               </p>
