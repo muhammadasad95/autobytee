@@ -57,7 +57,6 @@ const Layer = ({ sc, children, className = "" }: { sc: { op: number; z: number; 
   </div>
 );
 
-const Soon = () => <span className="rounded-full border border-line-mid bg-fg/5 px-2 py-0.5 text-[0.62rem] font-medium text-soft">Coming soon</span>;
 
 const Bubble = ({ show, me, children }: { show: boolean; me?: boolean; children: ReactNode }) =>
   show ? (
@@ -80,7 +79,6 @@ function PostsLarge({ lt }: { lt: number }) {
       <div className="flex min-w-0 flex-col gap-3">
         <div className="flex items-center gap-2">
           <p className="font-display text-[1.25rem] font-bold tracking-[-0.03em] text-fg">New post</p>
-          <Soon />
         </div>
         <div className="rounded-xl border border-line-mid bg-white p-3">
           <p className="text-[0.65rem] font-semibold uppercase tracking-wide text-faint">What is it about?</p>
@@ -362,8 +360,8 @@ function BookingsPhone({ lt }: { lt: number }) {
   );
 }
 
-const tabs: { id: SceneId; label: string; icon: "posts" | "inbox" | "calendar"; soon?: boolean }[] = [
-  { id: "posts", label: "Posts", icon: "posts", soon: true },
+const tabs: { id: SceneId; label: string; icon: "posts" | "inbox" | "calendar"; }[] = [
+  { id: "posts", label: "Posts", icon: "posts" },
   { id: "inbox", label: "Inbox", icon: "inbox" },
   { id: "bookings", label: "Bookings", icon: "calendar" },
 ];

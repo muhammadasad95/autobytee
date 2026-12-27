@@ -4,8 +4,9 @@
  *
  * Rules for the words here (see README, "Product site"):
  *  - Plain words a shop owner would use. Benefit first. No jargon.
- *  - Only describe what exists. Anything that is not open to strangers yet is
- *    marked "Coming soon" (`status: "soon"`).
+ *  - Only describe what exists. Do not say a part is usable today unless it is
+ *    open on the live app. No "Coming soon" chips: the site says once that it is
+ *    not open yet.
  *  - No promises about sales, rankings or ad results. No made-up numbers,
  *    customers, logos or quotes.
  */
@@ -24,9 +25,8 @@
  */
 
 export type PlanLimits = {
-  /** Businesses one login can run. Owner's decision; the app does not enforce it yet, so it is shown as Coming soon above 1. */
+  /** Businesses one login can run. */
   businesses: number;
-  teamMembers: number;
   contacts: number;
   emailsPerMonth: number;
   /** WhatsApp offers (messages to people who said yes) each month. 0 = not included. */
@@ -62,9 +62,9 @@ export const pricing = {
   trialDays: 7,
   trialNeedsCard: false,
   plans: [
-    { id: "starter", name: "Starter", price: 15, credits: 100, suits: "Just you, getting started.", limits: { businesses: 1, teamMembers: 1, contacts: 500, emailsPerMonth: 1000, whatsappOffersPerMonth: 0, storageGb: 1, ads: false } },
-    { id: "growth", name: "Growth", price: 39, credits: 400, suits: "A growing business with a team.", badge: "Recommended", limits: { businesses: 3, teamMembers: 3, contacts: 5000, emailsPerMonth: 10000, whatsappOffersPerMonth: 500, storageGb: 10, ads: true } },
-    { id: "pro", name: "Pro", price: 99, credits: 1500, suits: "A busy business with a bigger team.", limits: { businesses: 5, teamMembers: 10, contacts: 50000, emailsPerMonth: 50000, whatsappOffersPerMonth: 5000, storageGb: 50, ads: true } },
+    { id: "starter", name: "Starter", price: 15, credits: 100, suits: "One business, getting started.", limits: { businesses: 1, contacts: 500, emailsPerMonth: 1000, whatsappOffersPerMonth: 0, storageGb: 1, ads: false } },
+    { id: "growth", name: "Growth", price: 39, credits: 400, suits: "For up to 3 businesses.", badge: "Recommended", limits: { businesses: 3, contacts: 5000, emailsPerMonth: 10000, whatsappOffersPerMonth: 500, storageGb: 10, ads: true } },
+    { id: "pro", name: "Pro", price: 99, credits: 1500, suits: "For up to 5 businesses.", limits: { businesses: 5, contacts: 50000, emailsPerMonth: 50000, whatsappOffersPerMonth: 5000, storageGb: 50, ads: true } },
   ] satisfies Plan[],
 
   /**
@@ -79,7 +79,7 @@ export const pricing = {
    */
   foundingMember: { enabled: false, label: "", note: "" },
   /** The free trial has smaller limits (app: platform setting billing:trial). */
-  trialLimits: { teamMembers: 1, contacts: 100, emailsPerMonth: 100, aiCredits: 20, whatsappOffers: 0 },
+  trialLimits: { contacts: 100, emailsPerMonth: 100, aiCredits: 20, whatsappOffers: 0 },
   /** One pack of extra credits (app: platform setting billing:topups). Bought credits last 12 months. */
   creditPack: { credits: 500, price: 15, validMonths: 12 },
   /** Credits one thing costs (app: src/lib/ai/config.ts, default prices). */
@@ -103,7 +103,7 @@ export const product = {
   promiseTail: "No expert needed.",
   /** The one paragraph every page, llms.txt and the structured data repeat. */
   whatIs:
-    "Autobytee is an online app that helps any business find, answer and keep its customers. You connect the website you already have, press “Set it up for me”, and use only the parts you want: one inbox, bookings, emails and offers, follow-ups, reviews and a simple results page, with posts, ads, WhatsApp and an AI studio coming soon. It is made for people who are not technical, so nobody needs an expert to run it. Plans start at $15 a month, with a 7-day free trial and no card needed.",
+    "Autobytee is an online app that helps any business find, answer and keep its customers. You connect the website you already have, press “Set it up for me”, and use only the parts you want: one inbox, bookings, emails and offers, follow-ups, reviews and a simple results page, and more parts, such as posts, ads, WhatsApp and an AI studio, are being added. It is made for people who are not technical, so nobody needs an expert to run it. Plans start at $15 a month, with a 7-day free trial and no card needed. Autobytee is not open yet: join the waitlist.",
   /** Search and share text. */
   title: "Autobytee | One online app to find, answer and keep your customers",
   description:
@@ -241,7 +241,7 @@ export const productFaqs = [
   },
   {
     q: "Is everything open today?",
-    a: "No, and we say so on every page. Your website connection, inbox, chat button, bookings, emails, follow-ups, review requests, deals and weekly results are open to the businesses we invite. Posting for you, WhatsApp, ads, the Google profile and the AI studio are marked “Coming soon”. Join the waitlist and we will email you when your place opens.",
+    a: "Autobytee is not open yet. Join the waitlist and we will tell you when it opens and which parts are ready on day one.",
   },
   {
     q: "Do I need a website?",
@@ -265,15 +265,15 @@ export const productFaqs = [
   },
   {
     q: "Can my staff use it?",
-    a: "Yes. You invite people by email and choose what each one may see and do. How many people you can invite depends on your plan.",
+    a: "Yes. You invite people by email and choose what each one may see and do.",
   },
   {
     q: "Will it post on Facebook and Instagram for me?",
-    a: "Planning posts and getting caption ideas works today. Posting for you needs Meta, the company behind Facebook and Instagram, to review our app for it. It is marked “Coming soon” until then.",
+    a: "Some parts open after the first day. We will tell the waitlist which are ready.",
   },
   {
     q: "Do I need a WhatsApp Business number?",
-    a: "Yes, WhatsApp requires it. You use your own number, so your customers keep talking to the number they already know. WhatsApp is marked “Coming soon” until it opens in the app. Meta charges its own message fees directly to your WhatsApp account, and we add nothing on top.",
+    a: "Yes, WhatsApp requires it. You use your own number, so your customers keep talking to the number they already know. Some parts open after the first day, and we will tell the waitlist which are ready. Meta charges its own message fees directly to your WhatsApp account, and we add nothing on top.",
   },
   {
     q: "Will the ads get me sales?",
@@ -281,11 +281,11 @@ export const productFaqs = [
   },
   {
     q: "What are AI credits?",
-    a: `Credits pay for things the AI makes for you: a picture uses ${pricing.creditCost.picture} (best quality 4), a voice-over ${pricing.creditCost.voiceOver} and a short video ${pricing.creditCost.reel}. Before you press Make it, you see how many credits it will use and how many you have left, and credits come back if something fails. Your plan gives you new credits every month. The AI studio is Coming soon.`,
+    a: `Credits pay for things the AI makes for you: a picture uses ${pricing.creditCost.picture} (best quality 4), a voice-over ${pricing.creditCost.voiceOver} and a short video ${pricing.creditCost.reel}. Before you press Make it, you see how many credits it will use and how many you have left, and credits come back if something fails. Your plan gives you new credits every month. The AI studio is not open yet.`,
   },
   {
     q: "What does the free trial include?",
-    a: `${pricing.trialDays} days free, with no card needed. The limits are smaller while you try: ${pricing.trialLimits.teamMembers} team member, ${pricing.trialLimits.emailsPerMonth} emails, ${pricing.trialLimits.contacts} contacts and ${pricing.trialLimits.aiCredits} AI credits, and no WhatsApp offers. You can prepare an ad but not start it. The trial starts when your place opens, not when you join the waitlist.`,
+    a: `${pricing.trialDays} days free, with no card needed. The limits are smaller while you try: ${pricing.trialLimits.emailsPerMonth} emails, ${pricing.trialLimits.contacts} contacts and ${pricing.trialLimits.aiCredits} AI credits, and no WhatsApp offers. You can prepare an ad but not start it. The trial starts when your place opens, not when you join the waitlist.`,
   },
   {
     q: "Is there an online store?",

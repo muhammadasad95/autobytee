@@ -10,14 +10,14 @@ import { ProductIcon } from "./icons";
 
 export type ViewId = "today" | "inbox" | "posts" | "bookings" | "deals" | "ads" | "studio";
 
-export const viewList: { id: ViewId; label: string; icon: Parameters<typeof ProductIcon>[0]["name"]; soon?: boolean }[] = [
+export const viewList: { id: ViewId; label: string; icon: Parameters<typeof ProductIcon>[0]["name"]}[] = [
   { id: "today", label: "Today", icon: "calendar" },
   { id: "inbox", label: "Inbox", icon: "inbox" },
-  { id: "posts", label: "Posts", icon: "posts", soon: true },
+  { id: "posts", label: "Posts", icon: "posts" },
   { id: "bookings", label: "Bookings", icon: "calendar" },
   { id: "deals", label: "Deals", icon: "deals" },
-  { id: "ads", label: "Ads", icon: "ads", soon: true },
-  { id: "studio", label: "Create", icon: "wand", soon: true },
+  { id: "ads", label: "Ads", icon: "ads" },
+  { id: "studio", label: "Create", icon: "wand" },
 ];
 
 const Pill = ({ children, tone = "plain" }: { children: ReactNode; tone?: "plain" | "ember" | "mint" | "soon" }) => (
@@ -36,7 +36,6 @@ const Pill = ({ children, tone = "plain" }: { children: ReactNode; tone?: "plain
   </span>
 );
 
-const Soon = () => <Pill tone="soon">Coming soon</Pill>;
 
 function Today() {
   const rows = [
@@ -95,7 +94,7 @@ function Inbox() {
         <p className="max-w-[82%] self-end rounded-2xl rounded-br-md border border-accent/30 bg-accent/20 px-3 py-2 text-[0.82rem]">Yes! We have it in blue and green. Want me to hold one?</p>
         <div className="mt-auto flex items-center gap-2 pt-2 text-[0.75rem] text-soft">
           Reply by <Pill tone="ember">Email</Pill>
-          <Pill tone="soon">WhatsApp soon</Pill>
+          <Pill>WhatsApp</Pill>
         </div>
       </div>
     </div>
@@ -122,7 +121,6 @@ function Posts() {
         </div>
         <div className="mt-auto flex items-center justify-between gap-2 pt-1">
           <span className="rounded-lg bg-accent px-3 py-2 text-[0.8rem] font-semibold text-on-accent">Schedule</span>
-          <span className="text-[0.72rem] text-faint">Posting for you: coming soon</span>
         </div>
       </div>
     </div>
@@ -233,14 +231,8 @@ const panels: Record<ViewId, () => ReactNode> = { today: Today, inbox: Inbox, po
 /** The panel on its own, for the feature section. */
 export function Panel({ view }: { view: ViewId }) {
   const Body = panels[view];
-  const meta = viewList.find((v) => v.id === view)!;
   return (
     <div key={view} className="panel-in">
-      {meta.soon && (
-        <p className="mb-3 flex items-center gap-2 text-[0.75rem] text-faint">
-          <Soon /> The picture shows how it will look.
-        </p>
-      )}
       <Body />
     </div>
   );

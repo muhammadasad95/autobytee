@@ -8,14 +8,10 @@ import { ProductIcon } from "./icons";
 
 type Icon = Parameters<typeof ProductIcon>[0]["name"];
 
-const SoonTag = () => (
-  <span className="ml-2 inline-block whitespace-nowrap rounded-full border border-line-mid bg-white/70 px-2 py-0.5 align-middle text-[0.66rem] font-medium text-soft">Coming soon</span>
-);
-const Dot = () => <span className="sr-only"> (open)</span>;
 
 /* ---------- Find, answer, keep ---------- */
 
-type Item = { icon: Icon; t: string; d: string; soon?: boolean };
+type Item = { icon: Icon; t: string; d: string };
 const groups: { key: string; title: string; lead: string; items: Item[] }[] = [
   {
     key: "find",
@@ -23,13 +19,13 @@ const groups: { key: string; title: string; lead: string; items: Item[] }[] = [
     lead: "Be easy to find, and give people a way to reach you.",
     items: [
       { icon: "globe", t: "Set up to be found by Google and AI assistants", d: "A check-up of your website in plain words: security, titles, descriptions, phone layout, sitemap and picture descriptions." },
-      { icon: "globe", t: "Google Search connection", d: "Your clicks, views and popular searches.", soon: true },
+      { icon: "globe", t: "Google Search connection", d: "Your clicks, views and popular searches." },
       { icon: "globe", t: "Search score for an online store", d: "A score from 0 to 100 and a to-do list." },
-      { icon: "posts", t: "Plan posts", d: "Plan Facebook and Instagram posts and get caption ideas." },
-      { icon: "posts", t: "Posting for you", d: "We publish the posts you planned.", soon: true },
-      { icon: "ads", t: "Ads with your own limit", d: "You see the most an ad can cost. Nothing runs until you press go.", soon: true },
+      { icon: "posts", t: "Plan posts", d: "Plan your Facebook and Instagram posts ahead." },
+      { icon: "posts", t: "Posting for you", d: "We publish the posts you planned." },
+      { icon: "ads", t: "Ads with your own limit", d: "You see the most an ad can cost. Nothing runs until you press go." },
       { icon: "mail", t: "Forms and offer pages", d: "One link or QR code for an enquiry, a quote request or an offer." },
-      { icon: "globe", t: "Your Google profile", d: "Your card on Google Maps, checked and improved.", soon: true },
+      { icon: "globe", t: "Your Google profile", d: "Your card on Google Maps, checked and improved." },
     ],
   },
   {
@@ -40,7 +36,7 @@ const groups: { key: string; title: string; lead: string; items: Item[] }[] = [
       { icon: "inbox", t: "One inbox", d: "Website forms and email in one list." },
       { icon: "whatsapp", t: "A chat button for your website", d: "Visitors message you or open WhatsApp." },
       { icon: "calendar", t: "Bookings", d: "Customers pick a time. You see your day." },
-      { icon: "whatsapp", t: "WhatsApp in the inbox", d: "Answer on your own WhatsApp number.", soon: true },
+      { icon: "whatsapp", t: "WhatsApp in the inbox", d: "Answer on your own WhatsApp number." },
     ],
   },
   {
@@ -53,7 +49,7 @@ const groups: { key: string; title: string; lead: string; items: Item[] }[] = [
       { icon: "calendar", t: "Review requests", d: "Ask every customer the same way, with your own link." },
       { icon: "deals", t: "A deals board", d: "Every enquiry becomes a card. Move it until it is won." },
       { icon: "deals", t: "Weekly results", d: "How you did this week, next to last week." },
-      { icon: "whatsapp", t: "Offers on WhatsApp", d: "To people who said yes to WhatsApp offers.", soon: true },
+      { icon: "whatsapp", t: "Offers on WhatsApp", d: "To people who said yes to WhatsApp offers." },
     ],
   },
 ];
@@ -71,7 +67,7 @@ export function FindAnswerKeep() {
           <h2 className="display max-w-3xl text-[clamp(2rem,4.6vw,3.6rem)]">
             Find customers. Answer them. <span className="soft">Keep them.</span>
           </h2>
-          <p className="mt-4 max-w-2xl text-lg text-soft">Use only the parts you want. Anything marked Coming soon is not open yet.</p>
+          <p className="mt-4 max-w-2xl text-lg text-soft">Use only the parts you want. Autobytee is not open yet: join the waitlist and we will tell you when it opens and which parts are ready on day one.</p>
         </Reveal>
         <div className="mt-8 grid items-start gap-3 lg:grid-cols-3 lg:gap-4">
           {groups.map((g, gi) => (
@@ -92,8 +88,7 @@ export function FindAnswerKeep() {
                       </span>
                       <span className="min-w-0 text-[0.95rem] leading-snug">
                         <strong className="font-semibold">{it.t}</strong>
-                        {it.soon ? <SoonTag /> : <Dot />}
-                        <span className="mt-0.5 block text-soft">{it.d}</span>
+                                                <span className="mt-0.5 block text-soft">{it.d}</span>
                       </span>
                     </li>
                   ))}
@@ -176,7 +171,7 @@ const makes = [
   { t: "Picture", d: "For posts and ads, with your logo and colours.", ex: "A dish, an offer, a new design", icon: "posts" as Icon },
   { t: "Short video", d: "6 seconds, for Reels and Stories.", ex: "Your new arrival, moving", icon: "wand" as Icon },
   { t: "Voice-over", d: "Your words, read out loud.", ex: "“Fresh bread, every morning.”", icon: "inbox" as Icon },
-  { t: "My voice", d: "Sounds like you. Only your own voice, after you record your consent.", ex: "Opens later than the rest", icon: "whatsapp" as Icon, later: true },
+  { t: "My voice", d: "Sounds like you. Only your own voice, after you record your consent. It opens later than the rest.", ex: "Opens later than the rest", icon: "whatsapp" as Icon, later: true },
 ];
 
 export function AiStudioSection() {
@@ -185,7 +180,7 @@ export function AiStudioSection() {
     <section id="studio" className="pl-final py-12 md:py-24">
       <Container>
         <Reveal>
-          <p className="kicker mb-3">AI studio · Coming soon</p>
+          <p className="kicker mb-3">AI studio</p>
           <h2 className="display max-w-3xl text-[clamp(2rem,4.6vw,3.6rem)]">
             Write your idea. <span className="soft">Get a picture, a video or a voice.</span>
           </h2>
@@ -199,7 +194,6 @@ export function AiStudioSection() {
               </span>
               <p className="mt-3 font-display text-[1.2rem] font-bold">
                 {m.t}
-                {m.later && <SoonTag />}
               </p>
               <p className="mt-1 text-[0.9rem] leading-snug text-soft">{m.d}</p>
               <p className="mt-2 hidden rounded-lg bg-fg/5 px-2.5 py-1.5 text-xs text-soft sm:block">Drawn example: {m.ex}</p>
@@ -295,7 +289,6 @@ export function WhoBehind() {
 export function PricingMini() {
   const rows: [string, (p: (typeof pricing.plans)[number]) => string][] = [
     ["Businesses", (p) => (p.limits.businesses > 1 ? `Up to ${p.limits.businesses}` : "1")],
-    ["Team members", (p) => number(p.limits.teamMembers)],
     ["Emails a month", (p) => number(p.limits.emailsPerMonth)],
     ["WhatsApp offers", (p) => (p.limits.whatsappOffersPerMonth ? number(p.limits.whatsappOffersPerMonth) : "None")],
     ["Contacts", (p) => number(p.limits.contacts)],
@@ -331,7 +324,7 @@ export function PricingMini() {
         </tbody>
       </table>
       <p className="border-t border-line px-4 py-3 text-xs text-soft">
-        Businesses above 1, WhatsApp offers, AI credits and ads are Coming soon. Online store included. {pricing.trialDays} days free, no card.
+        Online store included. The monthly limits are shared across your businesses. {pricing.trialDays} days free, no card.
       </p>
     </div>
   );
