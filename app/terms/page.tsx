@@ -34,7 +34,7 @@ export default function Terms() {
       </p>
       <ul>
         <li>Plans are priced in US dollars per month and start with a free trial. The price and trial shown on our <Link href="/pricing">pricing page</Link> apply when you sign up.</li>
-        <li>Some parts are marked &ldquo;Coming soon&rdquo;. They are not available yet and we do not promise a date.</li>
+        <li>Some parts may open later than others. Parts that are not open yet are not available, and we do not promise a date.</li>
         <li>We do not promise any sales, search rankings or advertising results.</li>
         <li>Money you have paid is handled as set out in our <Link href="/refund">Refund Policy</Link>.</li>
         <li>You keep ownership of your own information and can export it.</li>
