@@ -73,9 +73,9 @@ export const product = {
   promise: "Your website, posts, WhatsApp and ads in one simple place.",
   promiseTail: "No expert needed.",
   /** Search and share text. */
-  title: "Autobytee | Your website, posts, WhatsApp and ads in one place",
+  title: "Autobytee | One online app to find, answer and keep your customers",
   description:
-    "Autobytee puts your website, Facebook and Instagram posts, WhatsApp, inbox, emails, bookings and ads in one simple place. No expert needed. Join the waitlist.",
+    "Autobytee is an online app for your business. Plan posts, reply to messages, take bookings and send offers, all in one login. Works with your website. Join the waitlist.",
 };
 
 /* ---------- What it does ---------- */
@@ -234,6 +234,10 @@ export const productFaqs = [
   {
     q: "Who is behind Autobytee?",
     a: "Autobytee is a small software team that builds software for businesses. You can write to us at contact@autobytee.com and a real person will reply.",
+  },
+  {
+    q: "Is this a CRM or an ERP?",
+    a: "Not really. Those are big systems for running a company from the inside. Autobytee is simpler: one app to answer customers, take bookings, plan posts and send offers. It does not run your stock, wages or accounts.",
   },
 ];
 

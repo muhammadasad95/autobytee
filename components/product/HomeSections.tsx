@@ -10,7 +10,7 @@ import { HeroScene } from "./HeroScene";
 import { ProductIcon } from "./icons";
 import { PricingCards } from "./PricingCards";
 import { ProductFaq } from "./ProductFaq";
-import { AudienceArt, type AudienceKind } from "./AudienceArt";
+import { AudienceArt, AudiencePhoto, audiencePhotos, type AudienceKind } from "./AudienceArt";
 import { AdsScene, BookingsScene, DealsScene, InboxScene, PlayWhenVisible, PostsScene, StudioScene, WebsiteScene } from "./Scenes";
 import { WaitlistForm } from "./WaitlistForm";
 
@@ -22,11 +22,12 @@ export function ProductHero() {
       <div aria-hidden="true" className="pl-grid-lines pointer-events-none absolute inset-x-0 top-0 -z-10 h-[30rem]" />
       <Container>
         <div className="mx-auto max-w-5xl text-center">
-          <h1 className="display text-[clamp(2.4rem,5.6vw,4.4rem)] leading-[1.02]">
-            Run your whole business <span className="block">from <em>one place.</em></span>
+          <p className="kicker mb-4">An online app for your business</p>
+          <h1 className="display mx-auto max-w-4xl text-[clamp(2.1rem,5.2vw,4.2rem)] leading-[1.04]">
+            One app to <em>find, answer</em> and keep your customers.
           </h1>
-          <p className="mx-auto mt-5 max-w-3xl text-balance text-lg leading-snug text-soft md:text-[1.25rem] xl:whitespace-nowrap">
-            Your website, posts, WhatsApp and ads together. No expert needed.
+          <p className="mx-auto mt-5 max-w-2xl text-balance text-lg leading-snug text-soft md:text-[1.2rem]">
+            Plan posts, reply to messages, take bookings and send offers, all in one login. Works with the website you already have.
           </p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <a href="#waitlist" className="btn btn-primary">
@@ -49,6 +50,75 @@ export function ProductHero() {
   );
 }
 
+/* ---------- What is it? ---------- */
+
+const examples = [
+  { happens: "A customer asks the price on your website.", does: "You reply from your inbox.", v: "inbox" },
+  { happens: "Someone wants an appointment.", does: "They pick a time and it lands in your calendar.", v: "calendar" },
+  { happens: "You have a new offer.", does: "You email it to your customers.", v: "mail" },
+] as const;
+
+function ExampleArt({ v }: { v: (typeof examples)[number]["v"] }) {
+  return (
+    <div aria-hidden="true" className="flex h-32 flex-col justify-center gap-2 rounded-2xl bg-gradient-to-br from-[#fff1e0] to-[#ffd9bd] p-4 text-[0.8rem]">
+      {v === "inbox" && (
+        <>
+          <span className="max-w-[80%] self-start rounded-2xl rounded-bl-md bg-white px-3 py-1.5 shadow-sm">How much is the blue dress?</span>
+          <span className="max-w-[80%] self-end rounded-2xl rounded-br-md bg-accent px-3 py-1.5 text-on-accent shadow-sm">It is $42. Want it sent?</span>
+        </>
+      )}
+      {v === "calendar" && (
+        <>
+          <div className="flex gap-1.5">
+            {["Thu 11:00", "Fri 3:00", "Sat 10:00"].map((t, i) => (
+              <span key={t} className={`rounded-lg px-2 py-1.5 font-medium ${i === 1 ? "bg-accent text-on-accent" : "bg-white/90"}`}>{t}</span>
+            ))}
+          </div>
+          <span className="rounded-lg bg-white px-3 py-1.5 shadow-sm">Fri 3:00 pm · Haircut · booked</span>
+        </>
+      )}
+      {v === "mail" && (
+        <>
+          <span className="rounded-lg bg-white px-3 py-2 shadow-sm"><b className="font-display">Eid offer</b><br />A gift with every order this week.</span>
+          <span className="self-end rounded-full bg-white/90 px-3 py-1 font-medium">Send to my customers</span>
+        </>
+      )}
+    </div>
+  );
+}
+
+export function WhatIs() {
+  return (
+    <section id="what" className="py-16 md:py-24">
+      <Container>
+        <Reveal>
+          <h2 className="display mx-auto max-w-3xl text-center text-[clamp(2rem,4.6vw,3.6rem)]">What is Autobytee?</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-balance text-center text-lg text-soft md:text-xl">
+            Autobytee is an online app. You log in from your phone or computer and look after your customers there.
+          </p>
+        </Reveal>
+        <ul className="mt-10 grid gap-4 md:grid-cols-3">
+          {examples.map((e) => (
+            <Reveal as="li" key={e.v}>
+              <div className="card flex h-full flex-col gap-4 p-5">
+                <ExampleArt v={e.v} />
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-faint">This happens</p>
+                  <p className="mt-1 font-display text-lg font-bold leading-snug">{e.happens}</p>
+                </div>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-accent">You do this in Autobytee</p>
+                  <p className="mt-1 text-soft">{e.does}</p>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </ul>
+      </Container>
+    </section>
+  );
+}
+
 /* ---------- Who it is for ---------- */
 
 const who: { name: string; kind: AudienceKind; g: string }[] = [
@@ -66,17 +136,25 @@ export function Audiences() {
       <Container>
         <Reveal>
           <h2 className="display mx-auto max-w-3xl text-center text-[clamp(2rem,4.6vw,3.6rem)]">
-            Made for people who run things. <span className="soft">Every day, with customers.</span>
+            Made for any business that <span className="soft">talks to customers.</span>
           </h2>
         </Reveal>
         <ul className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
           {who.map((item) => (
             <Reveal as="li" key={item.name}>
               <div className={`group relative flex aspect-[4/5] flex-col overflow-hidden rounded-3xl bg-gradient-to-br ${item.g}`}>
-                <div className="flex flex-1 items-center justify-center px-3 pt-4">
-                  <AudienceArt kind={item.kind} className="h-full max-h-[11rem] w-full transition-transform duration-700 group-hover:scale-105" />
-                </div>
-                <span className="m-2.5 mt-1 self-start whitespace-nowrap rounded-full bg-white/90 px-3 py-1.5 font-display text-[0.86rem] sm:m-3 sm:px-3.5 sm:text-[0.98rem] font-bold leading-none tracking-[-0.02em] text-fg shadow-sm">{item.name}</span>
+                {audiencePhotos[item.kind] ? (
+                  <>
+                    <AudiencePhoto kind={item.kind} />
+                    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/45 to-transparent" />
+                    <div className="flex-1" />
+                  </>
+                ) : (
+                  <div className="flex flex-1 items-center justify-center px-3 pt-4">
+                    <AudienceArt kind={item.kind} className="h-full max-h-[11rem] w-full transition-transform duration-700 group-hover:scale-105" />
+                  </div>
+                )}
+                <span className="relative m-2.5 mt-1 self-start whitespace-nowrap rounded-full bg-white/90 px-3 py-1.5 font-display text-[0.86rem] sm:m-3 sm:px-3.5 sm:text-[0.98rem] font-bold leading-none tracking-[-0.02em] text-fg shadow-sm">{item.name}</span>
               </div>
             </Reveal>
           ))}
@@ -125,7 +203,7 @@ export function Bento() {
       <Container>
         <Reveal>
           <h2 className="display max-w-3xl text-[clamp(2rem,4.6vw,3.6rem)]">
-            Everything in one window. <span className="soft">Each part works on its own.</span>
+            Posts, messages, bookings and offers. <span className="soft">All in one app.</span>
           </h2>
         </Reveal>
         <PlayWhenVisible className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -241,7 +319,7 @@ export function SetupScene() {
       <Container>
         <Reveal>
           <h2 className="display max-w-3xl text-[clamp(2rem,4.6vw,3.6rem)]">
-            Set up in minutes. <span className="soft">From your phone, no expert.</span>
+            Get set up in minutes. <span className="soft">From your phone.</span>
           </h2>
         </Reveal>
         <div ref={ref} className="mt-12 grid items-stretch gap-6 lg:grid-cols-[0.9fr_1.1fr]">
@@ -296,7 +374,7 @@ export function BeforeAfter() {
       <Container>
         <Reveal>
           <h2 className="display mx-auto max-w-4xl text-center text-[clamp(2.4rem,6vw,4.8rem)] leading-[1.02]">
-            Six apps, six logins. <span className="soft">Now just one.</span>
+            Stop switching between six apps. <span className="soft">Use one login.</span>
           </h2>
         </Reveal>
         <div className="mt-14 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-[0.85fr_auto_1.15fr] [&>*]:min-w-0">
@@ -349,7 +427,7 @@ export function PricingTeaser() {
       <Container>
         <Reveal>
           <h2 className="display mx-auto max-w-3xl text-center text-[clamp(2rem,4.6vw,3.6rem)]">
-            Simple prices. <span className="soft">{pricing.trialDays} days free first.</span>
+            Plans from ${pricing.plans[0].price} a month. <span className="soft">{pricing.trialDays} days free first.</span>
           </h2>
         </Reveal>
         <div className="mt-12">
@@ -369,14 +447,14 @@ export function PricingTeaser() {
 }
 
 export function HomeFaq() {
-  const pick = [0, 2, 3, 4, 5, 7].map((i) => productFaqs[i]);
+  const pick = [10, 0, 2, 3, 5, 7].map((i) => productFaqs[i]);
   return (
     <ProductFaq
       kicker="Questions"
       tone="surface"
       title={
         <>
-          Good to know. <span className="soft">Before you join.</span>
+          Questions people ask <span className="soft">before they join.</span>
         </>
       }
       intro="Not answered here? Write to us and a real person will reply."
@@ -391,7 +469,7 @@ export function FinalCta() {
       <Container>
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="display text-[clamp(2.4rem,6.4vw,4.8rem)] leading-[1.02]">
-            Be first <em>in line.</em>
+            Get your place <em>in line.</em>
           </h2>
           <p className="mx-auto mt-5 max-w-lg text-balance text-lg text-fg/80 md:text-xl">
             {pricing.trialDays} days free when your place opens. No card needed.

@@ -181,7 +181,7 @@ export function StudioScene() {
         <span className="text-[0.72rem] text-[#fffcf8]/70">4 credits</span>
       </div>
       <div className="relative mt-auto overflow-hidden rounded-xl bg-white/10">
-        <Pic kind={2} className="aspect-[5/3] w-full" />
+        <Pic kind={2} drawn className="aspect-[5/3] w-full" />
         <span className="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/45 to-transparent" style={{ ...loop(0.8, "pl-sweep"), opacity: 0.9 }} />
       </div>
     </div>

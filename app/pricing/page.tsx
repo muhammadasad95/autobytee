@@ -6,14 +6,14 @@ import { ArrowRight, Container } from "@/components/ui";
 import { money, number, pricing, trialLine } from "@/data/product";
 import { site } from "@/data/site";
 
-const title = "Pricing | Autobytee";
+const title = "Pricing";
 const description = `Autobytee plans from ${money(pricing.plans[0].price)} a month in US dollars, with ${pricing.trialDays} days free and no card needed. Plans include monthly AI credits.`;
 
 export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/pricing" },
-  openGraph: { title, description, type: "website", url: "/pricing", images: ["/og-product.jpg"] },
+  openGraph: { title: `${title} | Autobytee`, description, type: "website", url: "/pricing", images: ["/og-product.jpg"] },
 };
 
 const faqs = [

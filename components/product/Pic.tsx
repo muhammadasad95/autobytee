@@ -7,20 +7,28 @@ import { useId } from "react";
  * To use real photographs, put the files in /public/photos and list them in
  * `photos` below. Every tile that shows a Pic then shows the photograph.
  */
-export const photos: Partial<Record<0 | 1 | 2, string>> = {
-  // 0: "/photos/dress.jpg",
-  // 1: "/photos/linen.jpg",
-  // 2: "/photos/hat.jpg",
+export const photos: Record<0 | 1 | 2, { name: string; alt: string }> = {
+  0: { name: "dress", alt: "Summer dresses hanging on a line in the sun" },
+  1: { name: "linen", alt: "A stack of folded linen clothes in warm colours" },
+  2: { name: "hat", alt: "A woven straw sun hat resting on grass" },
 };
 
 export type PicKind = 0 | 1 | 2;
 
-export function Pic({ kind, className = "" }: { kind: PicKind; className?: string }) {
-  const src = photos[kind];
+/** `drawn` forces the drawing, for places that must not show a photograph (the "made by AI" tile). */
+export function Pic({ kind, className = "", drawn = false, eager = false }: { kind: PicKind; className?: string; drawn?: boolean; eager?: boolean }) {
+  const photo = drawn ? undefined : photos[kind];
   const u = useId().replace(/:/g, "");
-  if (src) {
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img src={src} alt="" className={`object-cover ${className}`} loading="lazy" />;
+  if (photo) {
+    const b = `/photos/${photo.name}`;
+    return (
+      <picture>
+        <source type="image/avif" srcSet={`${b}-320.avif 320w, ${b}-640.avif 640w`} sizes="(min-width: 768px) 320px, 50vw" />
+        <source type="image/webp" srcSet={`${b}-320.webp 320w, ${b}-640.webp 640w`} sizes="(min-width: 768px) 320px, 50vw" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`${b}-640.webp`} alt={photo.alt} width={640} height={640} className={`object-cover ${className}`} loading={eager ? "eager" : "lazy"} decoding="async" />
+      </picture>
+    );
   }
   const g = (n: string) => `${n}-${u}`;
   return (

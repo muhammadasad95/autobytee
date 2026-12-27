@@ -3,9 +3,31 @@
  * To use a photograph instead, add its path to `audiencePhotos`
  * (put the file in /public/photos).
  */
-export const audiencePhotos: Partial<Record<AudienceKind, string>> = {
-  // shops: "/photos/shop.jpg",
+export const audiencePhotos: Partial<Record<AudienceKind, { name: string; alt: string; pos?: string }>> = {
+  shops: { name: "shop", alt: "A boutique owner holding a tablet beside her clothing rails" },
+  salons: { name: "salon", alt: "A hair stylist cutting a client's hair" },
+  clinics: { name: "clinic", alt: "A doctor listening to a patient at her desk" },
+  restaurants: { name: "restaurant", alt: "A chef cooking vegetables in a pan in a restaurant kitchen", pos: "50% 30%" },
+  clothing: { name: "clothing", alt: "A model in a blue embroidered outfit and shawl", pos: "50% 25%" },
+  agencies: { name: "agency", alt: "Three colleagues reviewing a printout beside their laptops", pos: "50% 25%" },
 };
+
+/** Full-tile photograph for the "Made for" strip (null if the kind has no photo). */
+export function AudiencePhoto({ kind, eager = false }: { kind: AudienceKind; eager?: boolean }) {
+  const p = audiencePhotos[kind];
+  if (!p) return null;
+  const b = `/photos/${p.name}`;
+  const sizes = "(min-width: 1024px) 16vw, (min-width: 768px) 30vw, 46vw";
+  return (
+    <picture>
+      <source type="image/avif" srcSet={`${b}-400.avif 400w, ${b}-640.avif 640w`} sizes={sizes} />
+      <source type="image/webp" srcSet={`${b}-400.webp 400w, ${b}-640.webp 640w`} sizes={sizes} />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={`${b}-640.webp`} alt={p.alt} width={640} height={800} loading={eager ? "eager" : "lazy"} decoding="async"
+        className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" style={{ objectPosition: p.pos }} />
+    </picture>
+  );
+}
 
 export type AudienceKind = "shops" | "salons" | "clinics" | "restaurants" | "clothing" | "agencies";
 
@@ -13,11 +35,6 @@ const ink = "#17120e";
 const cream = "#fff7ea";
 
 export function AudienceArt({ kind, className = "" }: { kind: AudienceKind; className?: string }) {
-  const photo = audiencePhotos[kind];
-  if (photo) {
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img src={photo} alt="" className={`object-cover ${className}`} loading="lazy" />;
-  }
   return (
     <svg viewBox="0 0 200 170" className={className} role="presentation" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
       {kind === "shops" && (

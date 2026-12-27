@@ -3,14 +3,14 @@ import { ContactForm } from "@/components/product/ContactForm";
 import { Container } from "@/components/ui";
 import { site } from "@/data/site";
 
-const title = "Contact | Autobytee";
+const title = "Contact";
 const description = "Write to Autobytee. A real person replies by email. Questions about the product, pricing, your waitlist place or a payment.";
 
 export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/contact" },
-  openGraph: { title, description, type: "website", url: "/contact", images: ["/og-product.jpg"] },
+  openGraph: { title: `${title} | Autobytee`, description, type: "website", url: "/contact", images: ["/og-product.jpg"] },
 };
 
 export default function ContactPage() {

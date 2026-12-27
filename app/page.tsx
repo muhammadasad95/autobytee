@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Audiences, BeforeAfter, Bento, FinalCta, HomeFaq, PricingTeaser, ProductHero, SetupScene } from "@/components/product/HomeSections";
+import { Audiences, WhatIs, BeforeAfter, Bento, FinalCta, HomeFaq, PricingTeaser, ProductHero, SetupScene } from "@/components/product/HomeSections";
 import { pricing, product, productFaqs } from "@/data/product";
 import { site } from "@/data/site";
 
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     type: "website",
     url: site.url,
     siteName: site.name,
-    images: [{ url: "/og-product.jpg", width: 1200, height: 630, alt: "Autobytee: your website, posts, WhatsApp and ads in one simple place" }],
+    images: [{ url: "/og-product.jpg", width: 1200, height: 630, alt: "Autobytee: one online app to find, answer and keep your customers" }],
   },
   twitter: { card: "summary_large_image", title: product.title, description: product.description, images: ["/og-product.jpg"] },
 };
@@ -58,6 +58,7 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productLd) }} />
       <ProductHero />
+      <WhatIs />
       <Audiences />
       <Bento />
       <SetupScene />
