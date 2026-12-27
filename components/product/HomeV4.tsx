@@ -264,7 +264,7 @@ export function AiStudioSection() {
           <p className="mt-4 max-w-2xl text-lg text-fg/80">No designer, no camera, no editing. Then post it or use it in an ad from the same app.</p>
         </Reveal>
         <div className="mt-8 grid items-start gap-5 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8">
-          <Reveal>
+          <Reveal className="lg:sticky lg:top-28 lg:self-start">
             <StudioFlow />
             <p className="mt-2 text-sm text-fg/70">A drawn example of how it works, not a result from the studio.</p>
           </Reveal>
@@ -341,7 +341,7 @@ export function WhoBehind() {
             </picture>
             <div>
               <h2 className="display text-[1.8rem] md:text-[2.4rem]">Who is behind Autobytee</h2>
-              <p className="mt-1 text-lg font-semibold">Muhammad Asad, Founder · Karachi, Pakistan</p>
+              <p className="mt-1 text-lg font-semibold">Muhammad Asad, Founder</p>
               <p className="mt-3 text-[1.05rem] leading-relaxed text-soft">
                 Muhammad Asad is a software engineer who builds secure software for businesses. Autobytee exists because business owners should not need an expert to run their own tools. Write to contact@autobytee.com.
               </p>
