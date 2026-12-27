@@ -323,30 +323,3 @@ export function AiStudioSection() {
     </section>
   );
 }
-
-/* ---------- Who is behind Autobytee ---------- */
-
-export function WhoBehind() {
-  return (
-    <section id="who-is-behind" className="bg-surface py-10 md:py-20">
-      <Container>
-        <Reveal>
-          <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 text-center sm:flex-row sm:gap-9 sm:text-left">
-            <picture className="flex-none">
-              <source srcSet="/photos/founder-480.avif" type="image/avif" />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/photos/founder-480.webp" width={480} height={480} loading="lazy" decoding="async" alt="Muhammad Asad, founder of Autobytee" className="h-48 w-48 rounded-3xl object-cover shadow-md md:h-60 md:w-60" />
-            </picture>
-            <div>
-              <h2 className="display text-[1.8rem] md:text-[2.4rem]">Who is behind Autobytee</h2>
-              <p className="mt-1 text-lg font-semibold">Muhammad Asad, Founder</p>
-              <p className="mt-3 text-[1.05rem] leading-relaxed text-soft">
-                Muhammad Asad is a software engineer who builds secure software for businesses. Autobytee exists because business owners should not need an expert to run their own tools. Write to contact@autobytee.com.
-              </p>
-            </div>
-          </div>
-        </Reveal>
-      </Container>
-    </section>
-  );
-}
