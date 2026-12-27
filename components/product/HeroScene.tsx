@@ -152,7 +152,7 @@ const threadList = [
   ["Sana M.", "Booked for Thursday 2 pm", "8:55", false],
   ["Hira A.", "Can you send the price list?", "Yesterday", true],
   ["Omar F.", "Order 1042 has arrived", "Yesterday", false],
-  ["Zara Q.", "Do you ship to Karachi?", "Mon", false],
+  ["Zara Q.", "Do you ship to my town?", "Mon", false],
   ["Daniyal S.", "Wedding collection, please", "Mon", false],
 ] as const;
 

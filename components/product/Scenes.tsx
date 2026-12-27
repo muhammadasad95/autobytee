@@ -205,7 +205,7 @@ export function WebsiteScene() {
 
 export function DealsScene() {
   const columns: [string, [string, string][]][] = [
-    ["New", [["Asked about prices", "Website form"], ["Opening hours?", "Chat"], ["Delivery to Karachi?", "Email"]]],
+    ["New", [["Asked about prices", "Website form"], ["Opening hours?", "Chat"], ["Delivery to my town?", "Email"]]],
     ["Talking", [["Sent a price list", "Hira A."], ["Wants 20 shirts", "Bilal R."], ["Sample requested", "Zara Q."]]],
     ["Quote sent", [["Wedding order", "Sana M."], ["Monthly supply", "Omar F."]]],
     ["Won", [["First order", "Amna K."], ["Repeat order", "Daniyal S."], ["Gift boxes", "Noor A."]]],
