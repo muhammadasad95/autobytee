@@ -14,7 +14,7 @@ function cardLines(plan: Plan) {
     { key: "biz", node: <><B>{l.businesses === 1 ? "1 business" : `Up to ${l.businesses} businesses`}</B></> },
     { key: "emails", node: <><B>{number(l.emailsPerMonth)}</B> emails a month</> },
     l.whatsappOffersPerMonth > 0
-      ? { key: "wa", node: <><B>{number(l.whatsappOffersPerMonth)}</B> WhatsApp offers</> }
+      ? { key: "wa", node: <><B>{number(l.whatsappOffersPerMonth)}</B> WhatsApp offers a month</> }
       : { key: "wa", node: <><B>No</B> WhatsApp offers</>, off: true },
     { key: "contacts", node: <><B>{number(l.contacts)}</B> contacts</> },
     { key: "storage", node: <><B>{l.storageGb} GB</B> storage</> },

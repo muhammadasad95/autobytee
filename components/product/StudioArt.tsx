@@ -31,9 +31,9 @@ export function SalonCard({ className = "" }: { className?: string }) {
       <path d="M62 54l36 52M98 54L62 106" stroke={ink} strokeWidth="5" strokeLinecap="round" />
       <circle cx="58" cy="116" r="12" fill="none" stroke={ink} strokeWidth="5" />
       <circle cx="102" cy="116" r="12" fill="none" stroke={ink} strokeWidth="5" />
-      <rect x="20" y="140" width="160" height="42" rx="10" fill="#fff" />
-      <text x="100" y="158" textAnchor="middle" fontSize="12.5" fontWeight="700" fill={ink} fontFamily="system-ui,sans-serif">Bring a friend,</text>
-      <text x="100" y="174" textAnchor="middle" fontSize="12.5" fontWeight="700" fill="#9a4568" fontFamily="system-ui,sans-serif">you both get a treatment</text>
+      <rect x="10" y="140" width="180" height="46" rx="10" fill="#fff" />
+      <text x="100" y="159" textAnchor="middle" fontSize="12" fontWeight="700" fill={ink} fontFamily="system-ui,sans-serif">Bring a friend,</text>
+      <text x="100" y="176" textAnchor="middle" fontSize="11" fontWeight="700" fill="#9a4568" fontFamily="system-ui,sans-serif">you both get a treatment</text>
     </svg>
   );
 }
@@ -66,8 +66,8 @@ export function VoiceWave({ className = "" }: { className?: string }) {
       {h.map((v, i) => (
         <rect key={i} x={20 + i * 10} y={110 - v / 2} width="6" height={v} rx="3" fill={i < 10 ? "#2f6f68" : "#9cc2b4"} />
       ))}
-      <rect x="20" y="152" width="160" height="30" rx="8" fill="#fff" />
-      <text x="100" y="171" textAnchor="middle" fontSize="12.5" fontWeight="600" fill={ink} fontFamily="system-ui,sans-serif">“Fresh bread, every morning.”</text>
+      <rect x="10" y="152" width="180" height="32" rx="8" fill="#fff" />
+      <text x="100" y="172" textAnchor="middle" fontSize="11" fontWeight="600" fill={ink} fontFamily="system-ui,sans-serif">“Fresh bread, every morning.”</text>
     </svg>
   );
 }
@@ -81,11 +81,11 @@ export function ConsentStep({ className = "" }: { className?: string }) {
       <circle cx="46" cy="49" r="4.5" fill="#fff" />
       <path d="M68 49h8M82 41v16M90 36v26M98 44v10M106 38v22M114 46v6M122 41v16M130 47v4" stroke={ink} strokeWidth="3.4" strokeLinecap="round" />
       <text x="150" y="53" fontSize="11" fontWeight="600" fill={ink} fontFamily="system-ui,sans-serif">0:12</text>
-      <rect x="20" y="88" width="160" height="50" rx="10" fill="#fff" />
-      <rect x="32" y="102" width="22" height="22" rx="6" fill="#2f6f68" />
-      <path d="M37 113l5 5 8-10" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-      <text x="62" y="110" fontSize="11" fontWeight="700" fill={ink} fontFamily="system-ui,sans-serif">This is my own voice.</text>
-      <text x="62" y="126" fontSize="11" fontWeight="500" fill={ink} fontFamily="system-ui,sans-serif">I agree to its use.</text>
+      <rect x="10" y="88" width="180" height="52" rx="10" fill="#fff" />
+      <rect x="20" y="103" width="22" height="22" rx="6" fill="#2f6f68" />
+      <path d="M25 114l5 5 8-10" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <text x="50" y="110" fontSize="10.5" fontWeight="700" fill={ink} fontFamily="system-ui,sans-serif">This is my own voice.</text>
+      <text x="50" y="126" fontSize="10.5" fontWeight="500" fill={ink} fontFamily="system-ui,sans-serif">I agree to its use.</text>
       <rect x="20" y="152" width="160" height="30" rx="15" fill={ink} />
       <text x="100" y="172" textAnchor="middle" fontSize="12.5" fontWeight="700" fill="#fffcf8" fontFamily="system-ui,sans-serif">Save my voice</text>
     </svg>
