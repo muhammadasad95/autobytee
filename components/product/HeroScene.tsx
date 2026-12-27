@@ -383,7 +383,8 @@ export function HeroScene() {
   }, []);
   const sc = { posts: at(t, "posts"), inbox: at(t, "inbox"), bookings: at(t, "bookings") };
   // The sidebar highlight moves at the middle of the wipe.
-  const active = (Object.keys(sc) as SceneId[]).reduce((a, k) => (sc[k].wipe >= 0.5 && sc[k].op > 0 && (sc[a].wipe < 0.5 || sc[k].z > sc[a].z) ? k : a), "posts" as SceneId);
+  const shown = (Object.keys(sc) as SceneId[]).filter((k) => sc[k].op > 0 && sc[k].wipe >= 0.5);
+  const active = shown.length ? shown.reduce((a, k) => (sc[k].z > sc[a].z || (sc[k].z === sc[a].z && sc[k].lt < sc[a].lt) ? k : a)) : ("posts" as SceneId);
   void between;
 
   const windowEl = (

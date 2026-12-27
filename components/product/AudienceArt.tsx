@@ -23,7 +23,7 @@ export function AudiencePhoto({ kind, eager = false }: { kind: AudienceKind; eag
       <source type="image/avif" srcSet={`${b}-400.avif 400w, ${b}-640.avif 640w`} sizes={sizes} />
       <source type="image/webp" srcSet={`${b}-400.webp 400w, ${b}-640.webp 640w`} sizes={sizes} />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`${b}-640.webp`} alt={p.alt} width={640} height={800} loading={eager ? "eager" : "lazy"} decoding="async"
+      <img src={`${b}-640.webp`} alt={p.alt} width={640} height={800} loading={eager ? "eager" : "lazy"} decoding="async" data-early
         className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" style={{ objectPosition: p.pos }} />
     </picture>
   );

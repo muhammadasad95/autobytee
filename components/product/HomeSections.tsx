@@ -45,7 +45,7 @@ export function ProductHero() {
       <Container className="mt-9 md:mt-11">
         <HeroScene />
         <p className="mx-auto mt-3 max-w-2xl pb-2 text-center text-xs text-faint">
-          A picture of Autobytee with a made-up shop, not real customers. Posting for you and WhatsApp are coming soon. {trialLine[0].toUpperCase() + trialLine.slice(1)}.
+          A picture of Autobytee with a made-up shop, not real customers. Posting for you and WhatsApp are coming soon. <span className="whitespace-nowrap">{trialLine[0].toUpperCase() + trialLine.slice(1, trialLine.indexOf("day") + 3)}</span>{trialLine.slice(trialLine.indexOf("day") + 3)}.
         </p>
       </Container>
     </section>
@@ -133,6 +133,13 @@ const who: { name: string; kind: AudienceKind; g: string }[] = [
 ];
 
 export function Audiences() {
+  // The photos are small. Once the page is idle, fetch them all so they are ready before the visitor scrolls here.
+  useEffect(() => {
+    const go = () => document.querySelectorAll<HTMLImageElement>("img[data-early]").forEach((img) => (img.loading = "eager"));
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
+    if (w.requestIdleCallback) w.requestIdleCallback(go, { timeout: 3000 });
+    else setTimeout(go, 2000);
+  }, []);
   return (
     <section id="who" className="py-20 md:py-28">
       <Container>
@@ -218,7 +225,7 @@ export function Bento() {
           <Tile title="Customers book themselves">
             <BookingsScene />
           </Tile>
-          <Tile title="Set a limit. Press start." className="lg:col-span-2" tone="peach" soon note="You always see the most it can cost.">
+          <Tile title="Run ads without an expert" className="lg:col-span-2" tone="peach" soon note="Set a daily limit. You always see the most it can cost.">
             <AdsScene />
           </Tile>
           <Tile title="Your website, checked">

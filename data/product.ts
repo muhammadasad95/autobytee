@@ -42,7 +42,7 @@ export const pricing = {
   trialNeedsCard: false,
   plans: [
     { id: "starter", name: "Starter", price: 15, credits: 100, suits: "Just you, one business, getting started.", limits: [] },
-    { id: "growth", name: "Growth", price: 39, credits: 400, suits: "A growing business with a small team.", badge: "Recommended", limits: [] },
+    { id: "growth", name: "Growth", price: 39, credits: 400, suits: "A growing business with a team.", badge: "Recommended", limits: [] },
     { id: "pro", name: "Pro", price: 99, credits: 1500, suits: "A busy business, or several of them.", limits: [] },
   ] satisfies Plan[],
 
@@ -237,7 +237,7 @@ export const productFaqs = [
   },
   {
     q: "Is this a CRM or an ERP?",
-    a: "Not really. Those are big systems for running a company from the inside. Autobytee is simpler: one app to answer customers, take bookings, plan posts and send offers. It does not run your stock, wages or accounts.",
+    a: "Not really. Those are big systems for running a company from the inside. Autobytee is simpler: one app to answer customers, take bookings, plan posts and send offers. It does not do your wages or accounts.",
   },
 ];
 
