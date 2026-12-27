@@ -35,7 +35,7 @@ const faqs = [
   },
   {
     q: "What do the prices include?",
-    a: "Prices are in US dollars, per month. Each plan includes the credits shown on its card every month. Anything that is Coming soon is added to your plan as it opens, at no extra price.",
+    a: "Prices are in US dollars, per month. Each plan lists its own limits, so you can see what you get before you pay. Anything marked Coming soon is not open yet.",
   },
   {
     q: "Can I change plan or cancel?",
@@ -90,7 +90,7 @@ export default function PricingPage() {
 
           <div className="mt-16">
             <h2 className="display text-[clamp(1.8rem,3.6vw,2.6rem)]">What is in each plan</h2>
-            <p className="mt-3 max-w-2xl text-soft">Every number below is what the app enforces. Things marked Coming soon are added to your plan when they open, at no extra price.</p>
+            <p className="mt-3 max-w-2xl text-soft">Every number below is what the app enforces. Things marked Coming soon are not open yet.</p>
             <div className="mt-8">
               <PlanTable />
             </div>
