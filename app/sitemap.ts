@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...blogPosts.map((post) => ({ url: `${site.url}${blogPath(post.slug)}`, lastModified: post.updated, priority: 0.8 })),
     ...servicePages.map((page) => ({ url: `${site.url}${servicePath(page.slug)}`, priority: 0.9 })),
     ...projects.map((project) => ({ url: `${site.url}/work/${project.slug}`, priority: 0.8 })),
+    { url: `${site.url}/platform`, priority: 0.4 },
     { url: `${site.url}/privacy`, priority: 0.2 },
     { url: `${site.url}/terms`, priority: 0.2 },
     { url: `${site.url}/refund`, priority: 0.2 },
