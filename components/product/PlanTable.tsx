@@ -32,7 +32,7 @@ const groups: Group[] = [
   {
     title: "Marketing",
     rows: [
-      { label: "Plan posts and get caption ideas", cells: each(yes) },
+      { label: "Plan your posts", cells: each(yes) },
       { label: "Posting for you on Facebook and Instagram", cells: each(yes) },
       { label: "Facebook and Instagram ads", cells: [starter, growth, pro].map((p) => ({ v: p.limits.ads ? yes : "Not included" })) as [Cell, Cell, Cell] },
       { label: "Weekly summary email", cells: each(yes) },

@@ -61,7 +61,7 @@ export function PricingMini() {
                 <span className="block text-[0.8rem] font-semibold sm:text-base">{p.name}</span>
                 <span className="block font-display text-[1.5rem] font-bold leading-none tracking-[-0.04em] sm:text-[2rem]">{money(p.price)}</span>
                 <span className="block text-[0.7rem] font-normal text-soft">a month</span>
-                {p.badge && <span className="mt-1 inline-block max-w-full rounded-full bg-accent px-1.5 py-0.5 text-[0.56rem] font-semibold text-on-accent sm:px-2 sm:text-[0.62rem]">{p.badge}</span>}
+                {p.badge && <span className="mt-1 hidden max-w-full rounded-full bg-accent px-1.5 py-0.5 text-[0.56rem] font-semibold text-on-accent sm:inline-block sm:px-2 sm:text-[0.62rem]">{p.badge}</span>}
               </th>
             ))}
           </tr>

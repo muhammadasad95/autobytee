@@ -104,7 +104,7 @@ export default function PricingPage() {
             </div>
           </div>
 
-          <div className="mt-14 grid gap-5 md:grid-cols-2">
+          <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             <div className="card p-6 md:p-7">
               <h2 className="display text-[1.4rem]">The free trial</h2>
               <p className="mt-3 leading-relaxed text-soft">

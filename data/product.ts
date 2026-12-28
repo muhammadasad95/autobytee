@@ -128,7 +128,7 @@ export const features: Feature[] = [
     id: "posts",
     icon: "posts",
     title: "Posts for Facebook and Instagram",
-    body: "Plan your posts ahead, get caption ideas, and see everything that is ready to post today.",
+    body: "Plan your posts ahead and see everything that is ready to post today.",
     status: "soon",
     note: "Planning works today. Posting for you comes after Meta approves our app.",
   },
