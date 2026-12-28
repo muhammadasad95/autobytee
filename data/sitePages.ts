@@ -223,7 +223,7 @@ export const featurePages: SitePage[] = [
     good: [
       { t: "You set the limit", d: "A plain line shows the most it can ever cost before anything runs.", icon: "ads" },
       { t: "Paid to Meta", d: "Meta charges for ads to your own account with Meta. Autobytee adds nothing and takes no share.", icon: "whatsapp" },
-      { t: "Words ready", d: "Headline, text and picture are already written, and you can change any of it.", icon: "posts" },
+      { t: "Start from a ready example", d: "Change the headline, text and picture.", icon: "posts" },
       { t: "Stop any time", d: "Pause or finish a campaign with one press.", icon: "ads" },
     ],
     faqs: [
