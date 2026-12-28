@@ -7,11 +7,10 @@ import { ArrowRight, Container } from "@/components/ui";
 import { money, number, pricing, trialLine } from "@/data/product";
 
 const t = pricing.trialLimits;
-const pack = pricing.creditPack;
 import { site, waitlistCta } from "@/data/site";
 
 const title = "Pricing";
-const description = `Autobytee plans from ${money(pricing.plans[0].price)} a month in US dollars, with ${pricing.trialDays} days free and no card needed. Every plan lists its businesses, emails, contacts, storage and AI credits.`;
+const description = `Autobytee plans from ${money(pricing.plans[0].price)} a month in US dollars, with ${pricing.trialDays} days free and no card needed. Every plan lists its businesses, emails, contacts and storage.`;
 
 export const metadata: Metadata = {
   title,
@@ -21,10 +20,6 @@ export const metadata: Metadata = {
 };
 
 const faqs = [
-  {
-    q: "What is an AI credit?",
-    a: "A credit is what the AI studio spends when it makes something for you, such as a picture, a short reel or a voice-over. Before you press Make it, you see how many credits it will use and how many you have left. The AI studio is not open yet.",
-  },
   {
     q: "When does my free trial start?",
     a: `When your place on the waitlist opens, not before. You get ${pricing.trialDays} days free, and no card is needed to start.`,
@@ -43,7 +38,7 @@ const faqs = [
   },
   {
     q: "Can one login run more than one business?",
-    a: "Yes, on Growth (up to 3 businesses) and Pro (up to 5). Starter is for one business. Monthly limits and AI credits are shared across the businesses on one plan, not multiplied.",
+    a: "Yes, on Growth (up to 3 businesses) and Pro (up to 5). Starter is for one business. Monthly limits are shared across the businesses on one plan, not multiplied.",
   },
   {
     q: "Is the online store included?",
@@ -95,6 +90,9 @@ export default function PricingPage() {
           <Reveal>
             <PricingCards />
             <p className="mt-6 text-center text-soft">Autobytee is not open yet. Join the waitlist and we will tell you when it opens and which parts are ready on day one.</p>
+            <p className="mt-2 text-center text-sm text-soft">
+              Before you pay, read our <a className="underline" href="/terms">Terms</a>, <a className="underline" href="/privacy">Privacy Policy</a> and <a className="underline" href="/refund">Refund Policy</a>. Questions? <a className="underline" href="mailto:contact@autobytee.com">contact@autobytee.com</a>.
+            </p>
           </Reveal>
 
           <div className="mt-16">
@@ -110,8 +108,8 @@ export default function PricingPage() {
             <div className="card p-6 md:p-7">
               <h2 className="display text-[1.4rem]">The free trial</h2>
               <p className="mt-3 leading-relaxed text-soft">
-                {pricing.trialDays} days free, no card. The limits are smaller while you try: {number(t.emailsPerMonth)} emails, {number(t.contacts)} contacts and {t.aiCredits} AI
-                credits, and no WhatsApp offers. You can prepare an ad but not start one. Pick a plan any time to lift the limits.
+                {pricing.trialDays} days free, no card. The limits are smaller while you try: 1 business, {number(t.contacts)} contacts and {number(t.emailsPerMonth)} emails, and no WhatsApp
+                offers. You can prepare an ad but not start one. Pick a plan any time to lift the limits.
               </p>
             </div>
             <div className="card p-6 md:p-7">
@@ -119,13 +117,6 @@ export default function PricingPage() {
               <p className="mt-3 leading-relaxed text-soft">
                 Sending pauses and you see a plain message. You are never charged extra. Move up a plan, or wait for the new month. If a payment fails, everything keeps working for {pricing.graceDays} days. After that you can
                 still see and download everything.
-              </p>
-            </div>
-            <div className="card p-6 md:p-7">
-              <h2 className="display text-[1.4rem]">More AI credits</h2>
-              <p className="mt-3 leading-relaxed text-soft">
-                A picture costs {pricing.creditCost.picture} credits, a voice-over {pricing.creditCost.voiceOver} and a short reel {pricing.creditCost.reel}. You see the cost before you press Make it. Unused monthly credits end with the
-                month. Need more? Buy a pack of {number(pack.credits)} credits for {money(pack.price)}; bought credits last {pack.validMonths} months.
               </p>
             </div>
             <div className="card p-6 md:p-7">

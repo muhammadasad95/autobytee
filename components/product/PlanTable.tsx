@@ -17,7 +17,6 @@ const num = (get: (p: (typeof pricing.plans)[number]) => number): [Cell, Cell, C
   [starter, growth, pro].map((p) => ({ v: number(get(p)) })) as [Cell, Cell, Cell];
 const yes = "Included";
 
-const c = pricing.creditCost;
 const groups: Group[] = [
   {
     title: "Messages",
@@ -46,14 +45,6 @@ const groups: Group[] = [
       { label: "Bring contacts in or take them out", cells: each(yes) },
       { label: "Bookings", cells: each(yes) },
       { label: "Deals", cells: each(yes) },
-    ],
-  },
-  {
-    title: "AI",
-    rows: [
-      { label: "AI credits a month", cells: num((p) => p.credits) },
-      { label: "Pictures it can make", cells: num((p) => Math.floor(p.credits / c.picture)) },
-      { label: "Short reels it can make", cells: num((p) => Math.floor(p.credits / c.reel)) },
     ],
   },
   {

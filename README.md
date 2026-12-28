@@ -19,7 +19,7 @@ The home page, header and footer are about the Autobytee product (a SaaS for sma
 
 | What | Where |
 | --- | --- |
-| Prices, credits, trial length, features, steps, FAQ, waitlist options | `data/product.ts` (one file; change a price there and every page follows) |
+| Prices, trial length, features, steps, FAQ, waitlist options | `data/product.ts` (one file; change a price there and every page follows) |
 | Founding-member offer | `pricing.foundingMember` in `data/product.ts`, switched off. Do not enable without the owner's yes |
 | Home, `/pricing`, `/contact`, `/refund` | `app/page.tsx`, `app/pricing/page.tsx`, `app/contact/page.tsx`, `app/refund/page.tsx` (sections in `components/product/`) |
 | Waitlist and contact forms | `functions/api/waitlist.js`, `functions/api/contact.js`, shared code in `functions/_shared/lead.js`. They email through Resend with the same variables as the scope form |

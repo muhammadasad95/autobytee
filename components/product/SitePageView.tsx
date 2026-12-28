@@ -42,24 +42,6 @@ export function ldFor(p: SitePage) {
   };
 }
 
-function StudioPictures() {
-  const img = (n: string, alt: string) => (
-    <picture>
-      <source type="image/avif" srcSet={`/photos/${n}-320.avif 320w, /photos/${n}-640.avif 640w`} sizes="(min-width: 1024px) 18vw, 40vw" />
-      <source type="image/webp" srcSet={`/photos/${n}-320.webp 320w, /photos/${n}-640.webp 640w`} sizes="(min-width: 1024px) 18vw, 40vw" />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`/photos/${n}-640.webp`} alt={alt} width={640} height={640} loading="eager" decoding="async" className="aspect-square w-full rounded-xl object-cover" />
-    </picture>
-  );
-  return (
-    <div className="grid grid-cols-2 gap-2">
-      <Clip name="walk" width={720} height={1280} alt="A woman in an orange linen dress walking along a sunlit wall" className="row-span-2 h-full rounded-xl" />
-      {img("food", "A steaming lunch bowl with vegetables and egg on an orange cloth")}
-      {img("salon-card", "An offer card for a hair salon: Bring a friend, you both get a treatment")}
-    </div>
-  );
-}
-
 function DayCard({ kind }: { kind: (typeof kindData)[number] }) {
   return (
     <div className="card p-4">
@@ -75,7 +57,6 @@ function DayCard({ kind }: { kind: (typeof kindData)[number] }) {
 function Picture({ p }: { p: SitePage }) {
   const kind = p.group === "for" ? kindData.find((k) => k.slug === p.slug) : undefined;
   const photo = photoFor[p.slug];
-  if (p.slug === "ai-studio") return <div className="pl-backdrop p-4 sm:p-6"><div className="pl-window p-3"><StudioPictures /><p className="mt-2 text-sm text-fg/70">Examples made with AI.</p></div></div>;
   if (p.view) return <div className="pl-backdrop p-4 sm:p-6"><div className="pl-window overflow-hidden p-3 sm:p-5" aria-hidden="true"><Panel view={p.view} /></div><p className="sr-only">A picture of the {p.name} screen, with made-up names.</p></div>;
   if (p.slug === "follow-ups-and-offers") return <div className="pl-backdrop p-4 sm:p-6"><div className="pl-window p-3"><FollowUpsArt /></div></div>;
   if (p.slug === "reviews") return <div className="pl-backdrop p-4 sm:p-6"><div className="pl-window p-3"><ReviewsArt /><p className="mt-2 text-sm text-faint">Drawn example with made-up names.</p></div></div>;

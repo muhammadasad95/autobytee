@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { BeforeAfter, FinalCta, HomeFaq, PricingTeaser, ProductHero, SetupScene } from "@/components/product/HomeSections";
 import { Control } from "@/components/product/HomeV3";
-import { AiStudioSection, FindAnswerKeep, KindSwitcher } from "@/components/product/HomeV4";
+import { FindAnswerKeep, KindSwitcher } from "@/components/product/HomeV4";
 import { homeFaqs, pricing, product } from "@/data/product";
 import { site } from "@/data/site";
 
@@ -54,7 +54,7 @@ const productLd = {
   ],
 };
 
-/** Promise → set-up → find, answer, keep → your kind of business → AI studio → control → who → one login → price → questions → ask. */
+/** Promise → set-up → find, answer, keep → your kind of business → control → who → one login → price → questions → ask. */
 export default function Home() {
   return (
     <>
@@ -63,7 +63,6 @@ export default function Home() {
       <SetupScene />
       <FindAnswerKeep />
       <KindSwitcher />
-      <AiStudioSection />
       <Control />
       <BeforeAfter />
       <PricingTeaser />

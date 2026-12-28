@@ -9,8 +9,8 @@ export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    { url: site.url, lastModified: "2026-12-27", priority: 1 },
-    { url: `${site.url}/pricing`, lastModified: "2026-12-27", priority: 0.9 },
+    { url: site.url, lastModified: "2026-12-28", priority: 1 },
+    { url: `${site.url}/pricing`, lastModified: "2026-12-28", priority: 0.9 },
     { url: `${site.url}/studio`, lastModified: "2026-12-26", priority: 0.8 },
     { url: `${site.url}/contact`, lastModified: "2026-12-27", priority: 0.5 },
     { url: `${site.url}/services`, lastModified: "2026-12-17", priority: 0.9 },
@@ -22,9 +22,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...servicePages.map((page) => ({ url: `${site.url}${servicePath(page.slug)}`, lastModified: "2026-12-17", priority: 0.9 })),
     ...projects.map((project) => ({ url: `${site.url}/work/${project.slug}`, lastModified: "2026-12-08", priority: 0.8 })),
     ...allPages.map((page) => ({ url: `${site.url}${pagePath(page)}`, lastModified: page.updated, priority: 0.8 })),
-    { url: `${site.url}/platform`, lastModified: "2026-12-27", priority: 0.4 },
+    { url: `${site.url}/platform`, lastModified: "2026-12-28", priority: 0.4 },
     { url: `${site.url}/privacy`, lastModified: "2026-12-27", priority: 0.2 },
     { url: `${site.url}/terms`, lastModified: "2026-12-26", priority: 0.2 },
-    { url: `${site.url}/refund`, lastModified: "2026-12-26", priority: 0.2 },
+    { url: `${site.url}/refund`, lastModified: "2026-12-28", priority: 0.2 },
   ];
 }

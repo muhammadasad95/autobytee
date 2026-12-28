@@ -7,9 +7,6 @@ const B = ({ children }: { children: ReactNode }) => <strong className="font-sem
 /** The same lines, in the same order, on every card. Only limits the app really has. */
 function cardLines(plan: Plan) {
   const l = plan.limits;
-  const c = pricing.creditCost;
-  const pictures = Math.floor(plan.credits / c.picture);
-  const reels = Math.floor(plan.credits / c.reel);
   return [
     { key: "biz", node: <><B>{l.businesses === 1 ? "1 business" : `Up to ${l.businesses} businesses`}</B></> },
     { key: "emails", node: <><B>{number(l.emailsPerMonth)}</B> emails a month</> },
@@ -18,7 +15,6 @@ function cardLines(plan: Plan) {
       : { key: "wa", node: <><B>No</B> WhatsApp offers</>, off: true },
     { key: "contacts", node: <><B>{number(l.contacts)}</B> contacts</> },
     { key: "storage", node: <><B>{l.storageGb} GB</B> storage</> },
-    { key: "ai", node: <><B>{number(plan.credits)}</B> AI credits a month</>, sub: `For example ${number(pictures)} pictures or ${number(reels)} short reels` },
     l.ads ? { key: "ads", node: <>Facebook and Instagram ads</> } : { key: "ads", node: <><B>No</B> Facebook and Instagram ads</>, off: true },
     { key: "core", node: <>Inbox, bookings and deals</> },
     { key: "store", node: <>Online store on an autobytee.com address</> },

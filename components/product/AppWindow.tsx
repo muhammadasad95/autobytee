@@ -8,7 +8,7 @@ import { ProductIcon } from "./icons";
  * every screen. They are illustrations with example words, not real customers.
  */
 
-export type ViewId = "today" | "inbox" | "posts" | "bookings" | "deals" | "ads" | "studio";
+export type ViewId = "today" | "inbox" | "posts" | "bookings" | "deals" | "ads";
 
 export const viewList: { id: ViewId; label: string; icon: Parameters<typeof ProductIcon>[0]["name"]}[] = [
   { id: "today", label: "Today", icon: "calendar" },
@@ -17,7 +17,6 @@ export const viewList: { id: ViewId; label: string; icon: Parameters<typeof Prod
   { id: "bookings", label: "Bookings", icon: "calendar" },
   { id: "deals", label: "Deals", icon: "deals" },
   { id: "ads", label: "Ads", icon: "ads" },
-  { id: "studio", label: "Create", icon: "wand" },
 ];
 
 const Pill = ({ children, tone = "plain" }: { children: ReactNode; tone?: "plain" | "ember" | "mint" | "soon" }) => (
@@ -212,27 +211,7 @@ function Ads() {
   );
 }
 
-function Studio() {
-  return (
-    <div>
-      <p className="text-[0.875rem] font-semibold">What do you want to make?</p>
-      <div className="mt-2 grid grid-cols-3 gap-2">
-        {["Picture", "Short reel", "Voice-over"].map((c, i) => (
-          <p key={c} className={`rounded-lg border px-3 py-3 text-center text-[0.875rem] ${i === 0 ? "border-accent/50 bg-accent/10" : "border-line bg-fg/[0.03] text-soft"}`}>
-            {c}
-          </p>
-        ))}
-      </div>
-      <p className="mt-3 rounded-lg border border-line bg-raised p-3 text-[0.875rem] leading-snug text-soft">A bright photo of our new summer collection on a table, with space for text.</p>
-      <div className="mt-3 flex items-center justify-between gap-2">
-        <span className="rounded-lg bg-accent px-3 py-2 text-[0.875rem] font-semibold text-on-accent">Make it</span>
-        <span className="text-[0.875rem] text-soft">This will use 4 credits. You have 100.</span>
-      </div>
-    </div>
-  );
-}
-
-const panels: Record<ViewId, () => ReactNode> = { today: Today, inbox: Inbox, posts: Posts, bookings: Bookings, deals: Deals, ads: Ads, studio: Studio };
+const panels: Record<ViewId, () => ReactNode> = { today: Today, inbox: Inbox, posts: Posts, bookings: Bookings, deals: Deals, ads: Ads };
 
 /** The panel on its own, for the feature section. */
 export function Panel({ view }: { view: ViewId }) {

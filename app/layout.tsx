@@ -101,7 +101,7 @@ const jsonLd = {
         contactType: "sales",
         email: site.email,
       },
-      knowsAbout: ["Customer inbox", "Online bookings", "Email offers", "Follow-ups and reviews", "Facebook and Instagram posts and ads", "WhatsApp for business", "AI pictures, video and voice for marketing", "Search and AI visibility for small websites"],
+      knowsAbout: ["Customer inbox", "Online bookings", "Email offers", "Follow-ups and reviews", "Facebook and Instagram posts and ads", "WhatsApp for business", "Search and AI visibility for websites"],
     },
     {
       "@type": "WebSite",

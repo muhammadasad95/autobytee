@@ -23,7 +23,7 @@ export default function Refund() {
           Refund <em>policy</em>
         </>
       }
-      updated="26 December 2026"
+      updated="28 December 2026"
     >
       <p>
         This page explains how cancelling, free trials and refunds work for the {site.name} product. It does not cover custom software projects, which are governed by their own written agreement.
@@ -46,11 +46,6 @@ export default function Refund() {
         <li>If we charged you by mistake, or charged you twice, we refund it in full whenever you tell us.</li>
         <li>If a payment provider or the law requires a refund, we follow that.</li>
       </ul>
-
-      <h2>AI credits</h2>
-      <p>
-        Credits that were used to make something are not refunded. If something fails and we could not make it, the credits are returned to you automatically. Unused monthly credits end with the period they were given for.
-      </p>
 
       <h2>How a refund is paid</h2>
       <p>

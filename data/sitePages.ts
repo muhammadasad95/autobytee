@@ -38,7 +38,7 @@ export type SitePage = {
   updated: string;
 };
 
-const U = "2026-12-27";
+const U = "2026-12-28";
 export const NOT_OPEN = "This part is not open yet. Join the waitlist and we will tell you when it opens and which parts are ready on day one.";
 
 export const featurePages: SitePage[] = [
@@ -204,7 +204,7 @@ export const featurePages: SitePage[] = [
       { q: "Which time zone is used?", a: "Your business time zone, even if your phone shows another." },
     ],
     notOpen: true,
-    related: ["ads", "ai-studio", "get-found"],
+    related: ["ads", "get-found", "inbox"],
   },
   {
     group: "features", slug: "ads", name: "Ads", updated: U,
@@ -231,42 +231,15 @@ export const featurePages: SitePage[] = [
       { q: "Who pays for the ads?", a: "You pay Meta directly, through your own account with them." },
       { q: "Can an ad start by itself?", a: "No. It is always made paused, and only the owner can start it." },
     ],
-    related: ["posts", "ai-studio", "get-found"],
-  },
-  {
-    group: "features", slug: "ai-studio", name: "AI studio", updated: U,
-    title: "AI studio: pictures, short videos and voice-overs",
-    description: "Write your idea and get a picture, a short video or a voice-over for your business. You see the cost in credits before you press Make it.",
-    question: "Can I make pictures and videos for my business without a designer?",
-    h1: "Write your idea. Get a picture, a video or a voice.",
-    answer: "The AI studio turns an idea you type into a picture, a 6-second video or a voice-over for your business. You see the cost in credits before you press Make it, and the credits come back if something fails.",
-    view: "studio",
-    notOpen: true,
-    steps: [
-      { t: "Write your idea", d: "A sentence is enough: a dish, an offer, a new design." },
-      { t: "See the cost, then make it", d: "A picture uses 2 credits (4 for best quality), a short video 50 and a voice-over 3." },
-      { t: "Use it", d: "Post it or use it in an ad from the same app." },
-    ],
-    good: [
-      { t: "Credits in every plan", d: "Monthly credits: 100, 400 or 1,500. For example 100 credits is up to 50 pictures or 2 short videos.", icon: "wand" },
-      { t: "More when you need it", d: "A pack of 500 extra credits is $15 and lasts 12 months.", icon: "wand" },
-      { t: "Made with AI", d: "Videos and voices are marked. We never make pictures, videos or voices of real people without their permission.", icon: "inbox" },
-      { t: "My voice", d: "A voice that sounds like you, only after you record your consent. It opens later than the rest.", icon: "whatsapp" },
-    ],
-    faqs: [
-      { q: "What is a credit?", a: "A credit is what the studio spends when it makes something. You see the cost before you press Make it." },
-      { q: "Do unused credits carry over?", a: "Unused monthly credits end with the month. Credits you buy last 12 months." },
-      { q: "Can I use anyone's face or voice?", a: "No. We never make pictures, videos or voices of real people without their permission." },
-    ],
-    related: ["posts", "ads", "get-found"],
+    related: ["posts", "get-found", "inbox"],
   },
   {
     group: "features", slug: "google-profile", name: "Google profile", updated: U,
-    title: "Check and improve your Google business profile",
-    description: "Your opening hours, photos, services and reviews are often the first thing people see on Google Maps. Autobytee checks them and shows what is missing.",
-    question: "How do I check and improve my Google Maps business profile?",
-    h1: "Your Google profile, checked and improved in one click",
-    answer: "Your opening hours, photos, services and reviews are often the first thing people see on Google Maps. Autobytee scans your profile, shows what is missing, and fixes what Google lets us change after you say yes once.",
+    title: "Check your Google business profile in plain words",
+    description: "Your opening hours, photos, services and reviews are often the first thing people see on Google Maps. Autobytee checks your profile, gives it a score and tells you in plain words what to fix.",
+    question: "How do I check my Google Maps business profile?",
+    h1: "Your Google profile, checked in plain words",
+    answer: "Your opening hours, photos, services and reviews are often the first thing people see on Google Maps. Autobytee checks your profile, gives it a score and tells you in plain words what to fix. You make the changes yourself on Google.",
     notOpen: true,
     sample: {
       title: "Profile check (a made-up example)",
@@ -274,19 +247,18 @@ export const featurePages: SitePage[] = [
       note: "A drawn example, not a real profile.",
     },
     steps: [
-      { t: "We scan your profile", d: "Opening hours, description, category, services, website and phone, photos, recent posts and reviews without an answer." },
-      { t: "You see what is missing", d: "A short to-do list, before and after." },
-      { t: "You say yes once", d: "We fix what Google lets us change. Review replies are written for you and sent only after you say yes." },
+      { t: "We check your profile", d: "Opening hours, description, category, services, website and phone, photos, recent posts and reviews without an answer." },
+      { t: "You see a score and what to fix", d: "A short to-do list in plain words." },
+      { t: "You fix it on Google", d: "You make the changes yourself on Google. Autobytee does not change your profile for you." },
     ],
     good: [
       { t: "You stay the owner", d: "Google asks the owner to do some things personally, such as proving the business is theirs. We show the exact steps and links.", icon: "globe" },
-      { t: "Replies written for you", d: "Nothing is sent until you say yes.", icon: "mail" },
+      { t: "Nothing is changed for you", d: "Autobytee reads your profile and tells you what to fix. It does not edit it.", icon: "mail" },
       { t: "Honest", d: "We never buy, invent, hide or filter reviews, and we do not promise a higher place on Google Maps.", icon: "deals" },
-      { t: "Before and after", d: "A short to-do list of what is missing, then the same list again after you have fixed it.", icon: "deals" },
     ],
     faqs: [
       { q: "Will this make me rank higher on Google Maps?", a: "We cannot promise a higher place. We show what is missing so your profile is complete." },
-      { q: "Can Autobytee reply to my reviews?", a: "It can write the replies for you. Nothing is sent until you say yes." },
+      { q: "Does Autobytee change my Google profile?", a: "No. It checks your profile and tells you what to fix. You make the changes yourself on Google." },
       { q: "Is Autobytee connected to Google?", a: "It works with Google through your own sign-in. Autobytee is not a Google product and is not run by Google." },
     ],
     related: ["get-found", "reviews", "inbox"],
@@ -411,7 +383,7 @@ for (const k of kinds) {
     question: k.question, h1: k.h1, answer: k.answer,
     steps: k.uses.map((u) => ({ t: u.t, d: u.d })),
     good: [],
-    faqs: k.faqs.concat([{ q: "How much does it cost?", a: "Plans start at $15 a month with a 7-day free trial and no card needed. See the pricing page for every limit." }]),
+    faqs: k.faqs.concat([{ q: "How much does it cost?", a: "Plans start at $99 a month with a 7-day free trial and no card needed. See the pricing page for every limit." }]),
     related: k.related,
   });
 }

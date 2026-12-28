@@ -1,13 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { money, number, pricing } from "@/data/product";
 import { Reveal } from "../Reveal";
 import { Container } from "../ui";
 import { ProductIcon } from "./icons";
 import { InboxScene, PlayWhenVisible, WebsiteScene, loop } from "./Scenes";
-import { ConsentStep, SalonCard, VoiceWave } from "./StudioArt";
-import { Clip } from "./Clip";
 
 type Icon = Parameters<typeof ProductIcon>[0]["name"];
 
@@ -212,124 +209,6 @@ export function KindSwitcher() {
           </div>
         </div>
         <p className="mt-5 text-center"><a href={`/for/${k.page}`} className="font-semibold text-coral underline-offset-4 hover:underline">More for a {k.name.toLowerCase()} →</a></p>
-      </Container>
-    </section>
-  );
-}
-
-/* ---------- AI studio: drawn pictures and one moving picture ---------- */
-
-function Tag({ ai = false, one = false }: { ai?: boolean; one?: boolean }) {
-  return <span className="rounded-full bg-fg/5 px-2 py-0.5 text-[0.75rem] font-semibold text-fg/70">{ai ? (one ? "Example made with AI" : "Examples made with AI") : "Drawn example"}</span>;
-}
-
-function StudioFlow() {
-  return (
-    <PlayWhenVisible>
-      <div className="pl-window p-4 sm:p-5">
-        <div className="pl-scene pl-anim flex flex-col gap-3" aria-hidden="true">
-          <p className="text-[0.72rem] font-semibold uppercase tracking-wide text-faint">Your idea</p>
-          <div className="rounded-xl border border-line-mid bg-raised/60 px-3.5 py-3 text-[1.05rem] font-medium text-fg">
-            <span className="inline-block max-w-full overflow-hidden whitespace-nowrap align-bottom" style={loop(0, "pl-type")}>An offer card for my salon</span>
-            <span className="pl-caret" />
-          </div>
-          <div className="flex items-center gap-3">
-            <span className="rounded-lg bg-accent px-4 py-2 text-[0.9rem] font-semibold text-on-accent" style={loop(0.6, "pl-press")}>Make it</span>
-            <span className="text-[0.86rem] text-soft">2 credits</span>
-          </div>
-          <div className="relative overflow-hidden rounded-xl border border-line-mid" style={loop(3.2, "pl-pop-keep")}>
-            <SalonCard className="aspect-[5/3] w-full object-cover" />
-            <span className="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/50 to-transparent" style={{ ...loop(3.4, "pl-sweep"), opacity: 0.8 }} />
-          </div>
-          <div className="flex items-center justify-between gap-3">
-            <span className="text-[0.82rem] text-soft">Made with AI. Check it, change it.</span>
-            <span className="rounded-lg bg-fg px-4 py-2 text-[0.9rem] font-semibold text-[#fffcf8]" style={loop(5.2, "pl-press")}>Post it</span>
-          </div>
-        </div>
-      </div>
-    </PlayWhenVisible>
-  );
-}
-
-export function AiStudioSection() {
-  const c = pricing.creditCost;
-  return (
-    <section id="studio" className="pl-final py-10 md:py-24">
-      <Container>
-        <Reveal>
-          <p className="kicker mb-3">AI studio</p>
-          <h2 className="display max-w-3xl text-[clamp(2rem,4.6vw,3.6rem)]">
-            Write your idea. <span className="soft">Get a picture, a video or a voice.</span>
-          </h2>
-          <p className="mt-4 max-w-2xl text-lg text-fg/80">No designer, no camera, no editing. Then post it or use it in an ad from the same app.</p>
-        </Reveal>
-        <div className="mt-8 grid items-start gap-5 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8">
-          <Reveal className="lg:sticky lg:top-28 lg:self-start">
-            <StudioFlow />
-            <p className="mt-2 text-sm text-fg/70">A drawn example of how it works, not a result from the studio.</p>
-          </Reveal>
-          <ul className="grid grid-cols-2 gap-3">
-            <li className="col-span-2 rounded-2xl border border-white/60 bg-white/75 p-3 sm:p-4">
-              <p className="font-display text-[1.25rem] font-bold">Picture</p>
-              <div className="mt-2 grid grid-cols-2 gap-2">
-                {[["food", "A steaming lunch bowl with vegetables and egg on an orange cloth"], ["salon-card", "An offer card for a hair salon: Bring a friend, you both get a treatment"]].map(([n, a]) => (
-                  <picture key={n}>
-                    <source type="image/avif" srcSet={`/photos/${n}-320.avif 320w, /photos/${n}-640.avif 640w`} sizes="(min-width: 1024px) 20vw, 44vw" />
-                    <source type="image/webp" srcSet={`/photos/${n}-320.webp 320w, /photos/${n}-640.webp 640w`} sizes="(min-width: 1024px) 20vw, 44vw" />
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={`/photos/${n}-640.webp`} alt={a} width={640} height={640} loading="lazy" decoding="async" className="aspect-square w-full rounded-xl object-cover" />
-                  </picture>
-                ))}
-              </div>
-              <p className="mt-2 text-base text-soft">For posts and ads, with your logo and colours.</p>
-              <p className="mt-2"><Tag ai /></p>
-            </li>
-            <li className="col-span-2 grid grid-cols-[6.5rem_1fr] items-center gap-3 rounded-2xl border border-white/60 bg-white/75 p-3 sm:grid-cols-[8rem_1fr] sm:p-4">
-              <Clip name="walk" width={720} height={1280} alt="A woman in an orange linen dress walking along a sunlit wall" className="w-full rounded-xl" />
-              <div>
-                <p className="font-display text-[1.15rem] font-bold">Short video</p>
-                <p className="mt-1 text-base leading-snug text-soft">6 seconds, for Reels and Stories.</p>
-                <p className="mt-2"><Tag ai one /></p>
-              </div>
-            </li>
-            <li className="rounded-2xl border border-white/60 bg-white/75 p-3 sm:p-4">
-              <p className="font-display text-[1.15rem] font-bold">Voice-over</p>
-              <VoiceWave className="mt-2 aspect-square w-full rounded-xl" />
-              <p className="mt-2 text-[0.95rem] leading-snug text-soft">Your words, read out loud.</p>
-              <p className="mt-2"><Tag /></p>
-            </li>
-            <li className="col-span-2 grid grid-cols-[6.5rem_1fr] items-center gap-3 rounded-2xl border border-white/60 bg-white/75 p-3 sm:grid-cols-[10rem_1fr] sm:p-4">
-              <ConsentStep className="aspect-square w-full max-w-[10rem] rounded-xl" />
-              <div>
-                <p className="font-display text-[1.15rem] font-bold">My voice</p>
-                <p className="mt-1 text-base leading-snug text-soft">Sounds like you. Only your own voice, after you record your consent. It opens later than the rest.</p>
-                <p className="mt-2"><Tag /></p>
-              </div>
-            </li>
-          </ul>
-        </div>
-        <div className="mt-5 grid gap-3 lg:grid-cols-2">
-          <div className="rounded-2xl border border-white/60 bg-white/75 p-3.5 sm:p-5">
-            <h3 className="font-display text-[1.15rem] font-bold">What credits buy</h3>
-            <p className="mt-1.5 text-base text-soft">
-              A picture uses <b className="text-fg">{c.picture}</b> credits, best quality <b className="text-fg">4</b>, a short video <b className="text-fg">{c.reel}</b>, a voice-over <b className="text-fg">{c.voiceOver}</b>. You see the cost before you press Make it, and credits come back if something fails.
-            </p>
-            <p className="mt-2 text-sm text-fg/70">Extra credits: {number(pricing.creditPack.credits)} for {money(pricing.creditPack.price)}.</p>
-          </div>
-          <div className="hidden rounded-2xl border border-white/60 bg-white/75 p-3.5 sm:block sm:p-5">
-            <h3 className="font-display text-[1.15rem] font-bold">What each plan gives you</h3>
-            <ul className="mt-1.5 space-y-1 text-base text-soft">
-              {pricing.plans.map((p) => (
-                <li key={p.id}>
-                  <b className="text-fg">{p.name}</b>: {number(p.credits)} credits, up to {number(Math.floor(p.credits / c.picture))} pictures or {Math.floor(p.credits / c.reel)} short videos
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-        <p className="mt-5 max-w-3xl text-sm text-fg/70">
-          Videos and voices are marked “Made with AI”. We never make pictures, videos or voices of real people without their permission.
-        </p>
       </Container>
     </section>
   );

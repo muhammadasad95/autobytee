@@ -19,7 +19,7 @@ const control = [
 
 export function Control() {
   return (
-    <section id="control" className="py-10 md:py-24">
+    <section id="control" className="pl-final py-10 md:py-24">
       <Container>
         <Reveal>
           <h2 className="display max-w-3xl text-[clamp(2rem,4.6vw,3.6rem)]">
@@ -48,7 +48,6 @@ export function PricingMini() {
     ["WhatsApp offers", (p) => (p.limits.whatsappOffersPerMonth ? number(p.limits.whatsappOffersPerMonth) : "None")],
     ["Contacts", (p) => number(p.limits.contacts)],
     ["Storage", (p) => `${p.limits.storageGb} GB`],
-    ["AI credits", (p) => number(p.credits)],
   ];
   return (
     <div className="mx-auto max-w-3xl overflow-hidden rounded-3xl border border-line-mid bg-white/80">
@@ -62,7 +61,7 @@ export function PricingMini() {
                 <span className="block text-[0.8rem] font-semibold sm:text-base">{p.name}</span>
                 <span className="block font-display text-[1.5rem] font-bold leading-none tracking-[-0.04em] sm:text-[2rem]">{money(p.price)}</span>
                 <span className="block text-[0.7rem] font-normal text-soft">a month</span>
-                {p.badge && <span className="mt-1 inline-block rounded-full bg-accent px-2 py-0.5 text-[0.62rem] font-semibold text-on-accent">{p.badge}</span>}
+                {p.badge && <span className="mt-1 inline-block max-w-full rounded-full bg-accent px-1.5 py-0.5 text-[0.56rem] font-semibold text-on-accent sm:px-2 sm:text-[0.62rem]">{p.badge}</span>}
               </th>
             ))}
           </tr>
@@ -80,6 +79,9 @@ export function PricingMini() {
       </table>
       <p className="border-t border-line px-4 py-3 text-xs text-soft">
         Online store included. The monthly limits are shared across your businesses. {pricing.trialDays} days free, no card.
+        <span className="mt-1 block">
+          Read our <a className="underline" href="/terms">Terms</a>, <a className="underline" href="/privacy">Privacy Policy</a> and <a className="underline" href="/refund">Refund Policy</a>. Questions: <a className="underline" href="mailto:contact@autobytee.com">contact@autobytee.com</a>.
+        </span>
       </p>
     </div>
   );

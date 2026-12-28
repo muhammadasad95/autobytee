@@ -13,7 +13,7 @@ import { ProductIcon } from "./icons";
 import { PricingMini } from "./HomeV3";
 import { ProductFaq } from "./ProductFaq";
 import { AudienceArt, AudiencePhoto, audiencePhotos, type AudienceKind } from "./AudienceArt";
-import { AdsScene, BookingsScene, DealsScene, InboxScene, PlayWhenVisible, PostsScene, StudioScene, WebsiteScene } from "./Scenes";
+import { AdsScene, BookingsScene, DealsScene, InboxScene, PlayWhenVisible, PostsScene, WebsiteScene } from "./Scenes";
 import { WaitlistForm } from "./WaitlistForm";
 
 /* ---------- Hero: short headline, one line, two buttons, the product ---------- */
@@ -224,9 +224,6 @@ export function Bento() {
           </Tile>
           <Tile title="Your website, checked">
             <WebsiteScene />
-          </Tile>
-          <Tile title="From idea to picture" tone="ink">
-            <StudioScene />
           </Tile>
           <Tile title="Every enquiry on one board" className="md:col-span-2 lg:col-span-3">
             <DealsScene />

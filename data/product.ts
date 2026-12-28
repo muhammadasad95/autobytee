@@ -14,13 +14,12 @@
 /* ---------- Pricing ----------
  * SOURCE OF THE LIMITS: the Autobytee app's plan data, in the autobytee-commerce-admin
  * repository, migration prisma/migrations/20261228150000_payments (the owner's
- * decisions: prices, limits, trial limits, the 500-credit pack) and
- * 20261228090000_billing_credits (which features each plan has), and
- * src/lib/ai/config.ts (what a picture, a voice-over and a reel cost in credits).
+ * decisions: limits, trial limits) and 20261228090000_billing_credits (which
+ * features each plan has). The prices are the owner's decision of 28 Dec 2026.
  * Where this file and the app disagree, the app wins: change this file.
  * Things the app does not limit (scheduled posts, connected social accounts,
  * bookings, deals, support) are not listed on purpose.
- * Change a price, a credit amount or the trial here and every page follows
+ * Change a price or the trial here and every page follows
  * (home teaser, /pricing, the structured data search engines read).
  */
 
@@ -41,8 +40,6 @@ export type Plan = {
   name: string;
   /** US dollars a month. */
   price: number;
-  /** AI credits included every month. */
-  credits: number;
   /** One line: who this plan suits. */
   suits: string;
   /** Shown as a small badge on the card. */
@@ -62,9 +59,9 @@ export const pricing = {
   trialDays: 7,
   trialNeedsCard: false,
   plans: [
-    { id: "starter", name: "Starter", price: 15, credits: 100, suits: "One business, getting started.", limits: { businesses: 1, contacts: 500, emailsPerMonth: 1000, whatsappOffersPerMonth: 0, storageGb: 1, ads: false } },
-    { id: "growth", name: "Growth", price: 39, credits: 400, suits: "For up to 3 businesses.", badge: "Recommended", limits: { businesses: 3, contacts: 5000, emailsPerMonth: 10000, whatsappOffersPerMonth: 500, storageGb: 10, ads: true } },
-    { id: "pro", name: "Pro", price: 99, credits: 1500, suits: "For up to 5 businesses.", limits: { businesses: 5, contacts: 50000, emailsPerMonth: 50000, whatsappOffersPerMonth: 5000, storageGb: 50, ads: true } },
+    { id: "starter", name: "Starter", price: 99, suits: "One business, getting started.", limits: { businesses: 1, contacts: 500, emailsPerMonth: 1000, whatsappOffersPerMonth: 0, storageGb: 1, ads: false } },
+    { id: "growth", name: "Growth", price: 139, suits: "For up to 3 businesses.", badge: "Recommended", limits: { businesses: 3, contacts: 5000, emailsPerMonth: 10000, whatsappOffersPerMonth: 500, storageGb: 10, ads: true } },
+    { id: "pro", name: "Pro", price: 199, suits: "For up to 5 businesses.", limits: { businesses: 5, contacts: 50000, emailsPerMonth: 50000, whatsappOffersPerMonth: 5000, storageGb: 50, ads: true } },
   ] satisfies Plan[],
 
   /**
@@ -79,11 +76,7 @@ export const pricing = {
    */
   foundingMember: { enabled: false, label: "", note: "" },
   /** The free trial has smaller limits (app: platform setting billing:trial). */
-  trialLimits: { contacts: 100, emailsPerMonth: 100, aiCredits: 20, whatsappOffers: 0 },
-  /** One pack of extra credits (app: platform setting billing:topups). Bought credits last 12 months. */
-  creditPack: { credits: 500, price: 15, validMonths: 12 },
-  /** Credits one thing costs (app: src/lib/ai/config.ts, default prices). */
-  creditCost: { picture: 2, voiceOver: 3, reel: 50 },
+  trialLimits: { contacts: 100, emailsPerMonth: 100, whatsappOffers: 0 },
   /** Days of grace after a failed payment before the business becomes view only (app: GRACE_DAYS). */
   graceDays: 7,
 };
@@ -103,11 +96,11 @@ export const product = {
   promiseTail: "No expert needed.",
   /** The one paragraph every page, llms.txt and the structured data repeat. */
   whatIs:
-    "Autobytee is an online app that helps any business find, answer and keep its customers. You connect the website you already have, press “Set it up for me”, and use only the parts you want: one inbox, bookings, emails and offers, follow-ups, reviews and a simple results page, and more parts, such as posts, ads, WhatsApp and an AI studio, are being added. It is made for people who are not technical, so nobody needs an expert to run it. Plans start at $15 a month, with a 7-day free trial and no card needed. Autobytee is not open yet: join the waitlist.",
+    "Autobytee is an online app that helps any business find, answer and keep its customers. You connect the website you already have, press “Set it up for me”, and use only the parts you want: one inbox, bookings, emails and offers, follow-ups, reviews and a simple results page, and more parts, such as posts, ads and WhatsApp, are being added. It is made for people who are not technical, so nobody needs an expert to run it. Plans start at $99 a month, with a 7-day free trial and no card needed. Autobytee is not open yet: join the waitlist.",
   /** Search and share text. */
   title: "Autobytee | One online app to find, answer and keep your customers",
   description:
-    "Autobytee is an online app that helps your business find, answer and keep its customers. Connect your website, press one button and we set it up for you. No expert needed. Plans from $15 a month.",
+    "Autobytee is an online app that helps your business find, answer and keep its customers. Connect your website, press one button and we set it up for you. No expert needed. Plans from $99 a month.",
 };
 
 /* ---------- What it does ---------- */
@@ -183,13 +176,6 @@ export const features: Feature[] = [
     body: "Make an ad in a few taps. You always see the most it can cost, and nothing is shown until you press go.",
     status: "soon",
     note: "Opens after Meta approves our app. We do not promise any ad results.",
-  },
-  {
-    id: "studio",
-    icon: "wand",
-    title: "AI studio",
-    body: "Type an idea. Get a picture, a short reel or a voice-over made for your business. You see the cost in credits before you press Make it.",
-    status: "soon",
   },
 ];
 
@@ -280,12 +266,8 @@ export const productFaqs = [
     a: "We cannot promise that, and nobody honest can. What we promise is control: you set the daily amount, you always see the most the ad can cost, and nothing is shown until you press go.",
   },
   {
-    q: "What are AI credits?",
-    a: `Credits pay for things the AI makes for you: a picture uses ${pricing.creditCost.picture} (best quality 4), a voice-over ${pricing.creditCost.voiceOver} and a short video ${pricing.creditCost.reel}. Before you press Make it, you see how many credits it will use and how many you have left, and credits come back if something fails. Your plan gives you new credits every month. The AI studio is not open yet.`,
-  },
-  {
     q: "What does the free trial include?",
-    a: `${pricing.trialDays} days free, with no card needed. The limits are smaller while you try: ${pricing.trialLimits.emailsPerMonth} emails, ${pricing.trialLimits.contacts} contacts and ${pricing.trialLimits.aiCredits} AI credits, and no WhatsApp offers. You can prepare an ad but not start it. The trial starts when your place opens, not when you join the waitlist.`,
+    a: `${pricing.trialDays} days free, with no card needed. The limits are smaller while you try: 1 business, ${pricing.trialLimits.contacts} contacts and ${pricing.trialLimits.emailsPerMonth} emails, and no WhatsApp offers. You can prepare an ad but not start it. The trial starts when your place opens, not when you join the waitlist.`,
   },
   {
     q: "Is there an online store?",
@@ -297,7 +279,7 @@ export const productFaqs = [
   },
   {
     q: "How do I get help?",
-    a: "Help is by email and WhatsApp, in English. Write to contact@autobytee.com and a real person will reply.",
+    a: "Help is by email, in English. Write to contact@autobytee.com and a real person will reply.",
   },
   {
     q: "Is this a CRM or an ERP?",

@@ -170,24 +170,6 @@ export function AdsScene() {
   );
 }
 
-export function StudioScene() {
-  return (
-    <div className="pl-scene pl-anim flex h-full flex-col gap-3" aria-hidden="true">
-      <div className="rounded-xl bg-white/10 p-3 text-[0.82rem] text-[#fffcf8]">
-        A straw hat on a sunny table<span className="pl-caret" />
-      </div>
-      <div className="flex items-center gap-3">
-        <span className="rounded-lg bg-accent px-3 py-1.5 text-[0.74rem] font-semibold text-on-accent" style={loop(0, "pl-press")}>Make it</span>
-        <span className="text-[0.72rem] text-[#fffcf8]/70">4 credits</span>
-      </div>
-      <div className="relative mt-auto overflow-hidden rounded-xl bg-white/10">
-        <Pic kind={2} drawn className="aspect-[5/3] w-full" />
-        <span className="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/45 to-transparent" style={{ ...loop(0.8, "pl-sweep"), opacity: 0.9 }} />
-      </div>
-    </div>
-  );
-}
-
 export function WebsiteScene() {
   const items: [string, boolean][] = [["Contact details found", true], ["Pages read", true], ["Chat button ready", true], ["Booking page linked", true], ["Search title missing", false]];
   return (
@@ -196,7 +178,7 @@ export function WebsiteScene() {
         <div key={item} className="flex items-center gap-2.5 rounded-lg border border-line-mid bg-white px-3 py-2.5 text-[0.78rem] text-fg">
           <span className={`grid h-5 w-5 flex-none place-items-center rounded-full text-[0.65rem] font-bold ${ok ? "bg-mint/15 text-mint" : "bg-accent/20 text-coral"}`}>{ok ? "✓" : "!"}</span>
           {item}
-          {!ok && <span className="ml-auto text-[0.62rem] font-medium text-coral">Fix it</span>}
+          {!ok && <span className="ml-auto text-[0.62rem] font-medium text-coral">To fix</span>}
         </div>
       ))}
     </div>

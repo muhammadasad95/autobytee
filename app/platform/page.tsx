@@ -17,7 +17,7 @@ export default function Platform() {
           The Autobytee <em>platform</em>
         </>
       }
-      updated="27 December 2026"
+      updated="28 December 2026"
     >
       <p>
         One simple place for a business to be found, to take enquiries, bookings and payments, and to talk to customers. It is built for people who run a business from their phone, not for IT teams. Businesses sign in at <a href="https://admin.autobytee.com">admin.autobytee.com</a>.
@@ -28,7 +28,6 @@ export default function Platform() {
         <li>Your own website pages, bookings, forms and a chat button, all in one place.</li>
         <li>WhatsApp, Facebook and Instagram messages in one inbox, with ready replies.</li>
         <li>Emails and offers to customers who agreed to receive them.</li>
-        <li>Simple posts, pictures and short videos made for you, using credits that come with your plan.</li>
         <li>Plain monthly plans, with a 7-day free trial and no card needed. See <Link href="/pricing">pricing</Link>.</li>
       </ul>
 
