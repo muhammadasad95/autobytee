@@ -78,7 +78,7 @@ export function PricingMini() {
         </tbody>
       </table>
       <p className="border-t border-line px-4 py-3 text-xs text-soft">
-        Online store included. The monthly limits are shared across your businesses. {pricing.trialDays} days free, no card.
+        For businesses in any country. Prices are in US dollars. Online store included. The monthly limits are shared across your businesses. {pricing.trialDays} days free, no card.
         <span className="mt-1 block">
           Read our <a className="underline" href="/terms">Terms</a>, <a className="underline" href="/privacy">Privacy Policy</a> and <a className="underline" href="/refund">Refund Policy</a>. Questions: <a className="underline" href="mailto:contact@autobytee.com">contact@autobytee.com</a>.
         </span>
