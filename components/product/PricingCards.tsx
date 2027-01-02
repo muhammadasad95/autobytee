@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { money, number, pricing, trialLine, type Plan } from "@/data/product";
+import { startCta } from "@/data/site";
 import { Check } from "../ui";
 
 const B = ({ children }: { children: ReactNode }) => <strong className="font-semibold">{children}</strong>;
@@ -10,12 +11,8 @@ function cardLines(plan: Plan) {
   return [
     { key: "biz", node: <><B>{l.businesses === 1 ? "1 business" : `Up to ${l.businesses} businesses`}</B></> },
     { key: "emails", node: <><B>{number(l.emailsPerMonth)}</B> emails a month</> },
-    l.whatsappOffersPerMonth > 0
-      ? { key: "wa", node: <><B>{number(l.whatsappOffersPerMonth)}</B> WhatsApp offers a month</> }
-      : { key: "wa", node: <><B>No</B> WhatsApp offers</>, off: true },
     { key: "contacts", node: <><B>{number(l.contacts)}</B> contacts</> },
     { key: "storage", node: <><B>{l.storageGb} GB</B> storage</> },
-    l.ads ? { key: "ads", node: <>Facebook and Instagram ads</> } : { key: "ads", node: <><B>No</B> Facebook and Instagram ads</>, off: true },
     { key: "core", node: <>Inbox, bookings and deals</> },
     { key: "store", node: <>Online store on an autobytee.com address</> },
     { key: "trial", node: <>{trialLine}</> },
@@ -72,8 +69,8 @@ export function PricingCards() {
             </ul>
 
             <div className="mt-auto pt-8">
-              <a href="/#waitlist" className={`btn w-full ${featured ? "btn-primary" : "btn-ghost"}`}>
-                Join the waitlist
+              <a href={startCta.href} className={`btn w-full ${featured ? "btn-primary" : "btn-ghost"}`}>
+                {startCta.label}
               </a>
             </div>
           </div>

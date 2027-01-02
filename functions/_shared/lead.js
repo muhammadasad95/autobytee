@@ -1,5 +1,5 @@
 /**
- * Shared by /api/waitlist and /api/contact (Cloudflare Pages Functions).
+ * Shared by /api/contact (Cloudflare Pages Functions).
  * This file has no onRequest export, so it is not a route.
  *
  * It does what functions/api/scope.js does for the scope form: check the post,

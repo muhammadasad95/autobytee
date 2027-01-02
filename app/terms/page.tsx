@@ -30,11 +30,11 @@ export default function Terms() {
 
       <h2>The Autobytee product</h2>
       <p>
-        {site.name} also offers a software product for businesses (website connection, inbox, emails, bookings and more). Joining the waitlist does not create an account and is not a purchase. We open places a few at a time and email you when yours opens.
+        {site.name} also offers a software product for businesses (website connection, inbox, emails, bookings and more). Starting a free trial creates an account for you and your business. It is not a purchase, and no card is asked for.
       </p>
       <ul>
         <li>Plans are priced in US dollars per month and start with a free trial. The price and trial shown on our <Link href="/pricing">pricing page</Link> apply when you sign up.</li>
-        <li>Some parts may open later than others. Parts that are not open yet are not available, and we do not promise a date.</li>
+        <li>When the free trial ends, nothing is charged and nothing is deleted. You can still see and download your information, and adding, sending and uploading pause until you choose a plan.</li>
         <li>We do not promise any sales, search rankings or advertising results.</li>
         <li>Money you have paid is handled as set out in our <Link href="/refund">Refund Policy</Link>.</li>
         <li>You keep ownership of your own information and can export it.</li>

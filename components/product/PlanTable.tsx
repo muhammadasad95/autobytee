@@ -22,10 +22,6 @@ const groups: Group[] = [
     title: "Messages",
     rows: [
       { label: "Emails a month", cells: num((p) => p.limits.emailsPerMonth) },
-      {
-        label: "WhatsApp offers a month",
-        cells: [starter, growth, pro].map((p) => ({ v: p.limits.whatsappOffersPerMonth ? number(p.limits.whatsappOffersPerMonth) : "Not included" })) as [Cell, Cell, Cell],
-      },
       { label: "One inbox", cells: each(yes) },
     ],
   },
@@ -33,8 +29,6 @@ const groups: Group[] = [
     title: "Marketing",
     rows: [
       { label: "Plan your posts", cells: each(yes) },
-      { label: "Posting for you on Facebook and Instagram", cells: each(yes) },
-      { label: "Facebook and Instagram ads", cells: [starter, growth, pro].map((p) => ({ v: p.limits.ads ? yes : "Not included" })) as [Cell, Cell, Cell] },
       { label: "Weekly summary email", cells: each(yes) },
     ],
   },

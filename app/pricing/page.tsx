@@ -7,7 +7,7 @@ import { ArrowRight, Container } from "@/components/ui";
 import { money, number, pricing, trialLine } from "@/data/product";
 
 const t = pricing.trialLimits;
-import { site, waitlistCta } from "@/data/site";
+import { site, startCta } from "@/data/site";
 
 const title = "Pricing";
 const description = `Autobytee plans from ${money(pricing.plans[0].price)} a month in US dollars, with ${pricing.trialDays} days free and no card needed. Every plan lists its businesses, emails, contacts and storage.`;
@@ -22,15 +22,15 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "When does my free trial start?",
-    a: `When your place on the waitlist opens, not before. You get ${pricing.trialDays} days free, and no card is needed to start.`,
+    a: `The moment you sign up. You get ${pricing.trialDays} days free, and no card is needed to start.`,
   },
   {
     q: "What happens when the trial ends?",
-    a: "You choose a plan and pay, or you stop. We never charge a card you did not give us. If you do nothing, you can still look at and download your own information.",
+    a: "Nothing is charged and nothing is deleted. You can still look at and download everything, but adding contacts, sending emails and uploading pause until you choose a plan. To carry on, choose a plan inside the app. Today you pay by bank transfer: ask for an invoice there, and we switch your plan on when your payment arrives.",
   },
   {
     q: "What do the prices include?",
-    a: "Prices are in US dollars, per month. Each plan lists its own limits, so you can see what you get before you pay. Autobytee is not open yet.",
+    a: "Prices are in US dollars, per month. Each plan lists its own limits, so you can see what you get before you pay.",
   },
   {
     q: "Can I change plan or cancel?",
@@ -46,7 +46,7 @@ const faqs = [
   },
   {
     q: "Are there other fees?",
-    a: "WhatsApp and Meta ads are paid to Meta, the company behind them, by your own account with them. We do not add anything on top and we do not take a share of your ad money.",
+    a: "No. The price of your plan is the whole price. We never charge more than the price you see.",
   },
 ];
 
@@ -89,7 +89,7 @@ export default function PricingPage() {
         <Container>
           <Reveal>
             <PricingCards />
-            <p className="mt-6 text-center text-soft">Autobytee is not open yet. Join the waitlist and we will tell you when it opens and which parts are ready on day one.</p>
+            <p className="mt-6 text-center text-soft">Start with a {trialLine}. Nothing is charged when it ends.</p>
             <p className="mt-2 text-center text-sm text-soft">
               Before you pay, read our <a className="underline" href="/terms">Terms</a>, <a className="underline" href="/privacy">Privacy Policy</a> and <a className="underline" href="/refund">Refund Policy</a>. Questions? <a className="underline" href="mailto:contact@autobytee.com">contact@autobytee.com</a>.
             </p>
@@ -108,8 +108,7 @@ export default function PricingPage() {
             <div className="card p-6 md:p-7">
               <h2 className="display text-[1.4rem]">The free trial</h2>
               <p className="mt-3 leading-relaxed text-soft">
-                {pricing.trialDays} days free, no card. The limits are smaller while you try: 1 business, {number(t.contacts)} contacts and {number(t.emailsPerMonth)} emails, and no WhatsApp
-                offers. You can prepare an ad but not start one. Pick a plan any time to lift the limits.
+                {pricing.trialDays} days free, no card. The limits are smaller while you try: 1 business, {number(t.contacts)} contacts and {number(t.emailsPerMonth)} emails. Pick a plan any time to lift the limits.
               </p>
             </div>
             <div className="card p-6 md:p-7">
@@ -120,16 +119,16 @@ export default function PricingPage() {
               </p>
             </div>
             <div className="card p-6 md:p-7">
-              <h2 className="display text-[1.4rem]">Paid to Meta, not to us</h2>
+              <h2 className="display text-[1.4rem]">When the trial ends</h2>
               <p className="mt-3 leading-relaxed text-soft">
-                WhatsApp needs your own WhatsApp Business number. Meta bills its own message fees, and your ad money, to your own account with Meta. We add nothing on top.
+                Nothing is charged and nothing is deleted. You can still see and download everything. Adding, sending and uploading pause until you choose a plan.
               </p>
             </div>
           </div>
 
           <p className="mt-8">
-            <a href={waitlistCta.href} className="btn btn-primary">
-              {waitlistCta.label}
+            <a href={startCta.href} className="btn btn-primary">
+              {startCta.label}
               <ArrowRight />
             </a>
           </p>

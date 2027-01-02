@@ -40,7 +40,7 @@ const productLd = {
         price: plan.price,
         priceCurrency: pricing.currency,
         url: `${site.url}/pricing`,
-        availability: "https://schema.org/PreOrder",
+        availability: "https://schema.org/InStock",
       })),
     },
     {

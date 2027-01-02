@@ -1,8 +1,9 @@
 /**
  * The product's feature pages (/features/...) and business pages (/for/...).
  * One entry is one page. Every sentence comes from what the Autobytee app does
- * (its own help pages and code) or from the owner. Parts that are not open to
- * customers yet say "not open yet" in plain words, with no label or chip.
+ * (its own help pages and code) or from the owner. Only parts a new business
+ * can use today are described here: posting for you, ads, WhatsApp sending and
+ * the Google profile check have no page.
  * Rules: plain words, no promised sales, rankings or results, no invented
  * numbers, customers or logos.
  */
@@ -26,8 +27,6 @@ export type SitePage = {
   h1: string;
   /** Two sentences that answer the question directly. */
   answer: string;
-  /** Optional plain line when the part is not open yet. */
-  notOpen?: boolean;
   steps: Step[];
   good: Good[];
   /** Picture: a real screen of the app, or a drawn sample card. */
@@ -39,7 +38,6 @@ export type SitePage = {
 };
 
 const U = "2026-12-28";
-export const NOT_OPEN = "This part is not open yet. Join the waitlist and we will tell you when it opens and which parts are ready on day one.";
 
 export const featurePages: SitePage[] = [
   {
@@ -62,7 +60,7 @@ export const featurePages: SitePage[] = [
       { t: "No surprise charges", d: "When a limit is reached, sending pauses and you see a plain message.", icon: "whatsapp" },
     ],
     faqs: [
-      { q: "What messages come into the inbox?", a: "People who fill in a form on your website, people who use the chat button, and people who reply to an email you sent from Autobytee. WhatsApp joins when you connect your own number." },
+      { q: "What messages come into the inbox?", a: "People who fill in a form on your website, people who use the chat button, and people who reply to an email you sent from Autobytee." },
       { q: "Do I need to be technical to set it up?", a: "No. You connect your website with one line, or use a form page or booking page that Autobytee gives you, and the messages arrive by themselves." },
       { q: "Can my team share the inbox?", a: "Yes. You invite people by email, choose what each one may see and do, and give conversations to each other with Assign to." },
       { q: "Does it replace my email?", a: "No. It keeps the conversations with your customers together. You keep your own email account for everything else." },
@@ -92,7 +90,7 @@ export const featurePages: SitePage[] = [
       { q: "Do customers need an account?", a: "No. They choose a service, a day and a time, type a name and a phone number or an email, and they are booked." },
       { q: "Can I add a booking for someone who phoned me?", a: "Yes. Add booking lets you pick the service, the day and a free time, then a name and a phone or an email." },
       { q: "Which time zone do customers see?", a: "Times are shown in your business time zone." },
-      { q: "Are reminders sent?", a: "Yes, by email: 24 hours before, 2 hours before, or off, as you choose. Customers who give an email also get a short email when you cancel. WhatsApp reminders are not open yet." },
+      { q: "Are reminders sent?", a: "Yes, by email: 24 hours before, 2 hours before, or off, as you choose. Customers who give an email also get a short email when you cancel." },
     ],
     related: ["inbox", "follow-ups-and-offers", "reviews"],
   },
@@ -125,7 +123,7 @@ export const featurePages: SitePage[] = [
       { q: "Does it track my position on Google?", a: "No. Autobytee does not track positions. It checks how your site is set up and counts visits." },
       { q: "What is GEO?", a: "It means making your site easy for AI assistants such as ChatGPT to read. Autobytee gives an online store a guide file for them, and you can switch it off." },
     ],
-    related: ["google-profile", "posts", "reviews"],
+    related: ["posts", "reviews", "inbox"],
   },
   {
     group: "features", slug: "follow-ups-and-offers", name: "Emails, offers and follow-ups", updated: U,
@@ -143,7 +141,6 @@ export const featurePages: SitePage[] = [
       { t: "Four ready follow-ups", d: "Thank new enquiries, remind you about waiting enquiries, check in again, ask for a review.", icon: "mail" },
       { t: "Kind to people", d: "One message per person per day, and quiet hours you set. One switch, Pause all, stops everything.", icon: "inbox" },
       { t: "Forms and offer pages", d: "One link or a QR code for an enquiry, a quote request or an offer. People who send them appear in your inbox.", icon: "deals" },
-      { t: "WhatsApp offers", d: "For people who agreed, from your own WhatsApp number. Meta charges its own fees.", icon: "whatsapp" },
     ],
     faqs: [
       { q: "Who can I send offers to?", a: "Only people who agreed: people who ticked the box on your form and people who signed up to your newsletter. Imported contacts are never signed up by the import." },
@@ -177,7 +174,7 @@ export const featurePages: SitePage[] = [
       { q: "How are review requests sent?", a: "By email, with your own link." },
       { q: "Does this work for a Google review?", a: "Any link where people can write a review for you works, and a Google review link is the usual choice." },
     ],
-    related: ["follow-ups-and-offers", "google-profile", "inbox"],
+    related: ["follow-ups-and-offers", "get-found", "inbox"],
   },
   {
     group: "features", slug: "posts", name: "Posts", updated: U,
@@ -202,64 +199,6 @@ export const featurePages: SitePage[] = [
       { q: "Does Autobytee post for me?", a: "Not yet. It plans your posts and reminds you with everything ready to copy. " },
       { q: "Can I plan posts for WhatsApp status too?", a: "You can tick WhatsApp status as a label so you remember where it goes. Nothing is sent." },
       { q: "Which time zone is used?", a: "Your business time zone, even if your phone shows another." },
-    ],
-    notOpen: true,
-    related: ["ads", "get-found", "inbox"],
-  },
-  {
-    group: "features", slug: "ads", name: "Ads", updated: U,
-    title: "Facebook and Instagram ads with a limit you set",
-    description: "Make an ad in a few steps. You always see the most it can cost, and it is made paused until the owner starts it.",
-    question: "How can I run Facebook and Instagram ads with a daily limit?",
-    h1: "Make an ad, see the most it can cost, then decide",
-    answer: "Autobytee helps you make a Facebook and Instagram ad in a few steps. You see the most it can ever cost before anything runs, and it is made paused until the owner starts it. We cannot promise sales or any ad result.",
-    view: "ads",
-    notOpen: true,
-    steps: [
-      { t: "Pick what you want", d: "More WhatsApp messages, more enquiries on your website, or more visitors." },
-      { t: "Check the money", d: "A daily amount and 7 days are filled in. A plain line shows the most it can ever cost." },
-      { t: "Make it, then start it", d: "The ad is made paused. Only the business owner can start it, with a two-step code and by typing the most it can cost." },
-    ],
-    good: [
-      { t: "You set the limit", d: "A plain line shows the most it can ever cost before anything runs.", icon: "ads" },
-      { t: "Paid to Meta", d: "Meta charges for ads to your own account with Meta. Autobytee adds nothing and takes no share.", icon: "whatsapp" },
-      { t: "Start from a ready example", d: "Change the headline, text and picture.", icon: "posts" },
-      { t: "Stop any time", d: "Pause or finish a campaign with one press.", icon: "ads" },
-    ],
-    faqs: [
-      { q: "Will the ads get me sales?", a: "We cannot promise that, and nobody honest can. What we promise is control: you set the amount, you see the most it can cost, and nothing is shown until you press go." },
-      { q: "Who pays for the ads?", a: "You pay Meta directly, through your own account with them." },
-      { q: "Can an ad start by itself?", a: "No. It is always made paused, and only the owner can start it." },
-    ],
-    related: ["posts", "get-found", "inbox"],
-  },
-  {
-    group: "features", slug: "google-profile", name: "Google profile", updated: U,
-    title: "Check your Google business profile in plain words",
-    description: "Your opening hours, photos, services and reviews are often the first thing people see on Google Maps. Autobytee checks your profile, gives it a score and tells you in plain words what to fix.",
-    question: "How do I check my Google Maps business profile?",
-    h1: "Your Google profile, checked in plain words",
-    answer: "Your opening hours, photos, services and reviews are often the first thing people see on Google Maps. Autobytee checks your profile, gives it a score and tells you in plain words what to fix. You make the changes yourself on Google.",
-    notOpen: true,
-    sample: {
-      title: "Profile check (a made-up example)",
-      lines: ["Opening hours: set", "Description: missing", "Photos: add two more", "2 reviews have no answer"],
-      note: "A drawn example, not a real profile.",
-    },
-    steps: [
-      { t: "We check your profile", d: "Opening hours, description, category, services, website and phone, photos, recent posts and reviews without an answer." },
-      { t: "You see a score and what to fix", d: "A short to-do list in plain words." },
-      { t: "You fix it on Google", d: "You make the changes yourself on Google. Autobytee does not change your profile for you." },
-    ],
-    good: [
-      { t: "You stay the owner", d: "Google asks the owner to do some things personally, such as proving the business is theirs. We show the exact steps and links.", icon: "globe" },
-      { t: "Nothing is changed for you", d: "Autobytee reads your profile and tells you what to fix. It does not edit it.", icon: "mail" },
-      { t: "Honest", d: "We never buy, invent, hide or filter reviews, and we do not promise a higher place on Google Maps.", icon: "deals" },
-    ],
-    faqs: [
-      { q: "Will this make me rank higher on Google Maps?", a: "We cannot promise a higher place. We show what is missing so your profile is complete." },
-      { q: "Does Autobytee change my Google profile?", a: "No. It checks your profile and tells you what to fix. You make the changes yourself on Google." },
-      { q: "Is Autobytee connected to Google?", a: "It works with Google through your own sign-in. Autobytee is not a Google product and is not run by Google." },
     ],
     related: ["get-found", "reviews", "inbox"],
   },

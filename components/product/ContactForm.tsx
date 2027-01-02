@@ -7,7 +7,7 @@ import { Alert, ArrowRight, Check } from "../ui";
 /**
  * The message form on /contact. Posts JSON to /api/contact
  * (functions/api/contact.js), which emails it to us. Same behaviour and spam
- * protection as the waitlist form, and the same email fallback if sending fails.
+ * protection as the scope form, and the same email fallback if sending fails.
  */
 
 type Field = "name" | "email" | "message";

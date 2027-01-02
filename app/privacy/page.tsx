@@ -28,7 +28,7 @@ export default function Privacy() {
           <strong>What you send us.</strong> When you use the scope request form we receive your name, email address, company (if you give it), the kind of work you need, your budget range and timeline (if you choose them) and the description you write.
         </li>
         <li>
-          <strong>The waitlist.</strong> When you join the Autobytee waitlist we receive your name, email address, business type, country and, if you give it, your WhatsApp number. We use them only to tell you when your place opens and to answer you. You can ask us to remove you at any time.
+          <strong>Signing up for Autobytee.</strong> When you start a free trial we receive your name, email address, the name and kind of your business and, if you give them, your country and website. We use them to create your account and business and to answer you. Details of what the Autobytee app keeps are in the section below. You can ask us to delete your account at any time.
         </li>
         <li>
           <strong>Messages.</strong> If you email us, use the contact form or book a call, we receive your name, email address and whatever you write.

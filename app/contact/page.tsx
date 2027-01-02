@@ -4,7 +4,7 @@ import { Container } from "@/components/ui";
 import { site } from "@/data/site";
 
 const title = "Contact";
-const description = "Write to Autobytee. A real person replies by email. Questions about the product, pricing, your waitlist place or a payment.";
+const description = "Write to Autobytee. A real person replies by email. Questions about the product, pricing, your free trial or a payment.";
 
 export const metadata: Metadata = {
   title,
@@ -23,7 +23,7 @@ export default function ContactPage() {
             Talk to <em>a real person.</em>
           </h1>
           <p className="mt-6 max-w-2xl text-xl leading-relaxed text-soft">
-            Questions about Autobytee, the price, your place on the waitlist or a payment? Write to us and we will reply by email.
+            Questions about Autobytee, the price, your free trial or a payment? Write to us and we will reply by email.
           </p>
         </Container>
       </header>

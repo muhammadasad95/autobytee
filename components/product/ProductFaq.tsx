@@ -1,4 +1,4 @@
-import { waitlistCta } from "@/data/site";
+import { startCta } from "@/data/site";
 import { Reveal } from "../Reveal";
 import { Heading, Plus, Section } from "../ui";
 
@@ -26,8 +26,8 @@ export function ProductFaq({
           <Heading className="mt-5">{title}</Heading>
           <p className="mt-4 max-w-md text-lg leading-relaxed text-soft md:mt-6">{intro}</p>
           <div className="mt-5 hidden md:mt-8 md:block">
-            <a href={waitlistCta.href} className="btn btn-primary">
-              {waitlistCta.label}
+            <a href={startCta.href} className="btn btn-primary">
+              {startCta.label}
             </a>
           </div>
         </Reveal>

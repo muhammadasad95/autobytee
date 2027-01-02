@@ -3,10 +3,10 @@ import { ProductFaq } from "./ProductFaq";
 import { Panel } from "./AppWindow";
 import { Reveal } from "../Reveal";
 import { ArrowRight, Container } from "../ui";
-import { allPages, kindData, NOT_OPEN, pagePath, type SitePage } from "@/data/sitePages";
+import { allPages, kindData, pagePath, type SitePage } from "@/data/sitePages";
 import { FollowUpsArt, ReviewsArt } from "./FeatureArt";
 import { ProductIcon } from "./icons";
-import { site, waitlistCta } from "@/data/site";
+import { site, startCta } from "@/data/site";
 import { Clip } from "./Clip";
 
 const photoFor: Record<string, { name: string; alt: string; pos: string }> = {
@@ -109,10 +109,9 @@ export function SitePageView({ page: p }: { page: SitePage }) {
               <h1 className="display mt-4 text-[clamp(2.2rem,4.6vw,3.8rem)]">{p.h1}</h1>
               <p className="mt-5 text-[1.15rem] leading-relaxed text-soft md:text-xl">{p.answer}</p>
               <p className="mt-6 flex flex-wrap gap-3">
-                <a href={waitlistCta.href} className="btn btn-primary">{waitlistCta.label}<ArrowRight /></a>
+                <a href={startCta.href} className="btn btn-primary">{startCta.label}<ArrowRight /></a>
                 <Link href="/pricing" className="btn btn-ghost">See prices</Link>
               </p>
-              {p.notOpen && <p className="mt-4 text-base text-soft">{NOT_OPEN}</p>}
             </div>
             <Picture p={p} />
           </div>

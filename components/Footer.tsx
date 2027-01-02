@@ -1,6 +1,6 @@
 import { businessPages, featurePages, pagePath } from "@/data/sitePages";
 import Link from "next/link";
-import { isSet, nav, site, waitlistCta } from "@/data/site";
+import { isSet, nav, signInLink, site, startCta } from "@/data/site";
 import { ArrowUpRight, Container, Wordmark } from "./ui";
 
 /**
@@ -33,9 +33,13 @@ export function Footer() {
             <p className="mt-5 max-w-sm leading-relaxed text-soft">
               An online app to find, answer and keep your customers.
             </p>
-            <a href={waitlistCta.href} className="btn btn-sm btn-primary mt-7">
-              {waitlistCta.label}
+            <a href={startCta.href} className="btn btn-sm btn-primary mt-7">
+              {startCta.label}
             </a>
+            <p className="mt-3 text-sm text-soft">
+              Already have a business?{" "}
+              <a href={signInLink.href} className="underline underline-offset-2 hover:text-fg">{signInLink.label}</a>
+            </p>
           </div>
 
           <nav aria-label="Product">
@@ -49,8 +53,13 @@ export function Footer() {
                 </li>
               ))}
               <li>
-                <a href={waitlistCta.href} className={link}>
-                  {waitlistCta.label}
+                <a href={startCta.href} className={link}>
+                  {startCta.label}
+                </a>
+              </li>
+              <li>
+                <a href={signInLink.href} className={link}>
+                  {signInLink.label}
                 </a>
               </li>
             </ul>

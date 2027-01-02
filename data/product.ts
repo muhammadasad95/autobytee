@@ -4,9 +4,9 @@
  *
  * Rules for the words here (see README, "Product site"):
  *  - Plain words a shop owner would use. Benefit first. No jargon.
- *  - Only describe what exists. Do not say a part is usable today unless it is
- *    open on the live app. No "Coming soon" chips: the site says once that it is
- *    not open yet.
+ *  - Only describe what a new business can use today on the live app. A part
+ *    that is not open to new businesses (posting for you, ads, WhatsApp sending,
+ *    the Google profile check) is not promised anywhere. No "Coming soon" chips.
  *  - No promises about sales, rankings or ad results. No made-up numbers,
  *    customers, logos or quotes.
  */
@@ -96,7 +96,7 @@ export const product = {
   promiseTail: "No expert needed.",
   /** The one paragraph every page, llms.txt and the structured data repeat. */
   whatIs:
-    "Autobytee is an online app that helps any business find, answer and keep its customers. You connect the website you already have, press “Set it up for me”, and use only the parts you want: one inbox, bookings, emails and offers, follow-ups, reviews and a simple results page, and more parts, such as posts, ads and WhatsApp, are being added. It is made for people who are not technical, so nobody needs an expert to run it. Plans start at $99 a month, with a 7-day free trial and no card needed. Autobytee is not open yet: join the waitlist.",
+    "Autobytee is an online app that helps any business find, answer and keep its customers. You connect the website you already have, press “Set it up for me”, and use only the parts you want: one inbox, bookings, emails and offers, follow-ups, reviews and a simple results page, and a planner for your posts. It is made for people who are not technical, so nobody needs an expert to run it. Plans start at $99 a month, with a 7-day free trial and no card needed. You can start your free trial today.",
   /** Search and share text. */
   title: "Autobytee | One online app to find, answer and keep your customers",
   description:
@@ -110,8 +110,8 @@ export type Feature = {
   icon: "globe" | "posts" | "whatsapp" | "inbox" | "mail" | "calendar" | "deals" | "ads" | "wand";
   title: string;
   body: string;
-  /** "live" is open to the businesses we invite today. "soon" is not open yet. */
-  status: "live" | "soon";
+  /** Every feature shown here is open to a new business today. */
+  status: "live";
   /** Optional extra line under the body, used to be exact about what is and is not ready. */
   note?: string;
 };
@@ -127,26 +127,16 @@ export const features: Feature[] = [
   {
     id: "posts",
     icon: "posts",
-    title: "Posts for Facebook and Instagram",
-    body: "Plan your posts ahead and see everything that is ready to post today.",
-    status: "soon",
-    note: "Planning works today. Posting for you comes after Meta approves our app.",
-  },
-  {
-    id: "whatsapp",
-    icon: "whatsapp",
-    title: "WhatsApp",
-    body: "Answer customers on WhatsApp from the same place, and send offers to people who said yes.",
-    status: "soon",
-    note: "Needs your own WhatsApp Business number. Opens after Meta approves our app.",
+    title: "A planner for your posts",
+    body: "Plan your posts ahead and see everything that is ready to post today. You copy the caption and pictures and post them yourself.",
+    status: "live",
   },
   {
     id: "inbox",
     icon: "inbox",
     title: "One inbox",
-    body: "Everyone who writes to you, from your website form or by email, in one list. Nobody gets forgotten.",
+    body: "Everyone who writes to you, from your website form, your chat button or by email, in one list. Nobody gets forgotten.",
     status: "live",
-    note: "WhatsApp, Facebook and Instagram messages join this list when they open.",
   },
   {
     id: "emails",
@@ -169,14 +159,6 @@ export const features: Feature[] = [
     body: "Every enquiry becomes a card on a simple board. Move it along until it is won. Bring your contacts in, or take them out, any time.",
     status: "live",
   },
-  {
-    id: "ads",
-    icon: "ads",
-    title: "Facebook and Instagram ads",
-    body: "Make an ad in a few taps. You always see the most it can cost, and nothing is shown until you press go.",
-    status: "soon",
-    note: "Opens after Meta approves our app. We do not promise any ad results.",
-  },
 ];
 
 /** Smaller things that already work, shown as one line under the grid. */
@@ -187,7 +169,7 @@ export const alsoIncluded = ["Reviews from happy customers", "A weekly summary o
 export const steps = [
   {
     title: "Tell us about your business",
-    body: "Sign in with your Google account and answer a few easy questions: your name, your website, what you sell.",
+    body: "Sign up with your email or your Google account and answer a few easy questions: your name, your business, your website if you have one.",
   },
   {
     title: "Press “Set it up for me”",
@@ -195,7 +177,7 @@ export const steps = [
   },
   {
     title: "Use it from your phone",
-    body: "Open one list of what needs you today: new messages, bookings, posts ready to go. Do the next thing and you are done.",
+    body: "Open one list of what needs you today: new messages, bookings, posts ready to copy. Do the next thing and you are done.",
   },
 ];
 
@@ -205,8 +187,8 @@ export const audiences = [
   { name: "Shops", body: "Answer customers, share new items and keep every enquiry in one list." },
   { name: "Clinics", body: "Let patients book a time, and send them a reminder." },
   { name: "Salons", body: "Fill the diary with bookings and remind people before they come." },
-  { name: "Restaurants", body: "Share your menu and offers, and answer the questions people ask every day." },
-  { name: "Clothing brands", body: "Post new designs, answer buyers and follow up with people who asked." },
+  { name: "Restaurants", body: "Keep your enquiries in one list, send offers to people who said yes, and answer the questions people ask every day." },
+  { name: "Clothing brands", body: "Plan your posts, answer buyers and follow up with people who asked." },
   { name: "Agencies", body: "Look after more than one business, each kept separate, from one place." },
 ];
 
@@ -223,11 +205,11 @@ export const productFaqs = [
   },
   {
     q: "What does “Set it up for me” do?",
-    a: "It walks you through the set-up one small step at a time. You tell us your business and website, you sign in to Google and Facebook yourself (we never see your password), and Autobytee connects what it can and shows you exactly what is left. You press the final buttons yourself, so nothing is changed behind your back.",
+    a: "It walks you through the set-up one small step at a time. You tell us your business and website, you sign in yourself (we never see your password), and Autobytee connects what it can and shows you exactly what is left. You press the final buttons yourself, so nothing is changed behind your back.",
   },
   {
-    q: "Is everything open today?",
-    a: "Autobytee is not open yet. Join the waitlist and we will tell you when it opens and which parts are ready on day one.",
+    q: "Can I start today?",
+    a: `Yes. Start your ${pricing.trialDays}-day free trial, with no card, on the sign-up page. You get your own business space, the inbox, bookings, emails and offers, follow-ups, reviews, a results page and a planner for your posts.`,
   },
   {
     q: "Do I need a website?",
@@ -246,28 +228,24 @@ export const productFaqs = [
     a: "The part that hit the limit pauses, and you see a plain message. You are never charged extra. You can move up a plan or wait for the new month. If a payment fails, everything keeps working for 7 days, and after that you can still see and download everything.",
   },
   {
-    q: "Is it safe to connect my Facebook?",
-    a: "You sign in to Facebook yourself, and we never see your Facebook or Google password. Ads are always made paused and nothing is spent until you press go. A second code from an authenticator app protects every login, and each business sees only its own information. You can disconnect at any time.",
+    q: "Is my information safe?",
+    a: "Each business sees only its own information. A second code from an authenticator app protects every login, and we never see your password. You can export your contacts at any time.",
   },
   {
     q: "Can my staff use it?",
     a: "Yes. You invite people by email and choose what each one may see and do.",
   },
   {
-    q: "Will it post on Facebook and Instagram for me?",
-    a: "Some parts open after the first day. We will tell the waitlist which are ready.",
-  },
-  {
-    q: "Do I need a WhatsApp Business number?",
-    a: "Yes, WhatsApp requires it. You use your own number, so your customers keep talking to the number they already know. Some parts open after the first day, and we will tell the waitlist which are ready. Meta charges its own message fees directly to your WhatsApp account, and we add nothing on top.",
-  },
-  {
-    q: "Will the ads get me sales?",
-    a: "We cannot promise that, and nobody honest can. What we promise is control: you set the daily amount, you always see the most the ad can cost, and nothing is shown until you press go.",
+    q: "Does Autobytee post on Facebook and Instagram, run ads or send WhatsApp messages?",
+    a: "Not for new businesses today. Autobytee helps you plan your posts and shows what is ready to post each day, and you copy and post them yourself. Ads, and sending WhatsApp messages from Autobytee, are not part of what you get now. A chat button on your website works, and your own WhatsApp stays yours.",
   },
   {
     q: "What does the free trial include?",
-    a: `${pricing.trialDays} days free, with no card needed. The limits are smaller while you try: 1 business, ${pricing.trialLimits.contacts} contacts and ${pricing.trialLimits.emailsPerMonth} emails, and no WhatsApp offers. You can prepare an ad but not start it. The trial starts when your place opens, not when you join the waitlist.`,
+    a: `${pricing.trialDays} days free, with no card needed. The limits are smaller while you try: 1 business, ${pricing.trialLimits.contacts} contacts and ${pricing.trialLimits.emailsPerMonth} emails. The trial starts when you sign up.`,
+  },
+  {
+    q: "What happens when the trial ends?",
+    a: "Nothing is charged and nothing is deleted. You can still see and download everything. Adding contacts, sending emails and uploading pause until you choose a plan. Today you pay by bank transfer: ask for an invoice inside the app, and we switch your plan on when your payment arrives.",
   },
   {
     q: "Is there an online store?",
@@ -291,23 +269,10 @@ export const productFaqs = [
 export const homeFaqs = [
   "What is Autobytee?",
   "What does “Set it up for me” do?",
-  "Is everything open today?",
+  "Can I start today?",
   "Do I need a website?",
   "What happens when I reach a limit?",
-  "Is it safe to connect my Facebook?",
+  "Is my information safe?",
+  "What happens when the trial ends?",
   "Is this a CRM or an ERP?",
 ].map((q) => productFaqs.find((f) => f.q === q)!);
-
-/* ---------- Waitlist form ---------- */
-
-export const waitlistForm = {
-  businessTypes: [
-    "Shop or store",
-    "Clinic or health",
-    "Salon or spa",
-    "Restaurant or cafe",
-    "Clothing brand",
-    "Agency",
-    "Something else",
-  ],
-};

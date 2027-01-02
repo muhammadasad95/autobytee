@@ -49,7 +49,7 @@ const bands: { key: string; title: string; heading: string; lead: string; items:
       { icon: "globe", t: "Set up to be found by Google and AI assistants", d: "Security, titles, descriptions, phone layout, sitemap and picture descriptions." },
       { icon: "globe", t: "A search score for an online store", d: "From 0 to 100, with a to-do list." },
       { icon: "posts", t: "Plan your Facebook and Instagram posts", d: "Ready to copy on the day." },
-      { icon: "ads", t: "Ads with your own limit", d: "You see the most an ad can cost. Nothing runs until you press go." },
+      { icon: "mail", t: "A weekly summary", d: "See how you did, by email." },
     ],
   },
   {
@@ -58,9 +58,9 @@ const bands: { key: string; title: string; heading: string; lead: string; items:
     lead: "Every message from your website, chat button and email lands in one inbox, so nobody is forgotten.",
     items: [
       { icon: "inbox", t: "One inbox", d: "Website forms, the chat button and email replies in one list." },
-      { icon: "whatsapp", t: "A chat button for your website", d: "Visitors message you or open WhatsApp." },
+      { icon: "whatsapp", t: "A chat button for your website", d: "Visitors write to you from any page." },
       { icon: "calendar", t: "Bookings", d: "Customers pick a time. You see your day." },
-      { icon: "whatsapp", t: "WhatsApp in the inbox", d: "Answer on your own number." },
+      { icon: "deals", t: "A deals board", d: "Every enquiry is a card you move along." },
     ],
   },
   {
@@ -84,7 +84,7 @@ export function FindAnswerKeep() {
           <h2 className="display max-w-3xl pt-12 text-[clamp(2rem,4.6vw,3.6rem)] md:pt-24">
             Find customers. Answer them. <span className="soft">Keep them.</span>
           </h2>
-          <p className="mt-4 max-w-2xl text-lg text-soft">Use only the parts you want. Autobytee is not open yet: join the waitlist and we will tell you when it opens and which parts are ready on day one.</p>
+          <p className="mt-4 max-w-2xl text-lg text-soft">Use only the parts you want. Start with a free trial and switch on one thing at a time.</p>
         </Reveal>
       </Container>
       {bands.map((b, bi) => (

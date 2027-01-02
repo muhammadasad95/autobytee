@@ -48,15 +48,11 @@ export const nav = [
 ];
 
 /**
- * THE SIGN-UP SWITCH. It is OFF. While it is false, every main button says
- * "Join the waitlist" and goes to the form on the home page. Set it to true on
- * the day sign-up opens: every main button then says "Start free" and links to
- * the app's sign-up page. This is the only place to change.
+ * The start button, used on every page. Sign-up is open: it leads to the app's
+ * sign-up page. The small sign-in link is for people who already have a business.
  */
-export const signupOpen = false;
-export const waitlistCta = signupOpen
-  ? { label: "Start free", short: "Start", href: "https://admin.autobytee.com/signup" }
-  : { label: "Join the waitlist", short: "Join", href: "/#waitlist" };
+export const startCta = { label: "Start your free trial", short: "Start free", href: "https://admin.autobytee.com/signup" };
+export const signInLink = { label: "Sign in", href: "https://admin.autobytee.com/login" };
 
 export type IconName =
   | "automation"

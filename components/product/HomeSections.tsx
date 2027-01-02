@@ -1,6 +1,6 @@
 "use client";
 
-import { waitlistCta } from "@/data/site";
+import { signInLink, site, startCta } from "@/data/site";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { homeFaqs, pricing, trialLine } from "@/data/product";
@@ -13,8 +13,7 @@ import { ProductIcon } from "./icons";
 import { PricingMini } from "./HomeV3";
 import { ProductFaq } from "./ProductFaq";
 import { AudienceArt, AudiencePhoto, audiencePhotos, type AudienceKind } from "./AudienceArt";
-import { AdsScene, BookingsScene, DealsScene, InboxScene, PlayWhenVisible, PostsScene, WebsiteScene } from "./Scenes";
-import { WaitlistForm } from "./WaitlistForm";
+import { BookingsScene, DealsScene, InboxScene, PlayWhenVisible, PostsScene, WebsiteScene } from "./Scenes";
 
 /* ---------- Hero: short headline, one line, two buttons, the product ---------- */
 
@@ -33,8 +32,8 @@ export function ProductHero() {
             Connect your website, press one button, and we set it up for you. No expert needed.
           </p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-            <a href={waitlistCta.href} className="btn btn-primary">
-              {waitlistCta.label}
+            <a href={startCta.href} className="btn btn-primary">
+              {startCta.label}
               <ArrowRight />
             </a>
             <a href="#how" className="btn btn-ghost">
@@ -219,13 +218,10 @@ export function Bento() {
           <Tile title="Customers book themselves">
             <BookingsScene />
           </Tile>
-          <Tile title="Run ads without an expert" className="lg:col-span-2" tone="peach" note="Set a daily limit. You always see the most it can cost.">
-            <AdsScene />
-          </Tile>
-          <Tile title="Your website, checked">
+          <Tile title="Your website, checked" className="lg:col-span-2">
             <WebsiteScene />
           </Tile>
-          <Tile title="Every enquiry on one board" className="md:col-span-2 lg:col-span-3">
+          <Tile title="Every enquiry on one board" className="md:col-span-2 lg:col-span-4">
             <DealsScene />
           </Tile>
         </PlayWhenVisible>
@@ -239,7 +235,7 @@ export function Bento() {
 
 const setupSteps = [
   { title: "Tell us your business and website", body: "Your name, your website and what you sell. It takes a minute." },
-  { title: "Sign in yourself", body: "You sign in to Google and Facebook yourself. We never see your password." },
+  { title: "Sign in yourself", body: "You sign in with your email or Google. Connecting anything else is always your own press." },
   { title: "We connect what we can", body: "Press “Set it up for me”. We check your website, connect what we can and show what is left." },
 ];
 
@@ -279,7 +275,7 @@ function SetupVisual({ step }: { step: number }) {
           ["Website found", true],
           ["Contact details read", true],
           ["Chat button added", true],
-          ["Facebook and Instagram: you press connect", false],
+          ["Emails to customers: you press send", false],
         ].map(([t, ok], i) => (
           <div key={String(t)} className="flex items-center gap-3 rounded-xl border border-line-mid bg-white px-4 py-3 text-[0.9rem]" style={{ animation: `pl-pop-keep 0.6s var(--ease) ${0.3 + i * 0.5}s both` }}>
             <span className={`grid h-6 w-6 flex-none place-items-center rounded-full text-xs font-bold ${ok ? "bg-mint/15 text-mint" : "bg-accent/20 text-coral"}`}>{ok ? "✓" : "!"}</span>
@@ -364,7 +360,7 @@ const apps: { n: string; icon: Parameters<typeof ProductIcon>[0]["name"]; c: str
   { n: "Social", icon: "posts", c: "#c2428c", badge: 12, r: "2deg" },
   { n: "Chat", icon: "whatsapp", c: "#1f9d62", badge: 7, r: "-2deg" },
   { n: "Email", icon: "mail", c: "#e08a1e", badge: 24, r: "3deg" },
-  { n: "Ads", icon: "ads", c: "#6b5bd2", badge: 2, r: "-4deg" },
+  { n: "Contacts", icon: "deals", c: "#6b5bd2", badge: 2, r: "-4deg" },
   { n: "Bookings", icon: "calendar", c: "#0f8f95", badge: 5, r: "2deg" },
 ];
 
@@ -470,15 +466,29 @@ export function FinalCta() {
       <Container>
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="display text-[clamp(2.4rem,6.4vw,4.8rem)] leading-[1.02]">
-            Get your place <em>in line.</em>
+            Start your <em>free trial.</em>
           </h2>
           <p className="mx-auto mt-5 max-w-lg text-balance text-lg text-fg/80 md:text-xl">
-            {pricing.trialDays} days free when your place opens. No card needed.
+            {trialLine}. You are not charged when it ends.
           </p>
-          <div className="mx-auto mt-9 max-w-xl">
-            <WaitlistForm id="waitlist" quick />
-            <p className="mt-4 text-sm text-fg/70">
-              We only use your details to tell you when your place opens. Read our{" "}
+          <div className="mt-9 flex flex-col items-center gap-4">
+            <a href={startCta.href} className="btn btn-primary">
+              {startCta.label}
+              <ArrowRight />
+            </a>
+            <p className="text-sm text-fg/70">
+              Already have a business?{" "}
+              <a href={signInLink.href} className="underline underline-offset-2 hover:text-fg">
+                {signInLink.label}
+              </a>
+              . Questions? Write to{" "}
+              <a href={`mailto:${site.email}`} className="underline underline-offset-2 hover:text-fg">
+                {site.email}
+              </a>
+              .
+            </p>
+            <p className="text-sm text-fg/70">
+              Read our{" "}
               <Link href="/privacy" className="underline underline-offset-2 hover:text-fg">
                 Privacy Policy
               </Link>

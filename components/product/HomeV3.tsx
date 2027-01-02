@@ -11,8 +11,8 @@ type Icon = Parameters<typeof ProductIcon>[0]["name"];
 /* ---------- You stay in control ---------- */
 
 const control = [
-  ["Ads are always made paused", "Nothing is shown and nothing is spent until you press go."],
-  ["You see the most an ad can cost", "You set the daily limit first."],
+  ["Nothing is sent until you press send", "Emails and offers wait for you. Nothing goes out behind your back."],
+  ["Nothing is charged behind your back", "The free trial needs no card, and it does not turn into a payment by itself."],
   ["Offers go only to people who agreed", "Everyone else is left out."],
   ["Your information is yours", "Disconnect an account or export your contacts at any time."],
 ] as const;
@@ -45,7 +45,6 @@ export function PricingMini() {
   const rows: [string, (p: (typeof pricing.plans)[number]) => string][] = [
     ["Businesses", (p) => (p.limits.businesses > 1 ? `Up to ${p.limits.businesses}` : "1")],
     ["Emails a month", (p) => number(p.limits.emailsPerMonth)],
-    ["WhatsApp offers", (p) => (p.limits.whatsappOffersPerMonth ? number(p.limits.whatsappOffersPerMonth) : "None")],
     ["Contacts", (p) => number(p.limits.contacts)],
     ["Storage", (p) => `${p.limits.storageGb} GB`],
   ];
