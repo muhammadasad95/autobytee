@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { site } from "@/data/site";
-import { ROBOT_FIELD, RobotCheck } from "../RobotCheck";
+import { ROBOT_FIELD, RobotCheck, resetRobotCheck } from "../RobotCheck";
 import { Alert, ArrowRight, Check } from "../ui";
 
 /**
@@ -85,8 +85,10 @@ export function ContactForm() {
         return setStatus("idle");
       }
       setNotice(res.status === 429 ? "wait" : res.status === 400 ? "robot" : "");
+      resetRobotCheck();
       setStatus("failed");
     } catch {
+      resetRobotCheck();
       setStatus("failed");
     }
   };

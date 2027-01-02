@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { booking, scopeForm, site, type IconName } from "@/data/site";
-import { ROBOT_FIELD, RobotCheck } from "./RobotCheck";
+import { ROBOT_FIELD, RobotCheck, resetRobotCheck } from "./RobotCheck";
 import { Alert, ArrowRight, Calendar, Check, Glyph } from "./ui";
 
 /**
@@ -135,8 +135,10 @@ export function ScopeForm() {
       if (ok) {
         setSentNeeds(needs);
       }
+      if (!ok) resetRobotCheck();
       setStatus(ok ? "sent" : "failed");
     } catch {
+      resetRobotCheck();
       setStatus("failed");
     }
   };

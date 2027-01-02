@@ -13,7 +13,10 @@ export const ROBOT_FIELD = "cf-turnstile-response";
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
 const SCRIPT = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 
-type Turnstile = { render: (el: HTMLElement, opts: Record<string, unknown>) => string; remove: (id: string) => void };
+type Turnstile = { render: (el: HTMLElement, opts: Record<string, unknown>) => string; remove: (id: string) => void; reset: (id: string) => void };
+
+/** A token works once. After a send that did not go through, the form calls this so the box makes a new one. */
+export const resetRobotCheck = () => window.dispatchEvent(new Event("robot-check-reset"));
 
 export function RobotCheck() {
   const box = useRef<HTMLDivElement>(null);
@@ -35,10 +38,16 @@ export function RobotCheck() {
       script.async = true;
       document.head.appendChild(script);
     }
+    const reset = () => {
+      const t = (window as unknown as { turnstile?: Turnstile }).turnstile;
+      if (id && t) t.reset(id);
+    };
+    window.addEventListener("robot-check-reset", reset);
     script.addEventListener("load", show);
     show();
     return () => {
       gone = true;
+      window.removeEventListener("robot-check-reset", reset);
       script?.removeEventListener("load", show);
       const t = (window as unknown as { turnstile?: Turnstile }).turnstile;
       if (id && t) t.remove(id);

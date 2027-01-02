@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { answerLabel, readinessQuestions, resultAsText, scoreReadiness, type Answer, type ReadinessResult } from "@/data/readiness";
 import { booking, site } from "@/data/site";
-import { ROBOT_FIELD, RobotCheck } from "./RobotCheck";
+import { ROBOT_FIELD, RobotCheck, resetRobotCheck } from "./RobotCheck";
 import { Alert, Calendar, Check } from "./ui";
 
 /**
@@ -266,8 +266,10 @@ function PlanForm({ text, score, hasGaps }: { text: string; score: number; hasGa
       });
       const body = (await res.json().catch(() => null)) as { ok?: boolean } | null;
       const ok = res.ok && !!body?.ok;
+      if (!ok) resetRobotCheck();
       setStatus(ok ? "sent" : "failed");
     } catch {
+      resetRobotCheck();
       setStatus("failed");
     }
   };
