@@ -54,7 +54,7 @@ export function LandingPage({ l }: { l: Landing }) {
                 <Link href="/pricing" className="btn btn-ghost">See prices</Link>
               </p>
               <p className="mt-3 text-base text-soft">{pricing.trialDays} days free. No card needed.</p>
-              {launchOffer.show && <p className="mt-2 text-base font-semibold text-coral">{launchOffer.line}</p>}
+              {launchOffer.show && <p className="mt-3 max-w-xl rounded-xl bg-[var(--ember-tint)] px-4 py-3 text-base font-semibold">{launchOffer.line}</p>}
             </div>
             <Shot shot={l.hero} priority />
           </div>
@@ -133,7 +133,7 @@ export function LandingPage({ l }: { l: Landing }) {
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="display text-[clamp(2.2rem,5.4vw,4rem)] leading-[1.04]">Start your <em>free trial.</em></h2>
             <p className="mx-auto mt-5 max-w-lg text-balance text-lg text-fg/80 md:text-xl">{pricing.trialDays} days free, no card needed. You are not charged when it ends.</p>
-            {launchOffer.show && <p className="mt-3 text-lg font-semibold">{launchOffer.line}</p>}
+            {launchOffer.show && <p className="mx-auto mt-3 max-w-lg text-balance text-lg font-semibold">{launchOffer.line}</p>}
             <div className="mt-8 flex flex-col items-center gap-4">
               <a href={start} className="btn btn-primary">{startCta.label}<ArrowRight /></a>
               <p className="text-sm text-fg/70">

@@ -192,11 +192,13 @@ export const realEstate: Landing = {
 };
 
 /**
- * The launch offer: 20% off the first month for the first 20 customers (owner's
- * decision). NOT published. Keep `show` false until the app can apply the
- * discount; then set it to true and every page shows the line under the button.
+ * The launch offer (owner's decision, 2 Jan 2027): 20% off the first month for
+ * the first 20 customers, then the normal price, on a plan paid by bank-transfer
+ * invoice. The app applies it (switched on 2 Jan 2027).
+ * TO REMOVE IT when the 20 places are gone: set `show` to false. Nothing else
+ * mentions the offer. Do not show a count of places left.
  */
-export const launchOffer = { show: false, line: "20% off your first month for the first 20 customers." };
+export const launchOffer = { show: true, line: "Launch offer: 20% off your first month for the first 20 customers, then the normal price. For plans paid by bank-transfer invoice." };
 
 export const restaurants: Landing = {
   slug: "restaurants",
