@@ -14,19 +14,24 @@ export type LandingRow = {
   title: string;
   body: string;
   points: string[];
-  shot: LandingShot;
+  /** A real screen. Rows without one are shown as text cards until a screen is captured. */
+  shot?: LandingShot;
 };
 
 export type Landing = {
-  slug: "clothing" | "real-estate";
+  slug: "clothing" | "real-estate" | "restaurants" | "clinics" | "retail-shops" | "salons-and-services" | "schools";
+  /** Short name for headings, for example "restaurants". */
+  plural: string;
   /** Page title (the site adds "| Autobytee"). */
   title: string;
   description: string;
   kicker: string;
   h1: string;
   intro: string;
-  /** The first, big screen next to the headline. */
-  hero: LandingShot;
+  /** The first, big screen next to the headline. Without one, `day` is shown there. */
+  hero?: LandingShot;
+  /** A short list of a normal day (used when there is no hero screen). */
+  day?: { title: string; steps: string[] };
   /** The first row is shown beside the headline; the page lists the rest below. */
   rows: LandingRow[];
   /** Short list of other tools made for this kind of business. */
@@ -50,6 +55,7 @@ const U = "2027-01-02";
 
 export const clothing: Landing = {
   slug: "clothing",
+  plural: "clothing brands",
   title: "Order, stock and customer software for clothing brands",
   description: "Autobytee gives a clothing brand one place for orders, sizes and stock, cash on delivery confirmations, exchanges and customer messages. Free for 7 days, no card.",
   kicker: "For clothing brands",
@@ -113,6 +119,7 @@ export const clothing: Landing = {
 
 export const realEstate: Landing = {
   slug: "real-estate",
+  plural: "real estate agencies",
   title: "Lead, listing and viewing software for real estate agencies",
   description: "Autobytee keeps every enquiry, rates it hot or warm, shows which properties fit each buyer and tracks viewings and deals for real estate agencies. Free for 7 days, no card.",
   kicker: "For real estate",
@@ -180,4 +187,181 @@ export const realEstate: Landing = {
   updated: U,
 };
 
-export const landings = [clothing, realEstate];
+/**
+ * The launch offer: 20% off the first month for the first 20 customers (owner's
+ * decision). NOT published. Keep `show` false until the app can apply the
+ * discount; then set it to true and every page shows the line under the button.
+ */
+export const launchOffer = { show: false, line: "20% off your first month for the first 20 customers." };
+
+const more = (slug: Landing["slug"], label: string) => ({ href: `/${slug}`, label });
+
+export const restaurants: Landing = {
+  slug: "restaurants",
+  plural: "restaurants",
+  title: "Orders, kitchen, delivery and day close software for restaurants",
+  description: "Autobytee gives a restaurant one place for the menu, phone and counter orders, the kitchen board, delivery riders and closing the day. Free for 7 days, no card.",
+  kicker: "For restaurants",
+  h1: "Take the order, run the kitchen, close the day",
+  intro: "Your menu on your website, orders from the phone and the counter, a kitchen board, delivery and the cash riders hold, all in one app made for restaurants. You do not need a technical person.",
+  day: { title: "A day in your restaurant", steps: ["Your menu is on your website, with what is sold out marked", "An order comes by phone: you type it, the kitchen sees it", "The kitchen moves it from New to Cooking to Ready", "A rider takes it, and you see the cash the rider owes you", "In the evening you count the till and close the day"] },
+  rows: [
+    { kicker: "Menu", title: "Your menu on your website in minutes", body: "Paste your dishes from Excel or Google Sheets and the menu is on your website. Your home page shows whether you are open, your delivery areas with the fee and smallest order, and every dish with an Add button.", points: ["Up to 200 dishes pasted at a time, each row checked before it is saved", "Sold out today, or hide a dish until you bring it back", "Sizes and extras on a dish"] },
+    { kicker: "Orders", title: "Take an order by phone or at the counter", body: "Tap the dishes, add a note for the kitchen such as no onion, and choose where it came from and how it is served. For delivery, pick the area and the page shows the fee and the total to tell the caller.", points: ["Phone, WhatsApp, walk-in or a delivery app", "Pickup, dine-in or delivery", "A customer who ordered before is found by their phone number"] },
+    { kicker: "Kitchen", title: "A board the kitchen can read at a glance", body: "Tickets sit under New, Accepted, Cooking and Ready. A red ticket marked LATE has waited too long. Kitchen staff see only this board, with no prices and no phone numbers.", points: ["One big button moves a ticket on", "Print a ticket on paper", "Close for now when you are too busy for website orders"] },
+    { kicker: "Delivery", title: "Riders, and the cash they hold", body: "Send an order with a rider and mark it delivered. A page shows how much cash each rider still owes you, order by order, until you count it and press settled.", points: ["Delivery zones with a fee, a smallest order and minutes", "Each rider sees only their own deliveries", "A ready WhatsApp message for the customer that you send yourself"] },
+    { kicker: "Close the day", title: "Count the till and close the day", body: "See the sales, the cancelled orders and the cash that should be in the till, with the cash still with riders taken off. Count it, write a note if it does not match, and close the day.", points: ["Closed days are kept and can be downloaded as a sheet", "Open orders must be finished or cancelled first", "Each branch closes its own day"] },
+    { kicker: "Your numbers", title: "See what sells and what does not", body: "Sales by hour, day and channel, the average bill, how long the kitchen takes, cancellations with their reasons, your best and slowest dishes and your repeat customers.", points: ["Each cashier and each rider", "Branches side by side", "A figure that cannot be worked out says so. It is never guessed"] },
+  ],
+  also: [
+    { t: "Tables and reservations", d: "Book tables, seat guests and never book a table twice for the same time." },
+    { t: "Combos and deals", d: "A deal price for a set of dishes, and a special of the day that ends by itself." },
+    { t: "Food cost and stock", d: "Ingredients, recipes, what a dish costs you and a low-stock list by supplier." },
+    { t: "Branches and staff", d: "Each branch has its own orders, kitchen and day close, and each person sees only theirs." },
+  ],
+  shared: sharedTools,
+  faqs: [
+    { q: "Can customers order from my website?", a: "Yes. Your website's home page is your menu, and customers add dishes to an order. Cash, bank transfer and pay on delivery work. Online card payment is not built yet." },
+    { q: "Does it send WhatsApp messages to customers by itself?", a: "Not yet. Each step gives you a ready message and you press send yourself." },
+    { q: "Can I use it for more than one branch?", a: "Yes. Each branch has its own orders, kitchen and day close, and you see them side by side. Branches share one menu for now." },
+    { q: "Do I need a printer?", a: "No. You can print tickets and receipts from your browser. Other kinds of receipt printers are not supported yet." },
+    { q: "How much does it cost?", a: "Plans start at $99 a month. You can try it free for 7 days, without a card, with smaller limits during the trial." },
+  ],
+  other: more("retail-shops", "Running a shop? See the page for retail shops"),
+  updated: U,
+};
+
+export const clinics: Landing = {
+  slug: "clinics",
+  plural: "clinics",
+  title: "Appointments, queue and fees software for clinics",
+  description: "Autobytee gives a clinic one place for doctors and their hours, appointments, the queue, fees and receipts, and reminders. No medical notes are kept. Free for 7 days, no card.",
+  kicker: "For clinics",
+  h1: "Fill every doctor's day and keep the front desk calm",
+  intro: "Doctors and their hours, appointments and a walk-in queue, fees with receipts, and reminders for tomorrow's patients. It runs the business side of your clinic and keeps no medical notes.",
+  day: { title: "A day at your front desk", steps: ["A patient books on your website, or you book them in seconds", "A walk-in joins the queue and sees about how long the wait is", "You press Arrived, Send in and Finished as the day goes", "You take the fee and print the receipt", "You close the drawer and see the day's numbers"] },
+  rows: [
+    { kicker: "Doctors and hours", title: "Every doctor, with sessions and days off", body: "Add each doctor with their speciality, fee and minutes for each patient, then their weekly sessions and leave days. Patients can only be booked inside a session, never on a leave day.", points: ["A doctor who sits mornings and evenings gets two sessions", "A doctor with a login sees only their own list, with no phone numbers", "Show chosen doctors on your website"] },
+    { kicker: "Appointments and queue", title: "Book a time. Run the queue.", body: "Choose the doctor, the day and a free time. Times already taken are not shown, so two people never get the same time. A patient who walks in joins the queue for that doctor.", points: ["How many are waiting and about how long", "Arrived, Send in and Finished on one big button", "Ask a patient to come back on a day you pick"] },
+    { kicker: "Fees and cash", title: "Take the fee, give a receipt, close the drawer", body: "Finished visits that are not paid yet wait in a list. Press Received, print the receipt, and at the end of the day count the drawer and close it.", points: ["Cash, bank or other", "A refund needs a reason and can never be more than was paid", "The receipt never shows the reason for the visit"] },
+    { kicker: "Reminders", title: "A ready message for tomorrow's patients", body: "Tomorrow's patients who agreed to be contacted each get a ready message with the time and the doctor. It never says why they are coming. You open WhatsApp, send it from the clinic's phone and press I sent it.", points: ["Patients asked to come back are listed", "So are those who did not come in the last 7 days", "Nothing is sent by itself"] },
+    { kicker: "Patients", title: "Names and phones, kept carefully", body: "Search by name or phone and see a patient's finished visits and total fees. Every time a record is opened, it is written down with who and when. Only the owner can download all patients or erase one.", points: ["A staff note for things like prefers evenings", "Consent recorded for each patient", "No diagnoses, prescriptions or test reports"] },
+    { kicker: "Your numbers", title: "See how the clinic is doing", body: "Patients seen, how many did not come, fees after refunds, new and returning patients, average waiting, each doctor, your busiest hours and where bookings came from, for 7, 30 or 90 days.", points: ["Fees still unpaid", "Download the numbers as a sheet", "A figure that cannot be worked out says so. It is never guessed"] },
+  ],
+  also: [
+    { t: "Online booking", d: "Off until you switch it on. Patients pick a doctor, a day and a free time. The page asks nothing about health." },
+    { t: "Roles", d: "Reception, doctors and the owner each see only what they need." },
+    { t: "Work with your own website", d: "Your website lists each doctor with speciality, fee and hours, and a button to book." },
+  ],
+  shared: sharedTools,
+  faqs: [
+    { q: "Does it keep medical records?", a: "No. It keeps no medical notes, diagnoses, prescriptions or test reports, on purpose. It runs the business side: doctors, bookings, the queue, names, phones, fees and cash." },
+    { q: "Can patients book online?", a: "Yes, when you switch it on. To change or cancel, the patient phones you. Patients cancelling online is not built yet." },
+    { q: "Does it send reminders by itself?", a: "Not yet. Each reminder is a ready message that you send from the clinic's phone." },
+    { q: "Can a clinic with several branches use it?", a: "Several branches in one clinic are not built yet." },
+    { q: "How much does it cost?", a: "Plans start at $99 a month. You can try it free for 7 days, without a card, with smaller limits during the trial." },
+  ],
+  other: more("salons-and-services", "Running a salon or a service business? See that page"),
+  updated: U,
+};
+
+export const retailShops: Landing = {
+  slug: "retail-shops",
+  plural: "shops",
+  title: "Stock, counter sales and customer credit software for shops",
+  description: "Autobytee gives a shop one place for products and stock, counter sales, the customer credit book, suppliers and closing the till. Free for 7 days, no card.",
+  kicker: "For retail shops",
+  h1: "Keep your stock honest and your counter fast",
+  intro: "Products and stock counts, sales at the counter, a customer credit book, suppliers and closing the till. Made for a shop, and it works on a phone.",
+  day: { title: "A day at your counter", steps: ["You find a product by name or barcode and tap to add it", "You choose cash, bank transfer or on credit", "The shelf count goes down by itself", "When stock arrives you receive it from the supplier", "At night you count the till and close it"] },
+  rows: [
+    { kicker: "Products and stock", title: "Counts you can trust", body: "Paste many products at once from a sheet with name, price, cost, stock, barcode, unit and a low-stock mark. After counting a shelf, fix the count with a reason. Every change is kept in History, and stock can never go below zero.", points: ["Up to 300 products pasted at a time, checked before saving", "A low-stock list of what is down to its mark", "A barcode belongs to one product only"] },
+    { kicker: "Sell at the counter", title: "Ring up a sale in seconds", body: "Find a product by name or scan its barcode, use plus and minus for how many, and choose Cash, Bank transfer or On credit. For cash the page shows the change to give back.", points: ["A receipt to print, or a message to copy for WhatsApp", "Cancel a wrong sale with a reason and the goods go back on the shelf", "A barcode scanner that types works"] },
+    { kicker: "Customer credit", title: "A credit book for the customers who pay later", body: "Add a customer with a name and phone and set their credit limit. A sale that would pass the limit is refused. When they pay, press Take the payment. Every sale and payment is a line in the book with a running balance.", points: ["Only the owner sets a limit or writes off a debt", "A ready reminder you send yourself", "Download who owes"] },
+    { kicker: "Suppliers and buying", title: "What you owe, and what to reorder", body: "When stock arrives, choose the supplier, the products, how many came and the cost of each. Counts go up, the latest cost is remembered and what you still owe is on the supplier's book.", points: ["Pay a supplier in parts, never more than you owe", "What to reorder, grouped by supplier, with a ready message"] },
+    { kicker: "Close your till", title: "Know that the cash is right", body: "Each cashier closes their own till: the page shows the cash that should be in the drawer, you type what you counted, and write why if it differs.", points: ["The owner sees every cashier's till", "A discount needs a reason, and the receipt shows only the amount"] },
+    { kicker: "Your numbers", title: "Sales, profit and what sits on the shelf", body: "Sales, what you kept, what the shelf is worth, what customers owe you and what you owe suppliers, plus your best sellers and the products that are in stock but not selling.", points: ["Products with no cost are named and left out, never guessed", "A cashier never sees cost"] },
+  ],
+  also: [
+    { t: "Roles", d: "A cashier sells and uses the credit book. A stock keeper manages products and buying. Only the owner sees cost, margin and numbers." },
+    { t: "Your own website", d: "An online shop for your products comes with your plan, and you can change it yourself." },
+  ],
+  shared: sharedTools,
+  faqs: [
+    { q: "Does it print tax invoices?", a: "Not yet. Receipts say they are not tax invoices. Weights and part units, scanning with the phone camera and expiry dates are not built yet." },
+    { q: "Can I use a barcode scanner?", a: "Yes, a scanner that types works. Scanning with the phone camera is not built yet." },
+    { q: "Can customers buy on credit?", a: "Yes. You set each customer's limit, and the book keeps every sale and payment." },
+    { q: "Is it hard to move my products in?", a: "No. Paste them from Excel or Google Sheets, press Check, and save the good lines." },
+    { q: "How much does it cost?", a: "Plans start at $99 a month. You can try it free for 7 days, without a card, with smaller limits during the trial." },
+  ],
+  other: more("restaurants", "Running a restaurant? See the page for restaurants"),
+  updated: U,
+};
+
+export const salonsAndServices: Landing = {
+  slug: "salons-and-services",
+  plural: "salons and service businesses",
+  title: "Bookings, quotes and jobs software for salons and service businesses",
+  description: "Autobytee gives salons, repair shops, studios, agencies, cleaners and tutors one place for bookings, quotes, jobs and payments. Free for 7 days, no card.",
+  kicker: "For salons and services",
+  h1: "Book the time, send the quote, get paid",
+  intro: "For salons, repair shops, studios, agencies, cleaners and tutors: bookings that never double-book a person, quotes that turn into jobs, and payments with a receipt.",
+  day: { title: "A day in your business", steps: ["A client books on your website, or you book them in seconds", "You press Done when they have been and Received when they pay", "A quote goes out on WhatsApp, and Client said yes makes it a job", "You move the job along and tick off its tasks", "You see who owes you and how the week went"] },
+  rows: [
+    { kicker: "Services and people", title: "What you sell, and who does it", body: "Add each service with its price and how many minutes it takes, then your people. A person is never booked twice at the same time.", points: ["Working hours for each person", "A services list with price and time on your website"] },
+    { kicker: "Bookings", title: "Choose the service, the person, the time", body: "Type the client's name and phone (a client is found again by phone number) and press Book it. If that person is busy, the page tells you and you choose another time. Press Done when they come, or Did not come.", points: ["Take the payment in parts, never more than the price", "A ready WhatsApp reminder that you send yourself"] },
+    { kicker: "Quotes", title: "A quote in a minute", body: "Choose the client, type what the quote is for and each line with item, how many and price. It gets a number like Q-0001. Send it on WhatsApp or print it. Every quote says it is not a tax invoice.", points: ["A valid-until day, so an old quote cannot be accepted", "Client said yes turns it into a job, once"] },
+    { kicker: "Jobs and money", title: "Run the job and take the money", body: "A board shows open jobs, late jobs and what is still due from clients. Move a job along its stages, add small tasks and tick them off, and take payments with a receipt.", points: ["Filter by Late, New, In progress, Waiting on the client or Done", "Only the owner gives money back, and it needs a reason"] },
+    { kicker: "Online booking", title: "Let clients book on your website", body: "When you switch it on, your website gets a booking page. The client picks the service, a person or anyone free, a day and a free time, and leaves a name and phone.", points: ["Off until you say", "Website bookings are marked in your bookings list"] },
+    { kicker: "Your numbers", title: "See how the business is doing", body: "Money received, what clients still owe, bookings held and missed, how many quotes you win, open and late jobs, your best services and what each person brought in.", points: ["Download the numbers as a sheet", "A figure that cannot be worked out says so. It is never guessed"] },
+  ],
+  also: [
+    { t: "Roles", d: "Front desk handles bookings, quotes and clients. A team member handles jobs and their payments. Numbers stay with the owner." },
+    { t: "Client consent", d: "A client is only messaged if they agreed, and a box on the booking records it." },
+  ],
+  shared: sharedTools,
+  faqs: [
+    { q: "Who is it for?", a: "Salons, repair shops, studios, agencies, cleaners and tutors: any business that books a time or quotes a job." },
+    { q: "Does it send reminders by itself?", a: "Not yet. Every reminder and quote message is a ready text that you send yourself." },
+    { q: "Can clients book and cancel online?", a: "Clients can book online when you switch it on. To change or cancel, they phone you. Deposits at booking are not built yet." },
+    { q: "Does it make tax invoices?", a: "Not yet. Quotes and receipts say they are not tax invoices." },
+    { q: "How much does it cost?", a: "Plans start at $99 a month. You can try it free for 7 days, without a card, with smaller limits during the trial." },
+  ],
+  other: more("clinics", "Running a clinic? See the page for clinics"),
+  updated: U,
+};
+
+export const schools: Landing = {
+  slug: "schools",
+  plural: "schools",
+  title: "Admissions, students and fees software for schools and academies",
+  description: "Autobytee gives schools, academies, tutoring and coaching centres one place for admission enquiries, students and parents, monthly fees and late-fee reminders. Free for 7 days, no card.",
+  kicker: "For schools",
+  h1: "Fill your seats and collect your fees",
+  intro: "For schools, academies, tutoring and coaching centres: admission enquiries from your website, students and parents, the month's fees made in one press, and a list of who is late.",
+  day: { title: "A month at your school", steps: ["A parent asks about admission on your website, with a follow-up set for the next day", "You move the enquiry from visit to test to offer, then press Enrol", "Once a month you press Make this month's fees", "You take payments and print receipts", "You open Who is late and send each parent a ready reminder"] },
+  rows: [
+    { kicker: "Classes and programmes", title: "Your classes, with fees and seats", body: "Type the class name, the level, the timing, the monthly fee and the seats. The list shows students and seats left in each class, and your website shows your classes with the monthly fee.", points: ["Leave seats empty for no limit", "Switch a class off to hide it from new admissions"] },
+    { kicker: "Admissions", title: "Follow every enquiry to a seat", body: "Enquiries from your website arrive with a follow-up set for the next day. Move each one along: Visit booked, Test booked, Offer a seat. Press Enrol and choose the class. A full class refuses, so seats are never over-sold.", points: ["Not joining asks for a reason, which feeds your numbers", "A ready WhatsApp message shows only if the parent agreed to be messaged"] },
+    { kicker: "Students and parents", title: "One parent, all their children", body: "Search by child, parent or phone. Brothers and sisters with the same parent phone share one parent. Open a student to see the parent, the siblings and the fee history. Only the least is kept about a child, and nothing about a child is shown on your website.", points: ["Child is leaving, with a reason", "Download the student list (owner only)"] },
+    { kicker: "Fees", title: "Make the month's fees in one press", body: "Choose the month and press Make this month's fees. Every current student gets one fee, due on the 10th. Pressing it twice never bills anyone twice. The top shows billed, collected, still due and late.", points: ["Take a payment, or a part payment, and print the receipt", "The owner can waive a fee or give money back, with a reason"] },
+    { kicker: "Late fees", title: "Who is late, and a reminder for each parent", body: "Late fees are grouped by parent, with how long they are late and a ready reminder. You send it yourself. Download the month's fees for everyone as a sheet.", points: ["Receipts say they are not tax invoices"] },
+    { kicker: "Your numbers", title: "Seats, fees and admissions", body: "Students and seats by class, what was billed, collected and still due for each class this month, and your admissions: how many came from the website, how many joined, and why families did not join.", points: ["Late fees in total, and who owes the most", "A figure that cannot be worked out says so. It is never shown as zero"] },
+  ],
+  also: [
+    { t: "Announcements", d: "Write a message once and choose the whole school or one class. Each family has a ready message, and you tick it as sent." },
+    { t: "Roles", d: "An admissions officer handles admissions and students. A fee clerk handles fees only. The owner sees everything." },
+  ],
+  shared: sharedTools,
+  faqs: [
+    { q: "Does it do attendance and report cards?", a: "Not yet. Attendance, marks and report cards, a parent login, timetables and bus routes are not built yet. It covers admissions, students, fees and announcements." },
+    { q: "Can parents pay online?", a: "Not yet. You take payments from parents in cash, by bank transfer or another way, and print the receipt." },
+    { q: "Does it message parents by itself?", a: "No. Every message is a ready text that you send on WhatsApp. Parents are only messaged if they agreed." },
+    { q: "Is it only for schools?", a: "It also suits academies, tutoring and coaching centres: anywhere that has classes, students and monthly fees." },
+    { q: "How much does it cost?", a: "Plans start at $99 a month. You can try it free for 7 days, without a card, with smaller limits during the trial." },
+  ],
+  other: more("clinics", "Running a clinic? See the page for clinics"),
+  updated: U,
+};
+
+export const landings = [clothing, realEstate, restaurants, clinics, retailShops, salonsAndServices, schools];

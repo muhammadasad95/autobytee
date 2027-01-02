@@ -3,7 +3,7 @@ import { ProductFaq } from "./ProductFaq";
 import { ArrowRight, Container } from "../ui";
 import { site, signInLink, startCta } from "@/data/site";
 import { pricing } from "@/data/product";
-import type { Landing, LandingShot } from "@/data/landing";
+import { launchOffer, type Landing, type LandingShot } from "@/data/landing";
 
 function Shot({ shot, priority = false }: { shot: LandingShot; priority?: boolean }) {
   return (
@@ -40,23 +40,36 @@ export function LandingPage({ l }: { l: Landing }) {
               <p className="kicker">{l.kicker}</p>
               <h1 className="display mt-4 text-[clamp(2.3rem,5vw,4rem)]">{l.h1}</h1>
               <p className="mt-5 max-w-xl text-[1.15rem] leading-relaxed text-soft md:text-xl">{l.intro}</p>
-              <ul className="mt-5 space-y-2">
+              {l.hero && <ul className="mt-5 space-y-2">
                 {l.rows[0].points.map((p) => (
                   <li key={p} className="flex gap-3 text-[1.05rem] leading-snug"><span aria-hidden="true" className="mt-2 h-2 w-2 flex-none rounded-full bg-accent" /><span>{p}</span></li>
                 ))}
-              </ul>
+              </ul>}
               <p className="mt-7 flex flex-wrap items-center gap-3">
                 <a href={startCta.href} className="btn btn-primary">{startCta.label}<ArrowRight /></a>
                 <Link href="/pricing" className="btn btn-ghost">See prices</Link>
               </p>
               <p className="mt-3 text-base text-soft">{pricing.trialDays} days free. No card needed.</p>
+              {launchOffer.show && <p className="mt-2 text-base font-semibold text-coral">{launchOffer.line}</p>}
             </div>
-            <Shot shot={l.hero} priority />
+            {l.hero ? <Shot shot={l.hero} priority /> : l.day && (
+              <div className="card p-6 md:p-8">
+                <p className="font-display text-[1.3rem] font-bold">{l.day.title}</p>
+                <ol className="mt-4 space-y-3">
+                  {l.day.steps.map((t, i) => (
+                    <li key={t} className="flex gap-3 text-[1.05rem] leading-snug">
+                      <span aria-hidden="true" className="grid h-7 w-7 flex-none place-items-center rounded-full bg-accent font-display text-base font-bold text-on-accent">{i + 1}</span>
+                      <span className="pt-0.5">{t}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
           </div>
         </Container>
       </header>
 
-      {l.rows.slice(1).map((r, i) => (
+      {(l.hero ? l.rows.slice(1) : []).map((r, i) => (
         <section key={r.title} className={`${i % 2 === 0 ? "bg-surface" : ""} py-12 md:py-20`} aria-labelledby={`row-${i}`}>
           <Container>
             <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
@@ -73,15 +86,37 @@ export function LandingPage({ l }: { l: Landing }) {
                   ))}
                 </ul>
               </div>
-              <div className={i % 2 === 1 ? "lg:order-1" : ""}><Shot shot={r.shot} /></div>
+              {r.shot && <div className={i % 2 === 1 ? "lg:order-1" : ""}><Shot shot={r.shot} /></div>}
             </div>
           </Container>
         </section>
       ))}
 
+      {!l.hero && (
+        <section className="bg-surface py-12 md:py-20">
+          <Container>
+            <h2 className="display text-[clamp(1.7rem,3.2vw,2.5rem)]">What {l.plural} can do with it</h2>
+            <ul className="mt-6 grid gap-4 md:grid-cols-2">
+              {l.rows.map((r) => (
+                <li key={r.title} className="card p-6">
+                  <p className="kicker">{r.kicker}</p>
+                  <h3 className="mt-2 font-display text-[1.4rem] font-bold leading-snug">{r.title}</h3>
+                  <p className="mt-2 text-[1.05rem] leading-relaxed text-soft">{r.body}</p>
+                  <ul className="mt-4 space-y-2">
+                    {r.points.map((p) => (
+                      <li key={p} className="flex gap-3 text-base leading-snug"><span aria-hidden="true" className="mt-2 h-2 w-2 flex-none rounded-full bg-accent" /><span>{p}</span></li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </section>
+      )}
+
       <section className="py-12 md:py-20">
         <Container>
-          <h2 className="display text-[clamp(1.7rem,3.2vw,2.5rem)]">Also made for {l.slug === "clothing" ? "clothing brands" : "real estate"}</h2>
+          <h2 className="display text-[clamp(1.7rem,3.2vw,2.5rem)]">Also made for {l.plural}</h2>
           <ul className="mt-6 grid gap-4 sm:grid-cols-2">
             {l.also.map((a) => (
               <li key={a.t} className="card p-5">
@@ -114,6 +149,7 @@ export function LandingPage({ l }: { l: Landing }) {
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="display text-[clamp(2.2rem,5.4vw,4rem)] leading-[1.04]">Start your <em>free trial.</em></h2>
             <p className="mx-auto mt-5 max-w-lg text-balance text-lg text-fg/80 md:text-xl">{pricing.trialDays} days free, no card needed. You are not charged when it ends.</p>
+            {launchOffer.show && <p className="mt-3 text-lg font-semibold">{launchOffer.line}</p>}
             <div className="mt-8 flex flex-col items-center gap-4">
               <a href={startCta.href} className="btn btn-primary">{startCta.label}<ArrowRight /></a>
               <p className="text-sm text-fg/70">
