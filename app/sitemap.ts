@@ -21,6 +21,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...blogPosts.map((post) => ({ url: `${site.url}${blogPath(post.slug)}`, lastModified: post.updated, priority: 0.8 })),
     ...servicePages.map((page) => ({ url: `${site.url}${servicePath(page.slug)}`, lastModified: "2026-12-17", priority: 0.9 })),
     ...projects.map((project) => ({ url: `${site.url}/work/${project.slug}`, lastModified: "2026-12-08", priority: 0.8 })),
+    { url: `${site.url}/clothing`, lastModified: "2027-01-02", priority: 0.8 },
+    { url: `${site.url}/real-estate`, lastModified: "2027-01-02", priority: 0.8 },
     ...allPages.map((page) => ({ url: `${site.url}${pagePath(page)}`, lastModified: page.updated, priority: 0.8 })),
     { url: `${site.url}/platform`, lastModified: "2026-12-28", priority: 0.4 },
     { url: `${site.url}/privacy`, lastModified: "2026-12-27", priority: 0.2 },
