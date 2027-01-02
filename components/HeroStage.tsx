@@ -84,7 +84,7 @@ export function HeroStage() {
                   Yes please
                 </p>
                 <p className="max-w-[84%] self-start rounded-[14px] rounded-bl-[5px] border border-line bg-raised px-[11px] py-[9px] text-[12px] leading-snug text-soft">
-                  Booked. You will get a reminder here an hour before.
+                  Booked. You will get a reminder here the day before.
                 </p>
                 <div className="mt-auto flex h-9 items-center rounded-full border border-line px-3.5 text-[11.5px] text-faint">
                   Type a message

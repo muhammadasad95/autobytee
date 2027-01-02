@@ -314,7 +314,30 @@ const kinds: Kind[] = [
 ];
 
 export const kindData = kinds;
+
+/** Old /for/ pages that now have a fuller page of their own. They redirect (public/_redirects). */
+export const movedBusinessPages: Record<string, string> = {
+  shops: "/retail-shops",
+  salons: "/salons-and-services",
+  clinics: "/clinics",
+  restaurants: "/restaurants",
+  "clothing-brands": "/clothing",
+};
+
+/** The "For your business" list in the menu and the footer. */
+export const businessLinks: { href: string; name: string }[] = [
+  { href: "/clothing", name: "Clothing brands" },
+  { href: "/real-estate", name: "Real estate" },
+  { href: "/restaurants", name: "Restaurants" },
+  { href: "/clinics", name: "Clinics" },
+  { href: "/retail-shops", name: "Retail shops" },
+  { href: "/salons-and-services", name: "Salons and services" },
+  { href: "/schools", name: "Schools" },
+  { href: "/for/agencies", name: "Agencies" },
+];
+
 for (const k of kinds) {
+  if (movedBusinessPages[k.slug]) continue;
   businessPages.push({
     group: "for", slug: k.slug, name: k.name, updated: U,
     title: `Customer messages, bookings and offers for ${k.plural}`,

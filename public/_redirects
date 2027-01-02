@@ -13,3 +13,13 @@
 /shops /retail-shops 301
 /salons /salons-and-services 301
 /school /schools 301
+/for/shops /retail-shops 301
+/for/shops/ /retail-shops 301
+/for/salons /salons-and-services 301
+/for/salons/ /salons-and-services 301
+/for/clinics /clinics 301
+/for/clinics/ /clinics 301
+/for/restaurants /restaurants 301
+/for/restaurants/ /restaurants 301
+/for/clothing-brands /clothing 301
+/for/clothing-brands/ /clothing 301

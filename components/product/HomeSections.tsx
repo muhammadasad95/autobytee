@@ -41,13 +41,14 @@ export function ProductHero() {
               See how set-up works
             </a>
           </div>
+          <p className="mt-3 text-sm text-soft">{trialLine[0].toUpperCase() + trialLine.slice(1)}.</p>
           <ChooseBusiness />
         </div>
       </Container>
       <Container className="mt-9 md:mt-11">
         <HeroScene />
         <p className="mx-auto mt-3 max-w-2xl pb-2 text-center text-xs text-faint">
-          A picture of Autobytee with a made-up shop, not real customers. <span className="whitespace-nowrap">{trialLine[0].toUpperCase() + trialLine.slice(1, trialLine.indexOf("day") + 3)}</span>{trialLine.slice(trialLine.indexOf("day") + 3)}.
+          A picture of Autobytee with a made-up shop, not real customers.
         </p>
       </Container>
     </section>

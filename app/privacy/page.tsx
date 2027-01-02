@@ -86,13 +86,14 @@ export default function Privacy() {
         Businesses use the Autobytee platform (admin.autobytee.com) to manage their website enquiries, social posts, ads and messages. Each business decides how its customers&rsquo; information is used. We run the platform on its behalf.
       </p>
       <p>
-        <strong>What we receive when a business connects an account.</strong> The business chooses what to connect, and signs in at Facebook, Google or GitHub itself. We never see those passwords.
+        <strong>What we receive when a business connects an account.</strong> The business chooses what to connect, and signs in at Facebook, Google or GitHub itself. We never see those passwords. A WordPress website is connected with an application password, described below.
       </p>
       <ul>
         <li>Facebook and Instagram: the name and ID of the Pages, Instagram accounts, ad accounts and Pixels the business chooses, and an access key that lets us publish posts and prepare ads when the business asks.</li>
         <li>WhatsApp: the business&rsquo;s WhatsApp account ID, phone number, display name and message templates, an access key, and whether a message was delivered. We use these to send the messages the business asks us to send.</li>
         <li>Google Search Console: how the business&rsquo;s website appears in Google Search.</li>
         <li>GitHub: access to the website code the business chooses, used only to propose the change it asked for. We do not store the code.</li>
+        <li>WordPress: the website address, a username and an application password that the business creates in WordPress for Autobytee. It is not the account&rsquo;s own password, it is stored encrypted, and the business can delete it in WordPress at any time. We use it only to make the changes the business asks for.</li>
       </ul>
       <p>
         <strong>What we receive about a business&rsquo;s customers.</strong> Enquiries sent through the business&rsquo;s website, such as a name, email address, phone number and message, orders if the business has a store, and page visits on its website.

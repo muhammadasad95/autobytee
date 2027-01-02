@@ -35,7 +35,7 @@ export default function Platform() {
       <ul>
         <li><strong>Sign in with Google.</strong> If you choose it, we receive your Google email address and name, only to know who you are. We read nothing else from your Google account.</li>
         <li><strong>Google Search Console (optional, only when you press Connect).</strong> With your permission we add your own website to Search Console, prove you own it, send your sitemap, and show you in plain words how your website appears in Google Search. We do this only for the website you pick and only when you ask.</li>
-        <li><strong>Disconnect any time.</strong> Press Disconnect on the Connections page: we revoke our access with Google and delete the stored key. You can also remove access at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
+        <li><strong>Disconnect any time.</strong> Press Disconnect on the Connections page: we delete the stored key and ask Google to revoke our access. If you also sign in to Autobytee with the same Google account, that sign-in stays. You can remove all access at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
       </ul>
       <p>
         Autobytee&rsquo;s use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.

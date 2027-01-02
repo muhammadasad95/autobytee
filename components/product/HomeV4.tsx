@@ -144,12 +144,12 @@ export function FindAnswerKeep() {
 /* ---------- Your kind of business: a photo for each ---------- */
 
 const kinds = [
-  { name: "Shop", page: "shops", photo: "shop", alt: "A shop owner smiling as she hands a customer a paper bag", pos: "50% 40%", ask: "Do you have this in blue?", reply: "Yes, one left. Want me to hold it for you?", book: "Pick-up · Saturday 11:00", offer: "New stock is in this week. Show this message for a small gift." },
-  { name: "Salon", page: "salons", photo: "salon", alt: "A hairdresser styling a client's hair in a salon", pos: "50% 40%", ask: "Can I come after work on Friday?", reply: "Yes, Friday 6:00 pm is free. Shall I book it?", book: "Haircut · Friday 6:00 pm", offer: "Bring a friend this month and you both get a free hair treatment." },
-  { name: "Clinic", page: "clinics", photo: "clinic", alt: "A doctor in a white coat talking with a patient at a table", pos: "50% 25%", ask: "Do you see children?", reply: "Yes. Pick a time that suits you.", book: "Check-up · Tuesday 10:00", offer: "A reminder: it is time for your yearly check-up. Book a time here." },
-  { name: "Restaurant", page: "restaurants", photo: "restaurant", alt: "A chef placing a plate of food on the kitchen counter", pos: "50% 45%", ask: "Is there a table for six tonight?", reply: "Yes, at 8:00 pm. Shall I hold it?", book: "Table for 6 · 8:00 pm", offer: "Try our new lunch plate this week." },
-  { name: "Clothing brand", page: "clothing-brands", photo: "clothing", alt: "A designer adjusting an orange garment on a stand in her studio", pos: "50% 35%", ask: "Is the green kurta back in stock?", reply: "Yes, in sizes M and L. Want the link?", book: "Fitting · Saturday 4:00 pm", offer: "The new collection is here. Be the first to see it." },
-  { name: "Agency", page: "agencies", photo: "agency", alt: "Three colleagues talking at a table with two laptops", pos: "50% 40%", ask: "Can you take on a new client in March?", reply: "Yes. Let us set up a short call.", book: "Intro call · Monday 2:00 pm", offer: "A free website check for new enquiries this month." },
+  { name: "Shop", page: "/retail-shops", photo: "shop", alt: "A shop owner smiling as she hands a customer a paper bag", pos: "50% 40%", ask: "Do you have this in blue?", reply: "Yes, one left. Want me to hold it for you?", book: "Pick-up · Saturday 11:00", offer: "New stock is in this week. Show this message for a small gift." },
+  { name: "Salon", page: "/salons-and-services", photo: "salon", alt: "A hairdresser styling a client's hair in a salon", pos: "50% 40%", ask: "Can I come after work on Friday?", reply: "Yes, Friday 6:00 pm is free. Shall I book it?", book: "Haircut · Friday 6:00 pm", offer: "Bring a friend this month and you both get a free hair treatment." },
+  { name: "Clinic", page: "/clinics", photo: "clinic", alt: "A doctor in a white coat talking with a patient at a table", pos: "50% 25%", ask: "Do you see children?", reply: "Yes. Pick a time that suits you.", book: "Check-up · Tuesday 10:00", offer: "A reminder: it is time for your yearly check-up. Book a time here." },
+  { name: "Restaurant", page: "/restaurants", photo: "restaurant", alt: "A chef placing a plate of food on the kitchen counter", pos: "50% 45%", ask: "Is there a table for six tonight?", reply: "Yes, at 8:00 pm. Shall I hold it?", book: "Table for 6 · 8:00 pm", offer: "Try our new lunch plate this week." },
+  { name: "Clothing brand", page: "/clothing", photo: "clothing", alt: "A designer adjusting an orange garment on a stand in her studio", pos: "50% 35%", ask: "Is the green kurta back in stock?", reply: "Yes, in sizes M and L. Want the link?", book: "Fitting · Saturday 4:00 pm", offer: "The new collection is here. Be the first to see it." },
+  { name: "Agency", page: "/for/agencies", photo: "agency", alt: "Three colleagues talking at a table with two laptops", pos: "50% 40%", ask: "Can you take on a new client in March?", reply: "Yes. Let us set up a short call.", book: "Intro call · Monday 2:00 pm", offer: "A free website check for new enquiries this month." },
 ] as const;
 
 export function KindSwitcher() {
@@ -208,7 +208,7 @@ export function KindSwitcher() {
             </div>
           </div>
         </div>
-        <p className="mt-5 text-center"><a href={`/for/${k.page}`} className="font-semibold text-coral underline-offset-4 hover:underline">More for a {k.name.toLowerCase()} →</a></p>
+        <p className="mt-5 text-center"><a href={k.page} className="font-semibold text-coral underline-offset-4 hover:underline">More for a {k.name.toLowerCase()} →</a></p>
       </Container>
     </section>
   );

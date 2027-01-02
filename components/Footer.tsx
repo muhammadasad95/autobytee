@@ -1,4 +1,4 @@
-import { businessPages, featurePages, pagePath } from "@/data/sitePages";
+import { businessLinks, featurePages, pagePath } from "@/data/sitePages";
 import Link from "next/link";
 import { isSet, nav, signInLink, site, startCta } from "@/data/site";
 import { ArrowUpRight, Container, Wordmark } from "./ui";
@@ -81,9 +81,9 @@ export function Footer() {
           <nav aria-label="For your business">
             <h2 className="font-semibold">For your business</h2>
             <ul className={`mt-5 ${column}`}>
-              {businessPages.map((f) => (
-                <li key={f.slug}>
-                  <Link href={pagePath(f)} className={`${link} xl:whitespace-nowrap`}>
+              {businessLinks.map((f) => (
+                <li key={f.href}>
+                  <Link href={f.href} className={`${link} xl:whitespace-nowrap`}>
                     {f.name}
                   </Link>
                 </li>

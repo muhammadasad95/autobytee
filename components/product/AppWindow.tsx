@@ -39,7 +39,7 @@ const Pill = ({ children, tone = "plain" }: { children: ReactNode; tone?: "plain
 function Today() {
   const rows = [
     { t: "New message", d: "From your website form: “Do you have this in blue?”", tag: "Reply", tone: "ember" as const },
-    { t: "Booking", d: "Tomorrow, 4:30 pm. A reminder goes out an hour before.", tag: "Confirmed", tone: "mint" as const },
+    { t: "Booking", d: "Tomorrow, 4:30 pm. A reminder goes out 2 hours before.", tag: "Confirmed", tone: "mint" as const },
     { t: "Post ready", d: "New arrivals, with the caption and pictures ready to copy.", tag: "Post it", tone: "plain" as const },
     { t: "Enquiry", d: "Asked about prices two days ago. No reply yet.", tag: "Follow up", tone: "plain" as const },
   ];

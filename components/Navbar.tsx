@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { nav, signInLink, site, startCta, startHref } from "@/data/site";
-import { businessPages, featurePages, pagePath } from "@/data/sitePages";
+import { businessLinks, featurePages, pagePath } from "@/data/sitePages";
 import { Close, Menu, Wordmark } from "./ui";
 
 /**
@@ -67,8 +67,8 @@ export function Navbar() {
                     <div>
                       <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-faint">For your business</p>
                       <ul className="space-y-1">
-                        {businessPages.map((f) => (
-                          <li key={f.slug}><Link href={pagePath(f)} className="block rounded-lg px-2 py-1.5 text-base hover:bg-raised">{f.name}</Link></li>
+                        {businessLinks.map((f) => (
+                          <li key={f.href}><Link href={f.href} className="block rounded-lg px-2 py-1.5 text-base hover:bg-raised">{f.name}</Link></li>
                         ))}
                       </ul>
                     </div>
@@ -132,8 +132,8 @@ export function Navbar() {
           </ul>
           <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-faint">For your business</p>
           <ul className="grid grid-cols-2 gap-x-4">
-            {businessPages.map((f) => (
-              <li key={f.slug}><Link href={pagePath(f)} onClick={close} className="block py-1.5 text-base">{f.name}</Link></li>
+            {businessLinks.map((f) => (
+              <li key={f.href}><Link href={f.href} onClick={close} className="block py-1.5 text-base">{f.name}</Link></li>
             ))}
           </ul>
         </nav>

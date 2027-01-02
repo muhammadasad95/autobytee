@@ -266,7 +266,7 @@ function BookingsLarge({ lt }: { lt: number }) {
           Sana · Fitting
         </span>
       </div>
-      <p className={`mt-2 text-[0.72rem] text-mint transition-opacity duration-300 ${lt >= 2200 ? "opacity-100" : "opacity-0"}`}>✓ A reminder goes out to Sana an hour before.</p>
+      <p className={`mt-2 text-[0.72rem] text-mint transition-opacity duration-300 ${lt >= 2200 ? "opacity-100" : "opacity-0"}`}>✓ A reminder goes out to Sana the day before.</p>
     </div>
   );
 }
@@ -355,7 +355,7 @@ function BookingsPhone({ lt }: { lt: number }) {
           );
         })}
       </ul>
-      <p className={`mt-3 rounded-xl border border-mint/30 bg-mint/10 px-3 py-2 text-[0.7rem] text-mint transition-opacity ${lt >= 1200 ? "opacity-100" : "opacity-0"}`}>New booking from your website. A reminder goes out an hour before.</p>
+      <p className={`mt-3 rounded-xl border border-mint/30 bg-mint/10 px-3 py-2 text-[0.7rem] text-mint transition-opacity ${lt >= 1200 ? "opacity-100" : "opacity-0"}`}>New booking from your website. A reminder goes out the day before.</p>
     </div>
   );
 }
