@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Container } from "../ui";
 
 const kinds = [
   ["Clothing brands", "/clothing"],
@@ -11,25 +10,20 @@ const kinds = [
   ["Schools", "/schools"],
 ] as const;
 
-/** Home page strip under the hero: a link to the page made for each kind of business. */
+/** Home page hero, under the buttons: a link to the page made for each kind of business. */
 export function ChooseBusiness() {
   return (
-    <section aria-labelledby="choose-business" className="py-8 md:py-10">
-      <Container>
-        <div className="mx-auto max-w-4xl text-center">
-          <h2 id="choose-business" className="text-xl font-semibold md:text-2xl">Choose your business</h2>
-          <p className="mt-1 text-base text-soft">See the tools made for it.</p>
-          <ul className="mt-4 flex flex-wrap justify-center gap-2">
-            {kinds.map(([name, href]) => (
-              <li key={href}>
-                <Link href={href} className="inline-flex min-h-11 items-center rounded-full border border-line-mid bg-white/70 px-4 py-2 text-base font-semibold hover:border-accent">
-                  {name}<span aria-hidden="true" className="ml-2 text-accent">&rarr;</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Container>
-    </section>
+    <nav aria-labelledby="choose-business" className="mx-auto mt-7 max-w-4xl">
+      <h2 id="choose-business" className="text-base font-semibold md:text-lg">Choose your business</h2>
+      <ul className="mt-3 flex flex-wrap justify-center gap-2">
+        {kinds.map(([name, href]) => (
+          <li key={href}>
+            <Link href={href} className="inline-flex min-h-10 items-center rounded-full border border-line-mid bg-white/70 px-3.5 py-1.5 text-[0.95rem] font-semibold hover:border-accent">
+              {name}<span aria-hidden="true" className="ml-1.5 text-accent">&rarr;</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }

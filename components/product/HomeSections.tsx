@@ -1,5 +1,6 @@
 "use client";
 
+import { ChooseBusiness } from "./ChooseBusiness";
 import { signInLink, site, startCta } from "@/data/site";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -40,6 +41,7 @@ export function ProductHero() {
               See how set-up works
             </a>
           </div>
+          <ChooseBusiness />
         </div>
       </Container>
       <Container className="mt-9 md:mt-11">
