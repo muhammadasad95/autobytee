@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { nav, signInLink, site, startCta } from "@/data/site";
+import { nav, signInLink, site, startCta, startHref } from "@/data/site";
 import { businessPages, featurePages, pagePath } from "@/data/sitePages";
 import { Close, Menu, Wordmark } from "./ui";
 
@@ -90,7 +90,7 @@ export function Navbar() {
 
         <div className="ml-auto flex items-center gap-2">
           <a href={signInLink.href} className="nav-link hidden px-2 text-sm sm:inline">{signInLink.label}</a>
-          <a href={startCta.href} className="btn btn-sm btn-primary max-[389px]:px-3">
+          <a href={startHref(pathname)} className="btn btn-sm btn-primary max-[389px]:px-3">
             <span className="hidden sm:inline">{startCta.label}</span>
             <span className="sm:hidden">{startCta.short}</span>
           </a>
@@ -138,7 +138,7 @@ export function Navbar() {
           </ul>
         </nav>
         <div className="flex flex-none flex-col gap-3 px-6 pb-8 pt-6">
-          <a href={startCta.href} onClick={close} className="btn btn-primary">
+          <a href={startHref(pathname)} onClick={close} className="btn btn-primary">
             {startCta.label}
           </a>
           <a href={signInLink.href} onClick={close} className="text-center text-sm underline underline-offset-2">Already have a business? {signInLink.label}</a>

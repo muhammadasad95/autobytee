@@ -41,8 +41,6 @@ export type Landing = {
   /** The things every business gets, in the same words on both pages. */
   shared: { t: string; d: string; to: string }[];
   faqs: { q: string; a: string }[];
-  /** The key the sign-up page uses for this kind of business (its "Kind of business" list). */
-  signupKind?: string;
   updated: string;
 };
 
@@ -59,7 +57,6 @@ const U = "2027-01-02";
 
 export const clothing: Landing = {
   slug: "clothing",
-  signupKind: "clothing",
   plural: "clothing brands",
   title: "Order, stock and customer software for clothing brands",
   description: "Autobytee gives a clothing brand one place for orders, sizes and stock, cash on delivery confirmations, exchanges and customer messages. Free for 7 days, no card.",
@@ -124,7 +121,6 @@ export const clothing: Landing = {
 
 export const realEstate: Landing = {
   slug: "real-estate",
-  signupKind: "real_estate",
   plural: "real estate agencies",
   title: "Lead, listing and viewing software for real estate agencies",
   description: "Autobytee keeps every enquiry, rates it hot or warm, shows which properties fit each buyer and tracks viewings and deals for real estate agencies. Free for 7 days, no card.",
@@ -200,18 +196,10 @@ export const realEstate: Landing = {
  * decision). NOT published. Keep `show` false until the app can apply the
  * discount; then set it to true and every page shows the line under the button.
  */
-/**
- * Sign-up link with the kind of business already chosen: the sign-up page reads
- * `?kind=` and ignores a value it does not know. Retail shops has no value on
- * purpose: the app has several shop kinds (grocery, electronics, ...), so the
- * owner picks their own on the form.
- */
-export const signupKindInLink = true;
 export const launchOffer = { show: false, line: "20% off your first month for the first 20 customers." };
 
 export const restaurants: Landing = {
   slug: "restaurants",
-  signupKind: "restaurant",
   plural: "restaurants",
   title: "Orders, kitchen, delivery and day close software for restaurants",
   description: "Autobytee gives a restaurant one place for the menu, phone and counter orders, the kitchen board, delivery riders and closing the day. Free for 7 days, no card.",
@@ -246,7 +234,6 @@ export const restaurants: Landing = {
 
 export const clinics: Landing = {
   slug: "clinics",
-  signupKind: "clinic",
   plural: "clinics",
   title: "Appointments, queue and fees software for clinics",
   description: "Autobytee gives a clinic one place for doctors and their hours, appointments, the queue, fees and receipts, and reminders. Free for 7 days, no card.",
@@ -311,7 +298,6 @@ export const retailShops: Landing = {
 
 export const salonsAndServices: Landing = {
   slug: "salons-and-services",
-  signupKind: "salon",
   plural: "salons and service businesses",
   title: "Bookings, quotes and jobs software for salons and service businesses",
   description: "Autobytee gives salons, repair shops, studios, agencies, cleaners and tutors one place for bookings, quotes, jobs and payments. Free for 7 days, no card.",
@@ -344,7 +330,6 @@ export const salonsAndServices: Landing = {
 
 export const schools: Landing = {
   slug: "schools",
-  signupKind: "school",
   plural: "schools",
   title: "Admissions, students and fees software for schools and academies",
   description: "Autobytee gives schools, academies, tutoring and coaching centres one place for admission enquiries, students and parents, monthly fees and late-fee reminders. Free for 7 days, no card.",

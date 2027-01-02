@@ -52,6 +52,24 @@ export const nav = [
  * sign-up page. The small sign-in link is for people who already have a business.
  */
 export const startCta = { label: "Start your free trial", short: "Start free", href: "https://admin.autobytee.com/signup" };
+/**
+ * Pages for one kind of business open sign-up with that kind already chosen.
+ * The values are the sign-up page's own keys; it ignores one it does not know.
+ * Retail shops has none on purpose (the app has several shop kinds).
+ */
+const signupKindByPath: Record<string, string> = {
+  "/clothing": "clothing",
+  "/real-estate": "real_estate",
+  "/restaurants": "restaurant",
+  "/clinics": "clinic",
+  "/salons-and-services": "salon",
+  "/schools": "school",
+};
+/** The sign-up address for a page: `path` is the page's address, such as "/clinics". */
+export function startHref(path?: string | null) {
+  const kind = signupKindByPath[(path || "").replace(/\/$/, "")];
+  return kind ? `${startCta.href}?kind=${kind}` : startCta.href;
+}
 export const signInLink = { label: "Sign in", href: "https://admin.autobytee.com/login" };
 
 export type IconName =

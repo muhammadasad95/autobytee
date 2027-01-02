@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { ProductFaq } from "./ProductFaq";
 import { ArrowRight, Container } from "../ui";
-import { site, signInLink, startCta } from "@/data/site";
+import { site, signInLink, startCta, startHref } from "@/data/site";
 import { pricing } from "@/data/product";
-import { landings, launchOffer, signupKindInLink, type Landing, type LandingShot } from "@/data/landing";
+import { landings, launchOffer, type Landing, type LandingShot } from "@/data/landing";
 
 function Shot({ shot, priority = false }: { shot: LandingShot; priority?: boolean }) {
   return (
@@ -30,7 +30,7 @@ export function landingLd(l: Landing) {
 }
 
 export function LandingPage({ l }: { l: Landing }) {
-  const start = signupKindInLink && l.signupKind ? `${startCta.href}?kind=${l.signupKind}` : startCta.href;
+  const start = startHref(`/${l.slug}`);
   const shown = l.rows.slice(1).filter((r) => r.shot);
   const more = [...l.rows.slice(1).filter((r) => !r.shot).map((r) => ({ t: r.title, d: r.body })), ...l.also];
   const others = landings.filter((x) => x.slug !== l.slug);
@@ -115,7 +115,7 @@ export function LandingPage({ l }: { l: Landing }) {
         </Container>
       </section>
 
-      <ProductFaq id="page-faq" kicker="Questions" title={<>Questions, <em>answered.</em></>} intro={<>Anything else? Write to {site.email}.</>} items={l.faqs} tone="ground" />
+      <ProductFaq id="page-faq" startHref={start} kicker="Questions" title={<>Questions, <em>answered.</em></>} intro={<>Anything else? Write to {site.email}.</>} items={l.faqs} tone="ground" />
 
       <section className="py-10 md:py-14">
         <Container>

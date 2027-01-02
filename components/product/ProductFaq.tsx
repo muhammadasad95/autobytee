@@ -10,6 +10,7 @@ export function ProductFaq({
   intro,
   items,
   tone = "surface",
+  startHref = startCta.href,
 }: {
   id?: string;
   kicker?: string;
@@ -17,6 +18,8 @@ export function ProductFaq({
   intro: React.ReactNode;
   items: { q: string; a: string }[];
   tone?: "ground" | "surface";
+  /** Sign-up address, when the page has its own (a kind of business already chosen). */
+  startHref?: string;
 }) {
   return (
     <Section id={id} tone={tone}>
@@ -26,7 +29,7 @@ export function ProductFaq({
           <Heading className="mt-5">{title}</Heading>
           <p className="mt-4 max-w-md text-lg leading-relaxed text-soft md:mt-6">{intro}</p>
           <div className="mt-5 hidden md:mt-8 md:block">
-            <a href={startCta.href} className="btn btn-primary">
+            <a href={startHref} className="btn btn-primary">
               {startCta.label}
             </a>
           </div>
