@@ -3,16 +3,16 @@ import { ProductFaq } from "./ProductFaq";
 import { ArrowRight, Container } from "../ui";
 import { site, signInLink, startCta } from "@/data/site";
 import { pricing } from "@/data/product";
-import { launchOffer, type Landing, type LandingShot } from "@/data/landing";
+import { landings, launchOffer, signupKindInLink, type Landing, type LandingShot } from "@/data/landing";
 
 function Shot({ shot, priority = false }: { shot: LandingShot; priority?: boolean }) {
   return (
-    <figure className="m-0">
-      <div className="overflow-hidden rounded-2xl border border-line-mid bg-[#0b0c0f] shadow-[0_40px_80px_-40px_rgb(0_0_0/0.6)]">
+    <figure className="m-0 min-w-0">
+      <div className={`rounded-2xl border border-line-mid bg-[#0b0c0f] shadow-[0_40px_80px_-40px_rgb(60_20_5/0.55)] ${shot.wide ? "overflow-x-auto" : "overflow-hidden"}`} tabIndex={shot.wide ? 0 : undefined}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={shot.src} alt={shot.alt} width={shot.w} height={shot.h} loading={priority ? "eager" : "lazy"} decoding="async" className="block h-auto w-full" />
+        <img src={shot.src} alt={shot.alt} width={shot.w} height={shot.h} loading={priority ? "eager" : "lazy"} decoding="async" className={`block h-auto ${shot.wide ? "w-[46rem] max-w-none md:w-full" : "w-full"}`} />
       </div>
-      <figcaption className="mt-2 text-sm text-faint">A real Autobytee screen with sample data.</figcaption>
+      <figcaption className="mt-2 text-sm text-faint">A real Autobytee screen with sample data.{shot.wide && <span className="md:hidden"> Swipe to see all of it.</span>}</figcaption>
     </figure>
   );
 }
@@ -30,13 +30,15 @@ export function landingLd(l: Landing) {
 }
 
 export function LandingPage({ l }: { l: Landing }) {
+  const start = signupKindInLink && l.signupKind ? `${startCta.href}?kind=${l.signupKind}` : startCta.href;
+  const others = landings.filter((x) => x.slug !== l.slug);
   return (
     <article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(landingLd(l)) }} />
       <header className="hero pb-12 pt-28 md:pt-36">
         <Container>
-          <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
-            <div>
+          <div className={l.hero?.wide ? "grid gap-10" : "grid items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-14"}>
+            <div className="min-w-0 max-w-3xl">
               <p className="kicker">{l.kicker}</p>
               <h1 className="display mt-4 text-[clamp(2.3rem,5vw,4rem)]">{l.h1}</h1>
               <p className="mt-5 max-w-xl text-[1.15rem] leading-relaxed text-soft md:text-xl">{l.intro}</p>
@@ -46,7 +48,7 @@ export function LandingPage({ l }: { l: Landing }) {
                 ))}
               </ul>}
               <p className="mt-7 flex flex-wrap items-center gap-3">
-                <a href={startCta.href} className="btn btn-primary">{startCta.label}<ArrowRight /></a>
+                <a href={start} className="btn btn-primary">{startCta.label}<ArrowRight /></a>
                 <Link href="/pricing" className="btn btn-ghost">See prices</Link>
               </p>
               <p className="mt-3 text-base text-soft">{pricing.trialDays} days free. No card needed.</p>
@@ -72,8 +74,8 @@ export function LandingPage({ l }: { l: Landing }) {
       {(l.hero ? l.rows.slice(1) : []).map((r, i) => (
         <section key={r.title} className={`${i % 2 === 0 ? "bg-surface" : ""} py-12 md:py-20`} aria-labelledby={`row-${i}`}>
           <Container>
-            <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
-              <div className={i % 2 === 1 ? "lg:order-2" : ""}>
+            <div className={r.shot?.wide ? "grid gap-8" : "grid items-center gap-8 lg:grid-cols-2 lg:gap-14"}>
+              <div className={r.shot?.wide ? "max-w-3xl" : i % 2 === 1 ? "lg:order-2" : ""}>
                 <p className="kicker">{r.kicker}</p>
                 <h2 id={`row-${i}`} className="display mt-3 text-[clamp(1.7rem,3.2vw,2.5rem)]">{r.title}</h2>
                 <p className="mt-4 text-[1.1rem] leading-relaxed text-soft">{r.body}</p>
@@ -86,7 +88,7 @@ export function LandingPage({ l }: { l: Landing }) {
                   ))}
                 </ul>
               </div>
-              {r.shot && <div className={i % 2 === 1 ? "lg:order-1" : ""}><Shot shot={r.shot} /></div>}
+              {r.shot && <div className={`min-w-0 ${!r.shot.wide && i % 2 === 1 ? "lg:order-1" : ""}`}><Shot shot={r.shot} /></div>}
             </div>
           </Container>
         </section>
@@ -133,9 +135,12 @@ export function LandingPage({ l }: { l: Landing }) {
           <h2 className="display text-[clamp(1.7rem,3.2vw,2.5rem)]">And everything every business gets</h2>
           <ul className="mt-6 grid gap-4 md:grid-cols-3">
             {l.shared.map((a) => (
-              <li key={a.t} className="card p-5">
-                <strong className="block font-display text-[1.15rem] font-bold leading-snug">{a.t}</strong>
-                <span className="mt-1 block text-[1.02rem] leading-snug text-soft">{a.d}</span>
+              <li key={a.t}>
+                <Link href={`/features/${a.to}`} className="card block h-full p-5">
+                  <strong className="block font-display text-[1.15rem] font-bold leading-snug">{a.t}</strong>
+                  <span className="mt-1 block text-[1.02rem] leading-snug text-soft">{a.d}</span>
+                  <span className="mt-3 block text-base font-semibold text-coral">Read about it →</span>
+                </Link>
               </li>
             ))}
           </ul>
@@ -144,6 +149,17 @@ export function LandingPage({ l }: { l: Landing }) {
 
       <ProductFaq id="page-faq" kicker="Questions" title={<>Questions, <em>answered.</em></>} intro={<>Anything else? Write to {site.email}.</>} items={l.faqs} tone="ground" />
 
+      <section className="py-10 md:py-14">
+        <Container>
+          <h2 className="display text-[1.6rem]">Another kind of business?</h2>
+          <ul className="mt-4 flex flex-wrap gap-3">
+            {others.map((o) => (
+              <li key={o.slug}><Link href={`/${o.slug}`} className="btn btn-ghost">{o.kicker}</Link></li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
       <section className="pl-final relative isolate overflow-clip py-16 md:py-24">
         <Container>
           <div className="mx-auto max-w-2xl text-center">
@@ -151,9 +167,9 @@ export function LandingPage({ l }: { l: Landing }) {
             <p className="mx-auto mt-5 max-w-lg text-balance text-lg text-fg/80 md:text-xl">{pricing.trialDays} days free, no card needed. You are not charged when it ends.</p>
             {launchOffer.show && <p className="mt-3 text-lg font-semibold">{launchOffer.line}</p>}
             <div className="mt-8 flex flex-col items-center gap-4">
-              <a href={startCta.href} className="btn btn-primary">{startCta.label}<ArrowRight /></a>
+              <a href={start} className="btn btn-primary">{startCta.label}<ArrowRight /></a>
               <p className="text-sm text-fg/70">
-                Already have a business? <a href={signInLink.href} className="underline underline-offset-2 hover:text-fg">{signInLink.label}</a>. <Link href={l.other.href} className="underline underline-offset-2 hover:text-fg">{l.other.label}</Link>.
+                Already have a business? <a href={signInLink.href} className="underline underline-offset-2 hover:text-fg">{signInLink.label}</a>.
               </p>
             </div>
           </div>

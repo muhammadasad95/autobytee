@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 
 /** The addresses that use the light product look. Everything else keeps the dark studio look. */
-const productPaths = new Set(["/", "/pricing", "/contact", "/refund"]);
+const productPaths = new Set(["/", "/pricing", "/contact", "/refund", "/clothing", "/real-estate", "/restaurants", "/clinics", "/retail-shops", "/salons-and-services", "/schools"]);
 
 export function ThemeShell({ children }: { children: ReactNode }) {
   const path = (usePathname() || "/").replace(/\/$/, "") || "/";
