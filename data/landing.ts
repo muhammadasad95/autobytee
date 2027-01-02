@@ -201,11 +201,12 @@ export const realEstate: Landing = {
  * discount; then set it to true and every page shows the line under the button.
  */
 /**
- * Sign-up link with the kind of business already chosen. The live sign-up page
- * does not read a kind from the link yet, so this stays false and every page
- * uses the plain link. When the app reads `?kind=`, set it to true.
+ * Sign-up link with the kind of business already chosen: the sign-up page reads
+ * `?kind=` and ignores a value it does not know. Retail shops has no value on
+ * purpose: the app has several shop kinds (grocery, electronics, ...), so the
+ * owner picks their own on the form.
  */
-export const signupKindInLink = false;
+export const signupKindInLink = true;
 export const launchOffer = { show: false, line: "20% off your first month for the first 20 customers." };
 
 export const restaurants: Landing = {
