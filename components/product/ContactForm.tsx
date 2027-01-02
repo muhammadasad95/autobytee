@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { site } from "@/data/site";
+import { ROBOT_FIELD, RobotCheck } from "../RobotCheck";
 import { Alert, ArrowRight, Check } from "../ui";
 
 /**
@@ -13,6 +14,7 @@ import { Alert, ArrowRight, Check } from "../ui";
 type Field = "name" | "email" | "message";
 type Errors = Partial<Record<Field, string>>;
 type Status = "idle" | "sending" | "sent" | "failed";
+type Notice = "" | "wait" | "robot";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -30,6 +32,7 @@ export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Errors>({});
   const [fallback, setFallback] = useState("");
+  const [notice, setNotice] = useState<Notice>("");
 
   useEffect(() => {
     opened.current = Date.now();
@@ -64,7 +67,8 @@ export function ContactForm() {
       return;
     }
 
-    const payload = { name: text("name"), email: text("email"), message: text("message"), website: text("website"), elapsed: Date.now() - opened.current };
+    const payload = { name: text("name"), email: text("email"), message: text("message"), website: text("website"), elapsed: Date.now() - opened.current, [ROBOT_FIELD]: text(ROBOT_FIELD) };
+    setNotice("");
     setFallback(`From ${payload.name} (${payload.email})\n\n${payload.message}`);
 
     setStatus("sending");
@@ -80,6 +84,7 @@ export function ContactForm() {
         setErrors(body.fields);
         return setStatus("idle");
       }
+      setNotice(res.status === 429 ? "wait" : res.status === 400 ? "robot" : "");
       setStatus("failed");
     } catch {
       setStatus("failed");
@@ -139,14 +144,18 @@ export function ContactForm() {
         <div ref={result} tabIndex={-1} role="alert" className="rounded-xl border border-rose/50 bg-rose/10 p-4 outline-none">
           <p className="flex items-start gap-2.5 font-semibold">
             <Alert className="mt-0.5 h-5 w-5 flex-none text-rose" />
-            We could not send your message just now.
+            {notice === "wait" ? "Too many messages from this connection." : notice === "robot" ? "Please tick the box that says you are a person." : "We could not send your message just now."}
           </p>
-          <p className="mt-2 text-soft">Nothing you typed is lost. Try again, or email it to {site.email}.</p>
+          <p className="mt-2 text-soft">
+            {notice === "wait" ? `Nothing you typed is lost. Wait ten minutes, or email it to ${site.email}.` : notice === "robot" ? `Nothing you typed is lost. Tick the box, then send again, or email it to ${site.email}.` : `Nothing you typed is lost. Try again, or email it to ${site.email}.`}
+          </p>
           <a href={`mailto:${site.email}?subject=${encodeURIComponent("Message from the website")}&body=${encodeURIComponent(fallback)}`} className="btn btn-sm btn-ghost mt-3">
             Email it to us
           </a>
         </div>
       )}
+
+      <RobotCheck />
 
       <div>
         <button type="submit" className="btn btn-primary" disabled={status === "sending"}>

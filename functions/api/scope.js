@@ -18,6 +18,8 @@
  * "sent" reply so they learn nothing.
  */
 
+import { fromOurSite, oneLine, overLimit, passedRobotCheck } from "../_shared/guard.js";
+
 const NEEDS = [
   "Identity & access",
   "AI agent",
@@ -55,8 +57,7 @@ export async function onRequestPost({ request, env }) {
         });
 
   // Only accept posts that come from our own pages.
-  const origin = request.headers.get("origin");
-  if (origin && new URL(origin).host !== new URL(request.url).host) {
+  if (!fromOurSite(request)) {
     return reply(403, { ok: false, error: "forbidden" }, "This form can only be sent from our website.");
   }
 
@@ -77,9 +78,9 @@ export async function onRequestPost({ request, env }) {
   }
 
   const lead = {
-    name: clean(input.name, 120),
-    email: clean(input.email, 200),
-    company: clean(input.company, 160),
+    name: oneLine(input.name, 120),
+    email: oneLine(input.email, 200),
+    company: oneLine(input.company, 160),
     needs: (Array.isArray(input.needs) ? input.needs : []).filter((n) => NEEDS.includes(n)),
     budget: BUDGETS.includes(input.budget) ? input.budget : "",
     timeline: TIMELINES.includes(input.timeline) ? input.timeline : "",
@@ -98,6 +99,13 @@ export async function onRequestPost({ request, env }) {
   if (lead.details.length < 20) errors.details = "Tell us a little more about what you need built.";
   if (Object.keys(errors).length) {
     return reply(422, { ok: false, error: "invalid", fields: errors }, Object.values(errors).join(" "));
+  }
+
+  if (await overLimit(request, "lead")) {
+    return reply(429, { ok: false, error: "too_many" }, "Too many requests from this connection. Please wait ten minutes, or email us.");
+  }
+  if (!(await passedRobotCheck(request, env, input["cf-turnstile-response"]))) {
+    return reply(400, { ok: false, error: "robot_check" }, "Please tick the box that says you are a person, then send again.");
   }
 
   if (!env.RESEND_API_KEY) {

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { booking, scopeForm, site, type IconName } from "@/data/site";
+import { ROBOT_FIELD, RobotCheck } from "./RobotCheck";
 import { Alert, ArrowRight, Calendar, Check, Glyph } from "./ui";
 
 /**
@@ -104,6 +105,7 @@ export function ScopeForm() {
       details: text("details"),
       website: text("website"), // spam trap: people never see or fill this
       elapsed: Date.now() - opened.current,
+      [ROBOT_FIELD]: text(ROBOT_FIELD),
     };
 
     // Kept ready in case sending fails: the same request as an email.
@@ -325,6 +327,8 @@ export function ScopeForm() {
         <label htmlFor="sf-website">Leave this field empty</label>
         <input id="sf-website" name="website" tabIndex={-1} autoComplete="off" />
       </div>
+
+      <RobotCheck />
 
       {status === "failed" && (
         <div ref={result} tabIndex={-1} role="alert" className="rounded-xl border border-rose/50 bg-rose/10 p-5 outline-none">

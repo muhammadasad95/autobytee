@@ -5,11 +5,12 @@
  * to us through the same Resend setup as /api/scope.
  * See functions/_shared/lead.js for the variables and the spam protection.
  */
+import { oneLine } from "../_shared/guard.js";
 import { EMAIL, clean, handle, methodNotAllowed } from "../_shared/lead.js";
 
 function validate(input) {
-  const name = clean(input.name, 120);
-  const email = clean(input.email, 200);
+  const name = oneLine(input.name, 120); // goes into the email subject
+  const email = oneLine(input.email, 200);
   const message = clean(input.message, 5000);
 
   const errors = {};

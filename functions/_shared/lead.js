@@ -11,6 +11,8 @@
  *   RESEND_API_URL  (optional, for tests only) default https://api.resend.com/emails
  */
 
+import { fromOurSite, overLimit, passedRobotCheck } from "./guard.js";
+
 export const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export const clean = (value, max) =>
@@ -49,8 +51,7 @@ export async function handle({ request, env }, { validate, subject, doneMessage 
   const reply = (status, body, message) => (wantsJson ? json(status, body) : notice(status, message));
 
   // Only accept posts that come from our own pages.
-  const origin = request.headers.get("origin");
-  if (origin && new URL(origin).host !== new URL(request.url).host) {
+  if (!fromOurSite(request)) {
     return reply(403, { ok: false, error: "forbidden" }, "This form can only be sent from our website.");
   }
 
@@ -73,6 +74,13 @@ export async function handle({ request, env }, { validate, subject, doneMessage 
   const { lead, errors } = validate(input);
   if (Object.keys(errors).length) {
     return reply(422, { ok: false, error: "invalid", fields: errors }, Object.values(errors).join(" "));
+  }
+
+  if (await overLimit(request, "lead")) {
+    return reply(429, { ok: false, error: "too_many" }, "Too many messages from this connection. Please wait ten minutes, or email contact@autobytee.com.");
+  }
+  if (!(await passedRobotCheck(request, env, input["cf-turnstile-response"]))) {
+    return reply(400, { ok: false, error: "robot_check" }, "Please tick the box that says you are a person, then send again.");
   }
 
   if (!env.RESEND_API_KEY) {

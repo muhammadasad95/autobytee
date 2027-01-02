@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { answerLabel, readinessQuestions, resultAsText, scoreReadiness, type Answer, type ReadinessResult } from "@/data/readiness";
 import { booking, site } from "@/data/site";
+import { ROBOT_FIELD, RobotCheck } from "./RobotCheck";
 import { Alert, Calendar, Check } from "./ui";
 
 /**
@@ -260,6 +261,7 @@ function PlanForm({ text, score, hasGaps }: { text: string; score: number; hasGa
           details: `From the enterprise readiness checker.\n\n${text}`,
           website: get("website"), // spam trap: people never see or fill this
           elapsed: Date.now() - opened.current,
+          [ROBOT_FIELD]: get(ROBOT_FIELD),
         }),
       });
       const body = (await res.json().catch(() => null)) as { ok?: boolean } | null;
@@ -326,6 +328,7 @@ function PlanForm({ text, score, hasGaps }: { text: string; score: number; hasGa
         <label htmlFor="rc-website">Leave this field empty</label>
         <input id="rc-website" name="website" tabIndex={-1} autoComplete="off" />
       </div>
+      <RobotCheck />
       {status === "failed" && (
         <div ref={note} tabIndex={-1} role="alert" className="rounded-xl border border-rose/50 bg-rose/10 p-5 outline-none">
           <p className="font-semibold">We could not send it just now.</p>
