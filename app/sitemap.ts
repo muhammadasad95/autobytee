@@ -28,6 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${site.url}/retail-shops`, lastModified: "2027-01-02", priority: 0.8 },
     { url: `${site.url}/salons-and-services`, lastModified: "2027-01-02", priority: 0.8 },
     { url: `${site.url}/schools`, lastModified: "2027-01-02", priority: 0.8 },
+    { url: `${site.url}/start`, lastModified: "2027-01-02", priority: 0.8 },
     ...allPages.map((page) => ({ url: `${site.url}${pagePath(page)}`, lastModified: page.updated, priority: 0.8 })),
     { url: `${site.url}/platform`, lastModified: "2026-12-28", priority: 0.4 },
     { url: `${site.url}/privacy`, lastModified: "2026-12-27", priority: 0.2 },
